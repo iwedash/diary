@@ -1,7 +1,7 @@
 (function(global){
 'use strict';
 const DEFAULT_MANIFEST='manifest.json';
-const BUILD_TOKEN='json-b457';
+const BUILD_TOKEN='json-b459';
 const ESSENTIAL_PATHS=new Set(['core.json','cast.json','credits.json','sources.json','attendance-overrides.json']);
 function cuePath(path){return String(path||'').split('?')[0].split('#')[0];}
 function isJsonFile(file){const path=String(file.path||'');return file.kind==='data'||file.kind==='sources'||/\.json(?:$|[?#])/i.test(path);}
@@ -22,14 +22,22 @@ async function cueFetchJson(path,cache,timeoutMs){
   }finally{if(timer)clearTimeout(timer);}
 }
 function reviveSources(node,sources){
-  if(Array.isArray(node)){node.forEach(v=>reviveSources(v,sources));return node;}
-  if(!node||typeof node!=='object')return node;
-  if(Object.prototype.hasOwnProperty.call(node,'sourceRef')){
-    const ref=node.sourceRef;
-    if(ref>=0&&ref<sources.length){node.source=sources[ref];}
-    delete node.sourceRef;
+  const pending=[node],seen=new WeakSet();
+  while(pending.length){
+    const value=pending.pop();
+    if(!value||typeof value!=='object'||seen.has(value))continue;
+    seen.add(value);
+    if(Object.prototype.hasOwnProperty.call(value,'sourceRef')){
+      const ref=value.sourceRef;
+      if(Number.isInteger(ref)&&ref>=0&&ref<sources.length)value.source=sources[ref];
+      delete value.sourceRef;
+    }
+    // Source records are provenance snapshots. Do not recursively hydrate their
+    // embedded citations: a snapshot can cite its own containing source record.
+    for(const [key,child]of Object.entries(value)){
+      if(key!=='source'&&child&&typeof child==='object')pending.push(child);
+    }
   }
-  Object.values(node).forEach(v=>reviveSources(v,sources));
   return node;
 }
 function restoreCompanions(db){
