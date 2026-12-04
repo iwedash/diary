@@ -6,7 +6,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="archive-house-build" content="json-b467">
+<meta name="archive-house-build" content="json-b468">
 <meta name="cuebook-cast-layout" content="entity-system-b144">
 <link rel="icon" href="cuebook-logo.png" type="image/png">
 <title>Cuebook</title>
@@ -1074,13 +1074,13 @@ html{background:var(--blush)!important}body{background:radial-gradient(circle at
  .personSecondaryGrid{grid-template-columns:1fr}
 }
 </style>
-<script src="cuebook-attendance.js?v=json-b467"></script><script src="artwork-data.js?v=json-b467"></script><script src="data-loader.js?v=json-b467"></script>
+<script src="cuebook-attendance.js?v=json-b468"></script><script src="artwork-data.js?v=json-b468"></script><script src="data-loader.js?v=json-b468"></script>
 <script>
 if(!window.loadCuebookData){
 (function(global){
 'use strict';
 const DEFAULT_MANIFEST='manifest.json';
-const BUILD_TOKEN='json-b467';
+const BUILD_TOKEN='json-b468';
 const ESSENTIAL_PATHS=new Set(['core.json','cast.json','credits.json','sources.json','attendance-overrides.json']);
 function cuePath(path){return String(path||'').split('?')[0].split('#')[0];}
 function isJsonFile(file){const path=String(file.path||'');return file.kind==='data'||file.kind==='sources'||/\.json(?:$|[?#])/i.test(path);}
@@ -1430,7 +1430,7 @@ body{background:radial-gradient(circle at 9% -8%,rgba(211,166,75,.18),transparen
 <header class="top cueTop"><div class="topInner cueTopInner">
   <div class="brandLine cueBrandLine"><a class="brand cueBrand" href="#home" aria-label="Cuebook home"><img class="cueLogo" src="cuebook-logo.png" alt=""><span class="brandWord"><b>Cuebook</b></span></a></div>
   <form class="globalSearch cueSearch" id="globalSearch"><label class="sr" for="topQ">Search</label><input id="topQ" type="search" autocomplete="off" placeholder="Search Cuebook…"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><div id="searchSuggest" class="searchSuggest" hidden></div></form>
-  <nav class="nav cueNav" id="nav"><a href="#home" data-view="home">Home</a><a href="#diary" data-view="diary">Diary</a><a href="#shows" data-view="shows">Shows</a><a href="#people" data-view="people">People</a><a href="#roles" data-view="roles">Roles</a><a href="#entities" data-view="entities">Entities</a><a href="#broadway" data-view="broadway">Broadway</a><a href="#venues" data-view="venues">Venues</a><a href="#musicians" data-view="musicians">Musicians</a><a href="#stats" data-view="stats">Stats</a><a href="money.html?v=json-b467">Money</a><button class="navRandom" type="button" id="randomPerfBtn">Random</button></nav>
+  <nav class="nav cueNav" id="nav"><a href="#home" data-view="home">Home</a><a href="#diary" data-view="diary">Diary</a><a href="#shows" data-view="shows">Shows</a><a href="#people" data-view="people">People</a><a href="#roles" data-view="roles">Roles</a><a href="#entities" data-view="entities">Entities</a><a href="#broadway" data-view="broadway">Broadway</a><a href="#venues" data-view="venues">Venues</a><a href="#musicians" data-view="musicians">Musicians</a><a href="#stats" data-view="stats">Stats</a><a href="money.html?v=json-b468">Money</a><button class="navRandom" type="button" id="randomPerfBtn">Random</button></nav>
   <button class="menuButton" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
 </div></header>
 <div class="menuBackdrop" id="menuBackdrop" hidden></div>
@@ -1438,10 +1438,10 @@ body{background:radial-gradient(circle at 9% -8%,rgba(211,166,75,.18),transparen
   <div class="menuHead"><div class="menuHeadBrand"><img class="menuLogo" src="cuebook-logo.png" alt=""><div><b>Cuebook</b></div></div><button id="menuClose" type="button" aria-label="Close menu">×</button></div>
   <div class="menuLinks">
     <section class="menuGroup"><h2>Browse</h2><div class="menuGroupGrid"><a href="#home">Home</a><a href="#diary">Diary</a><a href="#shows">Shows</a><a href="#people">People</a><a href="#roles">Roles</a><a href="#venues">Venues</a></div></section>
-    <section class="menuGroup"><h2>Explore</h2><div class="menuGroupGrid"><a href="#broadway">Broadway</a><a href="#recap">Recaps</a><a href="#entities">Entities</a><a href="#musicians">Musicians</a><a href="#stats">Stats</a><a href="money.html?v=json-b467">Money</a></div></section>
-    <section class="menuGroup"><h2>Tools</h2><div class="menuGroupGrid"><a href="castbook.html?v=json-b467">Cast Book</a><a href="#companions">Companions</a><a href="#corrections">Corrections</a><a href="#offline">Offline</a><button class="menuRandom" type="button" id="menuRandomPerfBtn">Random Performance</button></div></section>
+    <section class="menuGroup"><h2>Explore</h2><div class="menuGroupGrid"><a href="#broadway">Broadway</a><a href="#recap">Recaps</a><a href="#entities">Entities</a><a href="#musicians">Musicians</a><a href="#stats">Stats</a><a href="money.html?v=json-b468">Money</a></div></section>
+    <section class="menuGroup"><h2>Tools</h2><div class="menuGroupGrid"><a href="castbook.html?v=json-b468">Cast Book</a><a href="#companions">Companions</a><a href="#corrections">Corrections</a><a href="#offline">Offline</a><button class="menuRandom" type="button" id="menuRandomPerfBtn">Random Performance</button></div></section>
   </div>
-  <div class="menuVersion">B467 · v14.71.40</div>
+  <div class="menuVersion">B468 · v14.71.41</div>
 </aside>
 <div id="app" role="main" class="loading"><img class="loadingLogo" src="cuebook-logo.png" alt=""><b>Cuebook</b><p>Loading split Cuebook data…</p></div>
 <script id="cue-preboot">
@@ -1476,8 +1476,8 @@ setTimeout(function(){
 <script>
 (function(){
 'use strict';
-const BUILD='json-b467';
-const VERSION='v14.71.40';
+const BUILD='json-b468';
+const VERSION='v14.71.41';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -1676,8 +1676,43 @@ function creditGroupLabel(label){return canonicalCreditParts(label).display;}
 function creditFamilyForLabel(label){let c=canonicalCreditParts(label).canon,n=norm(c);let creative=['director','choreography','scenic design','costume design','lighting design','sound design','projection video design','hair wig design','makeup design','music direction','music supervision','orchestrations','arrangements','vocal arrangements','dance arrangements','original music','incidental music','casting','dramaturgy'];return creative.some(x=>n===x||n.includes(x))?'Creative':'Production';}
 function creditOrderValue(label){let n=norm(canonicalCreditParts(label).canon),order=['director','choreography','scenic design','costume design','lighting design','sound design','projection video design','hair wig design','makeup design','music direction','music supervision','orchestrations','arrangements','vocal arrangements','dance arrangements','original music','incidental music','casting','dramaturgy','production stage manager','stage manager','assistant stage manager','company manager','general management','production management','technical direction','production carpenter','electrics','sound department','props','wardrobe','orchestra','press','marketing','advertising','business','payroll','legal','insurance'];let i=order.findIndex(x=>n===x||n.includes(x));return i<0?999:i;}
 function venueShortName(id){let v=V.get(idNum(id));return txt(v?.name)||'';}
-function productionLabelForPerformance(p){let md=p?.performanceMetadata||{};let label=txt(md.productionLabel||md.productionName||md.productionTitle||md.productionKey);if(!label)label=txt(p?.type)||'Production';label=label.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();return label||'Production';}
-function creditProductionKey(p){if(!p)return'';let md=p.performanceMetadata||{},explicit=txt(md.productionKey);if(explicit)return [idNum(p.showId),'key',norm(explicit)].join('|');let candidates=(showPerfs.get(idNum(p.showId))||[]).filter(x=>idNum(x.venueId)===idNum(p.venueId)&&norm(x.type||'')===norm(p.type||'')).map(x=>txt(x.performanceMetadata?.productionKey)).filter(Boolean);let uniq=[...new Set(candidates.map(norm).filter(Boolean))];if(uniq.length===1)return [idNum(p.showId),'key',uniq[0]].join('|');return [idNum(p.showId),norm(normalizedProductionLabelForDisplay(p)),idNum(p.venueId)||''].join('|');}
+function productionLabelForPerformance(p){
+  const md=p?.performanceMetadata||{};
+  return txt(md.productionLabel||md.productionName||md.productionTitle)||txt(md.productionKey).replace(/[-_]+/g,' ')||txt(p?.type)||'Production';
+}
+function productionPeriodKey(p){
+  return 'period:'+norm(normalizedProductionLabelForDisplay(p))+'|'+idNum(p.venueId)+'|'+norm(p.type);
+}
+// Resolve legacy records at the same venue only when the production is unambiguous.
+// Touring companies can share venues. A tour's explicit key follows it across stops.
+function indexProductionKeys(records){
+  const candidates=new Map();
+  for(const p of records){
+    const raw=txt(p.performanceMetadata?.productionKey);
+    if(!raw||/tour/i.test(p.type))continue;
+    const period=p.showId+'|'+productionPeriodKey(p), key='key:'+norm(raw);
+    if(!candidates.has(period))candidates.set(period,key);
+    else if(candidates.get(period)!==key)candidates.set(period,null);
+  }
+  const byVisit=new Map();
+  for(const p of records){
+    const raw=txt(p.performanceMetadata?.productionKey), period=productionPeriodKey(p);
+    byVisit.set(idNum(p.id),raw?'key:'+norm(raw):(candidates.get(p.showId+'|'+period)||period));
+  }
+  return byVisit;
+}
+let visitProductionKeys=new Map();
+function creditProductionKey(p){
+  return p?idNum(p.showId)+'|'+visitProductionKeys.get(idNum(p.id)):'';
+}
+function productionGroupLabel(p){
+  const label=productionLabelForPerformance(p);
+  if(!p.performanceMetadata?.productionKey&&label===p.type&&/regional|tour/i.test(label)){
+    const venue=venueShortName(p.venueId);
+    if(venue)return label==='Regional'?venue:label+' · '+venue;
+  }
+  return label;
+}
 function creditProductionDisplay(p){if(!p)return'Unknown production';let bits=[showTitle(p.showId),productionLabelForPerformance(p),venueShortName(p.venueId)].filter(Boolean);return [...new Set(bits)].join(' · ');}
 function creditGroupsForLinks(links){let groups=new Map();(links||[]).forEach(l=>{let p=performanceById(l.performanceId);if(!p)return;let rawLabel=l.creditLabel||l.creditContext||'Credit',parts=canonicalCreditParts(rawLabel),label=parts.display+(l.collaborators?.length?' (with '+l.collaborators.join(', ')+')':''),ctx=l.creditContext||l.sourceTable||'',prodKey=creditProductionKey(p),k=[label,prodKey].join('|');if(!groups.has(k))groups.set(k,{label,canonical:parts.canon,family:creditFamilyForLabel(rawLabel),ctxs:new Set(),rawLabels:new Set(),production:creditProductionDisplay(p),productionKey:prodKey,rows:[],latest:''});let g=groups.get(k);g.rows.push(l);g.rawLabels.add(parts.raw);if(ctx&&ctx!==label)g.ctxs.add(ctx);if(String(p.date||'')>String(g.latest||''))g.latest=p.date;});return [...groups.values()];}
 function creditStatsForLinks(links){let perfIds=new Set(),showIds=new Set(),years=new Set(),productionKeys=new Set();(links||[]).forEach(l=>{let p=performanceById(l.performanceId);if(!p)return;perfIds.add(idNum(p.id));if(p.showId)showIds.add(idNum(p.showId));productionKeys.add(creditProductionKey(p));let y=yearOf(p);if(y)years.add(y);});let groups=creditGroupsForLinks(links);return {perfIds,showIds,years,productionKeys,groups};}
@@ -1861,6 +1896,7 @@ function buildIndexes(){
   sortedPerfs=chronologicalPerformances().slice().reverse();performanceSequence=new Map(chronologicalPerformances().map((p,i)=>[idNum(p.id),i+1]));
   entityLinks.forEach(l=>{if(l.entityId){if(!entityLinksByEntity.has(String(l.entityId)))entityLinksByEntity.set(String(l.entityId),[]);entityLinksByEntity.get(String(l.entityId)).push(l);}if(l.performanceId)addMapList(entityLinksByPerf,l.performanceId,l);});
   perfs.forEach(p=>{addMapList(showPerfs,p.showId,p);addMapList(venuePerfs,p.venueId,p);});
+  visitProductionKeys=indexProductionKeys(perfs);
   apps.forEach(a=>{addMapList(perfApps,a.performanceId,a);addMapList(personApps,a.personId,a);addMapList(roleApps,a.roleId,a);let p=performanceById(a.performanceId);if(p){let sid=idNum(p.showId);if(!showRoleStats.has(sid))showRoleStats.set(sid,new Map());let rn=gridRoleName(a);let m=showRoleStats.get(sid);if(!m.has(rn))m.set(rn,{role:rn,appearances:0,people:new Set(),principal:0});let o=m.get(rn);o.appearances++;o.people.add(idNum(a.personId));if(a.appearanceType==='principal')o.principal++;}});
   CREDIT_COLLECTIONS.forEach(([cat,getRows,labelFn])=>getRows().forEach(r=>{if(r.performanceId)addMapList(perfCredits,r.performanceId,{cat,row:r,label:labelFn(r)});let ids=[];if(Array.isArray(r.personIds))ids=ids.concat(r.personIds);if(r.personId)ids.push(r.personId);ids.forEach(pid=>addMapList(personCreditRows,pid,{cat,row:r,label:labelFn(r)}));}));
   for(const list of [showPerfs,venuePerfs]){list.forEach(v=>v.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||idNum(a.id)-idNum(b.id)));}
@@ -2242,7 +2278,7 @@ function performanceView(id){let p=performanceById(id);if(!p)return notFound();l
 
 function sourceSection(p){let chunks=[];if(p.programArchiveText)chunks.push(['Program Archive',p.programArchiveText]);if(p.programArchiveSummary)chunks.push(['Program Summary',p.programArchiveSummary]);if(p.source?.castNormalized)chunks.push(['Source Cast Text',p.source.castNormalized]);if(!chunks.length)return'';return `<details class="card archiveCard" id="archive"><summary><span>Source / Archive</span></summary><div class="archiveBody">${chunks.map(c=>cueRenderArchiveValue(c[0],c[1])).join('')}</div></details>`}
 function programMetaSection(p){let snap=snapshots.filter(x=>idNum(x.performanceId)===idNum(p.id));let pa=programArchive.filter(x=>idNum(x.performanceId)===idNum(p.id));if(!snap.length&&!pa.length&&!p.performanceMetadata&&!p.programUpdateVersion)return'';return `<details class="card compactDetails"><summary>Program Data</summary>${p.programUpdateVersion?`<div class="pill">v${esc(p.programUpdateVersion)}</div>`:''}${p.performanceMetadata?`<div class="sourceText collapsedSource">${esc(JSON.stringify(p.performanceMetadata,null,2))}</div>`:''}${snap.map(x=>`<div class="note"><b>${esc(x.label||'Snapshot')}</b><br>${esc(x.summary||x.source||'')}</div>`).join('')}${pa.map(x=>`<div class="note"><b>${esc(x.dateCaptured||'Archive')}</b><br>${esc(x.source||'')}</div>`).join('')}</details>`}
-function programPayload(id){let p=performanceById(id);if(!p)return null;let pid=idNum(id);return {exportedAt:new Date().toISOString(),build:raw?.meta?.build||'json-b467',sequenceNumber:performanceNumber(p),performance:p,show:S.get(idNum(p.showId))||null,venue:V.get(idNum(p.venueId))||null,cast:(perfApps.get(pid)||[]).map(a=>({role:roleNameForAppearance(a),person:personLabelFromAppearance(a),appearanceType:a.appearanceType||'',coverType:a.coverType||'',alsoEnsemble:!!a.alsoEnsemble,roleNote:a.roleNote||''})),coverPool:sortCoverPoolRows(pid,coverPools.filter(x=>idNum(x.performanceId)===pid)),specialAppearances:specialAppearances.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||999)-(b.displayOrder||999)).map(x=>({person:personName(x.personId),type:x.appearanceType||'Special Appearance',context:x.context||''})),credits:(perfCredits.get(pid)||[]).slice().sort((a,b)=>{let ga=cueCreditGroup(a),gb=cueCreditGroup(b),gd=cueCreditGroupOrder(ga)-cueCreditGroupOrder(gb);if(gd)return gd;if(ga==='Orchestra'){let oa=orchestraCreditSortValue(a.label,0),ob=orchestraCreditSortValue(b.label,0);if(oa!==ob)return oa-ob;}return cueCreditLabelOrder(a.label)-cueCreditLabelOrder(b.label);}).map(c=>({category:c.cat,label:c.label,names:nameList(c.row),note:c.row?.note||''})),songs:songs.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||0)-(b.displayOrder||0)),programMetadata:p.performanceMetadata||null,source:p.source||null,programArchive:programArchive.filter(x=>idNum(x.performanceId)===pid),snapshots:snapshots.filter(x=>idNum(x.performanceId)===pid)};}
+function programPayload(id){let p=performanceById(id);if(!p)return null;let pid=idNum(id);return {exportedAt:new Date().toISOString(),build:raw?.meta?.build||'json-b468',sequenceNumber:performanceNumber(p),performance:p,show:S.get(idNum(p.showId))||null,venue:V.get(idNum(p.venueId))||null,cast:(perfApps.get(pid)||[]).map(a=>({role:roleNameForAppearance(a),person:personLabelFromAppearance(a),appearanceType:a.appearanceType||'',coverType:a.coverType||'',alsoEnsemble:!!a.alsoEnsemble,roleNote:a.roleNote||''})),coverPool:sortCoverPoolRows(pid,coverPools.filter(x=>idNum(x.performanceId)===pid)),specialAppearances:specialAppearances.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||999)-(b.displayOrder||999)).map(x=>({person:personName(x.personId),type:x.appearanceType||'Special Appearance',context:x.context||''})),credits:(perfCredits.get(pid)||[]).slice().sort((a,b)=>{let ga=cueCreditGroup(a),gb=cueCreditGroup(b),gd=cueCreditGroupOrder(ga)-cueCreditGroupOrder(gb);if(gd)return gd;if(ga==='Orchestra'){let oa=orchestraCreditSortValue(a.label,0),ob=orchestraCreditSortValue(b.label,0);if(oa!==ob)return oa-ob;}return cueCreditLabelOrder(a.label)-cueCreditLabelOrder(b.label);}).map(c=>({category:c.cat,label:c.label,names:nameList(c.row),note:c.row?.note||''})),songs:songs.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||0)-(b.displayOrder||0)),programMetadata:p.performanceMetadata||null,source:p.source||null,programArchive:programArchive.filter(x=>idNum(x.performanceId)===pid),snapshots:snapshots.filter(x=>idNum(x.performanceId)===pid)};}
 function safeFileName(s){return String(s||'archive-house').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90)||'archive-house';}
 window.downloadProgramJSON=function(id){let payload=programPayload(id);if(!payload)return;let p=payload.performance;let name=safeFileName(`${showTitle(p.showId)}-${p.date}-${p.time||''}-program`)+'.json';let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 function castGridMatrix(showId,ps){return castGridRows(showId,ps);}
@@ -2351,12 +2387,9 @@ function buildCastGridXLSXBlob(showId){
 window.downloadCastGridXLSX=function(showId){const blob=buildCastGridXLSXBlob(showId),show=S.get(idNum(showId));if(!blob){alert('No cast-grid data found for this show.');return;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=safeFileName(`${show?.title||show?.name||'show'}-cast-grid`)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);};
 function showPerfTable(ps){let rows=ps.slice().reverse();return rows.length?`<div class="showPerfTableWrap"><table class="compactTable showPerfTable"><thead><tr><th>#</th><th>Date / performance</th><th>Venue</th><th>Ticket</th><th>With</th></tr></thead><tbody>${rows.map(p=>{let n=performanceNumber(p),day=copyDaypart(p),venue=venueName(p.venueId),ticket=ticketDisplay(p),withs=attended(p).join(', ');return `<tr class="homeClickableRow" onclick="location.hash='perf-${p.id}'"><td class="homeShowNumCell showPerfNum"><span>${n?esc(num(n)):''}</span></td><td><a href="#perf-${p.id}" class="homeDateTitle"><b>${esc(fmtDate(p.date,true))}</b>${day?` <span class="dateDaypart">${esc(day)}</span>`:''}<strong>${esc(perfTitle(p))}</strong></a></td><td>${esc(venue)}</td><td>${esc(ticket||'')}</td><td>${esc(withs||'')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No performances yet.</div>'}
 function showProductionGroups(ps){
-  let explicit=new Map();
-  ps.forEach(p=>{let raw=txt(p.performanceMetadata?.productionKey);if(!raw)return;let key='key:'+norm(raw),label=txt(p.performanceMetadata?.productionLabel)||normalizedProductionLabelForDisplay(p)||p.type||'Production';if(!explicit.has(key))explicit.set(key,{key,label,type:p.type||''});});
-  let groups=new Map();
+  const groups=new Map();
   ps.forEach(p=>{
-    let raw=txt(p.performanceMetadata?.productionKey),label=txt(p.performanceMetadata?.productionLabel)||normalizedProductionLabelForDisplay(p)||p.type||'Production',key='';
-    if(raw)key='key:'+norm(raw);else{let matches=[...explicit.values()].filter(x=>norm(x.label)===norm(label)&&norm(x.type)===norm(p.type||''));key=matches.length===1?matches[0].key:`period:${norm(label)}|${idNum(p.venueId)}|${norm(p.type||'')}`;}
+    const key=visitProductionKeys.get(idNum(p.id)),label=productionGroupLabel(p);
     if(!groups.has(key))groups.set(key,{key,label,type:p.type||'',performances:[],venues:new Set(),people:new Set(),first:p.date||'',last:p.date||''});
     let g=groups.get(key);g.performances.push(p);g.venues.add(idNum(p.venueId));(perfApps.get(idNum(p.id))||[]).forEach(a=>g.people.add(idNum(a.personId)));if(!g.first||String(p.date)<g.first)g.first=p.date;if(String(p.date)>g.last)g.last=p.date;
   });
@@ -2454,9 +2487,9 @@ function showRolesForShow(showId,ps,selectedRole){
 }
 function showView(id){
   let s=S.get(idNum(id));if(!s)return notFound();
-  let ps=(showPerfs.get(idNum(id))||[]).slice().sort(comparePerformancesChronological),groups=showProductionGroups(ps),activeKey=state.production||'',activeGroup=groups.find(g=>g.key===activeKey)||null,shown=activeGroup?activeGroup.performances:ps,label=activeGroup?activeGroup.label:'All productions',tab=state.tab||'overview';
+  let ps=(showPerfs.get(idNum(id))||[]).slice().sort(comparePerformancesChronological),groups=showProductionGroups(ps),activeKey=state.production||'',activeGroup=groups.find(g=>g.key===activeKey||g.performances.some(p=>p.performanceMetadata?.previousProductionKeys?.some(k=>'key:'+norm(k)===activeKey)))||null,shown=activeGroup?activeGroup.performances:ps,label=activeGroup?activeGroup.label:'All productions',tab=state.tab||'overview';
   if(tab==='roles'||state.role){showRolesForShow(id,shown,state.role||'');return;}
-  let heading=showIdentity442(id,shown,label)+showTabs(id,tab)+showProductionNav(id,groups,activeKey),body='';
+  let heading=showIdentity442(id,shown,label)+showTabs(id,tab)+showProductionNav(id,groups,activeGroup?.key||''),body='';
   if(tab==='visits')body=`<section class="card showTableCard showPerfCard"><h2>Your visits</h2>${showPerfTable(shown)}</section>`;
   else if(tab==='company'){
     let snapshot=shown.find(p=>String(p.id)===String(state.snapshot))||shown[shown.length-1];
@@ -2482,15 +2515,20 @@ function personCompanyAssignmentPreview(eid,limit=8){let pid=personIdFromEntityI
 function statsNorm(s){return norm(s).replace(/\s+/g,' ').trim();}
 function statsDaysBetween(a,b){let x=dateObj(a),y=dateObj(b);return Math.round((y-x)/86400000);}
 function statsPrincipalSignature(p){return (perfApps.get(idNum(p.id))||[]).filter(isPrincipalGridAppearance).map(a=>`${idNum(a.personId)}:${statsNorm(gridRoleName(a))}`).sort().join('|');}
-window.statsProductionClusters=function(){
-  let sorted=perfs.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||idNum(a.id)-idNum(b.id)),groups=[],perfToProd=new Map();
-  for(const p of sorted){
-    let label=productionLabelForPerformance(p)||[showTitle(p.showId),venueShortName(p.venueId),yearOf(p)].filter(Boolean).join(' · '),key=[idNum(p.showId),statsNorm(label)].join('|');
-    let g=groups.find(x=>x.key===key);
-    if(!g){g={key,label,showId:idNum(p.showId),performanceIds:[],firstDate:p.date,lastDate:p.date,representativeId:idNum(p.id)};groups.push(g);}
-    g.performanceIds.push(idNum(p.id));if(String(p.date)<String(g.firstDate))g.firstDate=p.date;if(String(p.date)>String(g.lastDate)){g.lastDate=p.date;g.representativeId=idNum(p.id);}perfToProd.set(idNum(p.id),g.key);
+window.statsProductionClusters=function(records=perfs){
+  const byKey=new Map(),perfToProd=new Map();
+  for(const p of records){
+    const id=idNum(p.id),key=creditProductionKey(p);
+    if(!byKey.has(key))byKey.set(key,{key,label:productionGroupLabel(p),showId:idNum(p.showId),productionKey:visitProductionKeys.get(id),performanceIds:[],firstDate:p.date,lastDate:p.date,representativeId:id});
+    const group=byKey.get(key);
+    group.performanceIds.push(id);
+    if(p.date<group.firstDate)group.firstDate=p.date;
+    if(p.date>group.lastDate || (p.date===group.lastDate && id>group.representativeId)){
+      group.lastDate=p.date;group.representativeId=id;
+    }
+    perfToProd.set(id,key);
   }
-  return {productions:groups,perfToProd};
+  return {productions:[...byKey.values()],perfToProd};
 };
 window.statsCreditCategory=function(label){let n=statsNorm(canonicalCreditParts(label).canon);if(n.includes('director')&&!n.includes('music'))return'Director';if(n.includes('scenic')||n.includes('set design'))return'Scenic';if(n.includes('costume'))return'Costume';if(n.includes('lighting'))return'Lighting';if(n.includes('sound'))return'Sound';if(n.includes('projection')||n.includes('video'))return'Projection / Video';if(n.includes('hair')||n.includes('wig'))return'Hair / Wig';if(n.includes('makeup'))return'Makeup';return'';};
 window.statsRankedCredits=function(category,perfToProd){
@@ -2532,7 +2570,7 @@ function legacyStatsView(){
   content+=`<section class="statsTableSection"><div class="statsTableCard wide statsYearTable"><div class="statsTableHead"><div><h2>Years</h2><p>Kept up top, because chronology deserves the front-row seat.</p></div><span class="statsTableBadge">${num(yearRows.length)} years</span></div><div class="statsTableWrap"><table class="statsRankTable"><thead><tr><th>Year</th><th>Performances</th><th>Shows</th><th>Productions</th><th>Venues</th></tr></thead><tbody>${yearRows.map(r=>`<tr><td><b>${esc(r.year)}</b></td><td class="numCell">${num(r.perfs)}</td><td class="numCell">${num(r.shows.size)}</td><td class="numCell">${num(r.productions.size)}</td><td class="numCell">${num(r.venues.size)}</td></tr>`).join('')}</tbody></table></div></div></section>`;
   content+=`<section class="statsTableSection two">`+
     table('Most-seen shows','Show-level attendance totals.', ['#','Show','Performances','Productions','Venues','Years'], showCounts.slice(0,top).map(r=>['#',link('#show-'+r.sid,r.name),num(r.count),num(r.prods.size),num(r.venues.size),num(r.years.size)]))+
-    table('Most-seen productions','Production-level attendance, now with show name included.', ['#','Show','Production','Performances','Dates'], prodCounts.slice(0,top).map(r=>['#',link('#show-'+r.showId,r.showName),link('#perf-'+r.representativeId,r.label),num(r.count),`${fmtDate(r.firstDate)}–${fmtDate(r.lastDate)}`]))+
+    table('Most-seen productions','Production-level attendance, now with show name included.', ['#','Show','Production','Performances','Dates'], prodCounts.slice(0,top).map(r=>['#',link('#show-'+r.showId,r.showName),link('#show-'+r.showId+'?'+new URLSearchParams({tab:'visits',production:r.productionKey}),r.label),num(r.count),`${fmtDate(r.firstDate)}–${fmtDate(r.lastDate)}`]))+
     `</section>`;
   content+=`<section class="statsTableSection two">`+
     table('Most-seen performers','Unique performances per performer, cleaned up from raw appearance-row noise.', ['#','Performer','Performances','Shows','Productions','Cover rows'], performerCounts.slice(0,top).map(r=>['#',link('#person-'+r.pid,r.name),num(r.count),num(r.shows),num(r.productions),num(r.coverCount)]))+
@@ -2987,7 +3025,7 @@ function editView(id){const p=performanceById(id);if(!p)return notFound();const 
  if($('#discardDraft'))$('#discardDraft').onclick=()=>{CueAttendance.clear(id);location.hash='perf-'+id;location.reload();};
 }
 function offlineView(){shell(`${hero('Offline')}<section class="card"><h2 id="offlineStatus">Checking saved app…</h2><div class="programActions"><button class="btn" id="saveOffline">Save / update offline</button><a class="btn secondary" href="#corrections">Attendance corrections</a></div><p class="offlineNote">Save the app, attendance data, company records and bundled artwork on this device. GitHub commits need a connection. Browser storage can be cleared by your device.</p><details class="githubSteps"><summary>Artwork sources</summary><p>Artwork identifies a show title; it is not the program from a particular visit. Other shows use initials.</p>${Object.entries(window.CUE_ARTWORK||{}).map(([id,a])=>`<p><a href="${esc(a.sourcePage)}" target="_blank" rel="noopener">${esc(showTitle(id))}</a></p>`).join('')}${Object.values(window.CUE_ARTWORK_BY_TITLE||{}).map(a=>`<p><a href="${esc(a.sourcePage)}" target="_blank" rel="noopener">${esc(a.title)}</a></p>`).join('')}</details></section>`);offlineStatus();$('#saveOffline').onclick=async e=>{e.target.disabled=true;$('#offlineStatus').textContent='Saving files…';try{await setupOffline(true);await offlineStatus();}catch(err){$('#offlineStatus').textContent='Could not save offline: '+err.message;}finally{e.target.disabled=false;}};}
-async function offlineStatus(){const el=$('#offlineStatus');if(!el)return;if(!('serviceWorker' in navigator)||!('caches' in window)){el.textContent='Offline saving needs HTTPS and a supported browser';const button=$('#saveOffline');if(button)button.disabled=true;return;}const cache=await caches.open('cuebook-json-b467'),r=await cache.match(new URL('offline-ready',location.href));el.textContent=r?'Saved for offline use · B466':'Not saved yet';}
+async function offlineStatus(){const el=$('#offlineStatus');if(!el)return;if(!('serviceWorker' in navigator)||!('caches' in window)){el.textContent='Offline saving needs HTTPS and a supported browser';const button=$('#saveOffline');if(button)button.disabled=true;return;}const cache=await caches.open('cuebook-json-b468'),r=await cache.match(new URL('offline-ready',location.href));el.textContent=r?'Saved for offline use · B468':'Not saved yet';}
 async function setupOffline(force=false){if(!('serviceWorker' in navigator))throw Error('This browser does not support offline saving');const reg=await navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'});if(force&&reg.active)await reg.update();await navigator.serviceWorker.ready;const worker=reg.active||reg.waiting||reg.installing;if(!worker)throw Error('Offline worker unavailable');return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('Saving is still in progress. Check again shortly.')),90000);channel.port1.onmessage=e=>{clearTimeout(timer);e.data?.ok?resolve():reject(Error(e.data?.error||'Saving failed'));};worker.postMessage({type:'CACHE_APP'},[channel.port2]);});}
 window.downloadCorrectionFile=downloadCorrectionFile;
 function enhance427(root){
@@ -3004,7 +3042,7 @@ function statsView(){
   const records=perfs.filter(p=>atlasActive(p)&&companionMatches(p,state.companion)&&(state.year==='all'||yearOf(p)===state.year)),ids=new Set(records.map(p=>Number(p.id))),seenPeople=new Map(),coveredPeople=new Map(),venueCounts=new Map();
   for(const a of apps){if(!ids.has(Number(a.performanceId)))continue;for(const map of [seenPeople,...(a.coverType?[coveredPeople]:[])]){const id=Number(a.personId);if(!map.has(id))map.set(id,new Set());map.get(id).add(Number(a.performanceId));}}
   records.forEach(p=>venueCounts.set(p.venueId,(venueCounts.get(p.venueId)||0)+1));
-  shell(`${hero('Stats')}${bar}<div class="compactFacts"><span>${esc(state.companion==='all'?'Everyone':state.companion==='__unknown'?'Companion not recorded':state.companion)}</span><span>${esc(state.year==='all'?'All years':state.year)}</span></div><section class="recapFacts">${[[records.length,'Visits'],[new Set(records.map(p=>p.showId)).size,'Shows'],[venueCounts.size,'Venues'],[seenPeople.size,'People seen'],[new Set(apps.filter(a=>ids.has(Number(a.performanceId))&&a.coverType).map(a=>Number(a.performanceId))).size,'Visits with covers']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</section><div class="recapRankings"><section class="card"><h2>Shows</h2>${rankedRows(showCountRows(records),20)}</section><section class="card"><h2>Venues</h2>${rankedRows([...venueCounts].map(([id,n])=>[V.get(Number(id))?.name||'Unknown',n,'#venue-'+id]).sort((a,b)=>b[1]-a[1]),20)}</section><section class="card"><h2>Performers</h2>${rankedRows([...seenPeople].map(([id,ps])=>[personName(id),ps.size,'#person-'+id]).sort((a,b)=>b[1]-a[1]),20)}</section><section class="card"><h2>Cover performers</h2>${rankedRows([...coveredPeople].map(([id,ps])=>[personName(id),ps.size,'#person-'+id]).sort((a,b)=>b[1]-a[1]),20)}</section></div>`);
+  shell(`${hero('Stats')}${bar}<div class="compactFacts"><span>${esc(state.companion==='all'?'Everyone':state.companion==='__unknown'?'Companion not recorded':state.companion)}</span><span>${esc(state.year==='all'?'All years':state.year)}</span></div><section class="recapFacts">${[[records.length,'Visits'],[new Set(records.map(p=>p.showId)).size,'Shows'],[new Set(records.map(creditProductionKey)).size,'Productions'],[venueCounts.size,'Venues'],[seenPeople.size,'People seen'],[new Set(apps.filter(a=>ids.has(Number(a.performanceId))&&a.coverType).map(a=>Number(a.performanceId))).size,'Visits with covers']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</section><div class="recapRankings"><section class="card"><h2>Shows</h2>${rankedRows(showCountRows(records),20)}</section><section class="card"><h2>Venues</h2>${rankedRows([...venueCounts].map(([id,n])=>[V.get(Number(id))?.name||'Unknown',n,'#venue-'+id]).sort((a,b)=>b[1]-a[1]),20)}</section><section class="card"><h2>Performers</h2>${rankedRows([...seenPeople].map(([id,ps])=>[personName(id),ps.size,'#person-'+id]).sort((a,b)=>b[1]-a[1]),20)}</section><section class="card"><h2>Cover performers</h2>${rankedRows([...coveredPeople].map(([id,ps])=>[personName(id),ps.size,'#person-'+id]).sort((a,b)=>b[1]-a[1]),20)}</section></div>`);
  }
  $('#statsCompanionFilter').onsubmit=e=>{e.preventDefault();go('#stats?'+new URLSearchParams(new FormData(e.target)));};
 }
@@ -3907,4 +3945,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=json-b467"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=json-b468"></body></html>
