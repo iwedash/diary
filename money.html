@@ -1,75 +1,305 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuebook · Money</title>
-<style>
-:root{--ink:#123a5a;--accent:#2f78a7;--gold:#d3a64b;--paper:#f7fbfe;--card:#fff;--muted:#637582;--line:rgba(18,58,90,.17);--green:#1e7a3f}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f7fbfe,#e6f0f4);color:#0c263b;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.top{position:sticky;top:0;z-index:10;background:linear-gradient(112deg,#0f2437,#173650 56%,#28556f);color:#fff;border-bottom:1px solid rgba(211,166,75,.72)}.topin{max-width:1260px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}.brand{font-weight:950;letter-spacing:.11em;text-transform:uppercase}.tag{color:#dcebf4}.spacer{flex:1}.menu a{color:#fff;text-decoration:none;font-weight:800;font-size:12px;margin-left:12px}.wrap{max-width:1260px;margin:auto;padding:18px}.hero{background:linear-gradient(118deg,#e3f2fa,#fff 67%,#f5e1ad);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 12px 32px rgba(11,39,64,.08)}h1{margin:0;font-size:clamp(36px,7vw,68px);letter-spacing:-.04em}h2{margin:0 0 12px}.subtitle{color:var(--muted);margin-top:8px}.filters{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:8px;margin:14px 0}.filters select{padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.kpi b{display:block;font-size:25px}.kpi span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:850}.coverage{margin-top:12px;padding:10px 12px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(11,39,64,.05)}.wide{grid-column:1/-1}.barRow{display:grid;grid-template-columns:minmax(115px,180px) 1fr auto;gap:10px;align-items:center;margin:8px 0}.barLabel{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barTrack{height:12px;border-radius:999px;background:#eef3f5;overflow:hidden}.barFill{height:100%;background:linear-gradient(90deg,#2f78a7,#d3a64b);border-radius:999px}.barValue{font-size:11px;font-weight:900}.lineChart{width:100%;height:220px;display:block}.axis{stroke:#ccd8de;stroke-width:1}.line{fill:none;stroke:#2f78a7;stroke-width:3}.dot{fill:#2f78a7}.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}td.num{text-align:right;font-variant-numeric:tabular-nums}.callouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.callout{background:#f6fafc;border:1px solid var(--line);border-radius:14px;padding:12px}.callout b{display:block;font-size:18px}.callout small{color:var(--muted)}.empty{color:var(--muted);padding:16px 0}.footer{color:var(--muted);font-size:10px;text-align:center;padding:22px}@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.callouts{grid-template-columns:1fr 1fr}.menu{display:none}}@media(max-width:520px){.filters,.kpis,.callouts{grid-template-columns:1fr}.wrap{padding:11px}.barRow{grid-template-columns:100px 1fr auto}}
-</style><script src="cuebook-attendance.js?v=json-b465"></script><script src="data-loader.js?v=json-b465"></script>
-<style>
-/* Build 301 palette refresh */
-:root{--ink:#1f514c!important;--accent:#2c6a62!important;--gold:#c89a3d!important;--paper:#f7f2e9!important;--card:#fffdf9!important;--muted:#667178!important;--line:rgba(29,40,48,.17)!important}
-body{background:linear-gradient(180deg,#f8f4ed,#e8efeb)!important;color:#182229!important}.top{background:linear-gradient(112deg,#152128,#1e4a47 58%,#633647)!important;border-bottom-color:rgba(200,154,61,.62)!important}.hero{background:linear-gradient(118deg,#e0efeb,#fffdf9 67%,#f1d9ad)!important}.barFill{background:linear-gradient(90deg,#2c6a62,#c89a3d)!important}.line{stroke:#2c6a62!important}.dot{fill:#2c6a62!important}
-</style>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Money · Cuebook</title>
+  <link rel="stylesheet" href="cuebook-ui.css?v=json-b467">
+  <script src="cuebook-attendance.js?v=json-b467"></script>
+  <script src="data-loader.js?v=json-b467"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+    .moneyPage { --money-muted: #445b71; --money-edge: #cbd8e4; --money-accent: #204e7d; }
+    .moneyMain { width: min(100%, 1120px); margin: 0 auto; padding: 22px clamp(12px, 3vw, 32px) max(32px, env(safe-area-inset-bottom)); }
+    .moneyMain h1 { margin: 0 0 16px !important; }
+    .moneyMain h2 { font-size: 17px !important; line-height: 1.25 !important; }
+    .moneyMain :is(label, .metricLabel, .coverageText, .trendDates) { color: var(--money-muted); }
+    .moneyMain summary { cursor: pointer; }
+    .moneyMain :is(a,summary,select,button):focus-visible { outline: 3px solid #145d9e; outline-offset: 2px; }
+    .moneyFilters, .moneyPanel, .spendSummary { border: 1px solid var(--money-edge); border-radius: 12px; background: white; min-width: 0; }
+    .moneyFilters { margin-bottom: 12px; }
+    .moneyFilters summary { padding: 13px 16px; font-weight: 700; min-height: 44px; overflow-wrap: anywhere; }
+    #filterDescription { font-weight: 400; color: var(--money-muted); margin-left: 6px; }
+    .moneyControls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: end; gap: 10px; border-top: 1px solid var(--money-edge); padding: 14px; }
+    .moneyMain label { display: grid; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; }
+    .moneyPage .moneyMain select { width: 100%; min-width: 0; height: 44px; font: inherit; font-size: 16px !important; color: #172f49; background: white; }
+    .moneyPage .moneyMain button { cursor: pointer; justify-self: start; min-height: 44px !important; font: inherit; }
+    .spendSummary { overflow: hidden; }
+    .spendHeading { padding: clamp(16px,3vw,26px); color: white; background: linear-gradient(110deg,#112d50,#244f7c); }
+    .spendHeading h2 { color: #e9f2fa; font-weight: 500; margin: 0 0 3px !important; }
+    .spendHeading strong { display: block; font-size: clamp(32px,6vw,48px); line-height: 1.12; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; }
+    .metrics > div { display: flex; flex-direction: column; justify-content: center; padding: 12px clamp(8px,2vw,18px); min-width: 0; border-inline-end: 1px solid #dfE8f0; }
+    .metrics > div:nth-child(3n) { border-inline-end: 0; }
+    .metrics dt { font-size: 12px; line-height: 1.3; }
+    .metrics dd { margin: 4px 0 0; line-height: 1.15; font-size: clamp(17px,3vw,22px); font-weight: 650; color: #173d66; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .coverageText { margin: 0; padding: 10px 16px; border-top: 1px solid #dfE8f0; font-size: 12px; }
+    .moneyGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 12px 0; }
+    .moneyPanel { padding: clamp(12px,2vw,20px); }
+    .moneyWide { grid-column: 1 / -1; }
+    .moneyPanel .metrics > div { padding: 7px 10px; }
+    .moneyRank { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .moneyRank li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 4px 10px; }
+    .moneyRank b { font-variant-numeric: tabular-nums; }
+    .moneyRank span { overflow-wrap: anywhere; }
+    .rankTrack { grid-column: 1 / -1; height: 5px; background: #e6eef6; border-radius: 4px; }
+    .rankTrack i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#194878,#4276a0); }
+    .calendarHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .calendarHead label { display: flex; align-items: center; gap: 8px; }
+    .monthGrid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px; }
+    .monthGrid > div { display: grid; align-content: space-between; min-height: 56px; border: 1px solid #ddcfe6; border-radius: 6px; padding: 6px; background: var(--heat,#f6f3f8); color: var(--cellText,#41214d); }
+    .monthGrid b { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .monthGrid span { font-size: 12px; }
+    .calendarYear { margin: 12px 0 5px; font-size: 14px; }
+    .chartNote, .noData { margin: 6px 0 12px; color: var(--money-muted); }
+    .noData:last-child { margin-bottom: 0; }
+    .trendChart { display: block; width: 100%; height: clamp(90px,16vw,170px); color: var(--money-accent); }
+    .trendDates { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; }
+    .showTable { width: 100%; table-layout: fixed; }
+    .moneyPage .showTable th, .moneyPage .showTable td { padding: 10px 8px !important; border-bottom: 1px solid var(--money-edge); text-align: end; }
+    .showTable th:first-child, .showTable td:first-child { text-align: start; width: 47%; overflow-wrap: anywhere; }
+    .showTable td { font-variant-numeric: tabular-nums; }
+    .ticketNotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .ticketNotes li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding-top: 6px; border-top: 1px solid #dfE8f0; }
+    .ticketNotes li span { color: var(--money-muted); }
+    @media(max-width:800px) { .monthGrid { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+    @media(max-width:680px) {
+      .moneyMain { padding-top: 14px; }
+      .moneyGrid { grid-template-columns: minmax(0,1fr); gap: 9px; }
+      .moneyControls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .moneyControls label:has(#show) { grid-column: 1 / -1; grid-row: 1; }
+      .moneyWide { grid-column: auto; }
+    }
+    @media(max-width:520px) {
+      .monthGrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .moneyPage .showTable th:first-child { width: 37%; }
+      .moneyPage .showTable th, .moneyPage .showTable td { padding: 8px 3px !important; line-height: 1.3; }
+      .showTable th:nth-child(2) { width: 12%; }
+      .showTable th:nth-child(3) { width: 26%; }
+    }
+    @media(max-width:360px) { .monthGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+    .moneyMore { margin-top: 8px; border-top: 1px solid var(--money-edge); }
+    .moneyMore > summary { padding: 12px 2px; min-height: 44px; color: #204e7d; font-weight: 600; }
+    .moneyMore[open] > summary { margin-bottom: 4px; }
+    .moneyPage .showTable th:first-child { text-align: start; }
+    .showTable a { color: #204e7d; text-decoration: underline; text-underline-offset: 2px; }
+    .moneyPage .showTable th[scope=row] { text-transform: none; font-weight: 600; letter-spacing: normal; }
+    @media(max-width:520px) {
+      .moneyPage .showTable { font-size: 14px; border-collapse: collapse; }
+      .moneyPage .showTable th:first-child { width: 38%; }
+      .moneyPage .showTable thead th { font-size: 12px; white-space: normal; }
+      .moneyPage .showTable td { overflow-wrap: anywhere; }
+      .showTable a { display: flex; min-height: 44px; align-items: center; }
+      .monthGrid > div { min-height: 64px; padding: 6px 5px; border-color: #c6d5e2; }
+      .monthGrid b { font-size: 14px; }
+    }
+  </style>
+</head>
+<body class="cueUtility moneyPage">
+<header class="utilityHeader"><div class="utilityHeaderInner">
+  <a class="utilityHome" href="index.html?v=json-b467#home">Cuebook</a>
+  <details class="utilityMenu"><summary>Menu</summary><nav aria-label="Cuebook pages">
+    <a href="index.html?v=json-b467#diary">Diary</a><a href="castbook.html?v=json-b467">Cast Book</a>
+    <a href="index.html?v=json-b467#companions">Companions</a><a href="qa.html?v=json-b467">Data Health</a>
+  </nav></details>
+</div></header>
+<main class="moneyMain">
+  <h1>Money</h1>
+  <details id="filters" class="moneyFilters" hidden>
+    <summary>Filters <span id="filterDescription"></span></summary>
+    <div class="moneyControls">
+      <label>Year<select id="year"></select></label><label>Show<select id="show"></select></label>
+      <label>Ticket type<select id="ticket"></select></label><label>Source or vendor<select id="source"></select></label>
+      <label>Production type<select id="type"></select></label><label>Currency<select id="currency"></select></label>
+      <button type="button" id="reset">Reset filters</button>
+    </div>
+  </details>
+  <div id="report" aria-busy="true"><p role="status">Loading ticket history…</p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const defaults = {year:'all', show:'all', ticket:'all', source:'all', type:'all', currency:'USD'};
+const fields = Object.keys(defaults);
+const filters = {...defaults};
+let records = [], calendarYear = '', visibleMonths = new Map();
 
-<style id="money-b321-full-timeline">
-/* Build 321: monthly spend chart no longer truncates to last 24 months. */
-.card.wide .barRow{grid-template-columns:minmax(88px,130px) 1fr auto}.card.wide .barLabel{white-space:nowrap}.grid .card.wide:first-of-type{grid-column:1/-1}
-</style>
-
-<style id="money-b326-mobile-cleanup">
-/* Build 327: tighten mobile filters and soften money-page charts. */
-.hero{padding:clamp(16px,4vw,24px)!important}.hero h1{font-size:clamp(38px,11vw,64px)!important}.subtitle{max-width:780px;line-height:1.35!important}.filters{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))!important;gap:9px!important}.filters select{width:100%!important;min-width:0!important;font-size:15px!important;padding:11px 12px!important;border-radius:14px!important;background:#fffdf9!important}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}.kpi{border-radius:18px!important;background:#fffdf9!important}.card{border-radius:22px!important;background:#fffdf9!important}.barTrack{height:15px!important;background:linear-gradient(180deg,#eef4f3,#e7ece8)!important}.barFill{background:linear-gradient(90deg,#23635d,#c89a3d)!important}.barRow{grid-template-columns:minmax(84px,150px) minmax(80px,1fr) auto!important}.barLabel{white-space:normal!important;line-height:1.15!important}.coverage{line-height:1.38!important;background:rgba(255,253,249,.82)!important}
-@media(max-width:620px){.wrap{padding:12px!important}.topin{padding:10px 14px!important}.hero{border-radius:22px!important}.filters{grid-template-columns:1fr 1fr!important}.filters select{font-size:13px!important;padding:9px 10px!important}.kpis{grid-template-columns:1fr 1fr!important}.kpi{padding:12px!important}.kpi b{font-size:24px!important}.grid{gap:12px!important}.barRow{grid-template-columns:72px minmax(80px,1fr) 76px!important;gap:7px!important}.barValue{font-size:10px!important}.card.wide .barRow{grid-template-columns:78px minmax(80px,1fr) 76px!important}.lineChart{height:170px!important}.card h2{font-size:24px!important}}
-</style>
-
-
-<style id="money-b327-polish">
-/* Build 327: compact mobile money page, cleaner filters, and less skyscraper KPI stacking. */
-.top{box-shadow:0 8px 24px rgba(13,29,33,.16)}.topin{min-height:56px}.brand{letter-spacing:.13em}.tag{font-size:15px}
-.filters{align-items:stretch}.filters select{box-shadow:0 1px 0 rgba(255,255,255,.7) inset;appearance:auto}.kpis{align-items:stretch}.kpi{box-shadow:0 8px 20px rgba(29,40,48,.045)}
-.card h2{line-height:1.05}.barRow{min-height:26px}.barFill{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.barValue{font-variant-numeric:tabular-nums}
-@media(max-width:620px){
-  .top{position:sticky}.topin{gap:8px}.tag{font-size:13px}.hero h1{font-size:clamp(34px,12vw,54px)!important}.subtitle{font-size:14px!important}
-  .filters{grid-template-columns:1fr!important}.filters select{font-size:14px!important;border-radius:13px!important;min-height:42px!important}.kpis{grid-template-columns:1fr 1fr!important;gap:8px!important}.kpi{border-radius:16px!important}.kpi span{font-size:9px!important;line-height:1.2!important}.coverage{font-size:12px!important}
-  .card{padding:14px!important}.card h2{font-size:24px!important}.barRow{grid-template-columns:74px minmax(70px,1fr) 74px!important}.card.wide .barRow{grid-template-columns:78px minmax(70px,1fr) 74px!important}.barLabel{font-size:11px!important}.barTrack{height:13px!important}
+function parseAmount(value) {
+  if (typeof value === 'number') return Number.isFinite(value) && value >= 0 ? value : null;
+  const match = String(value ?? '').trim().match(/^(?:USD|GBP|EUR|[$£€])?\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)$/i);
+  return match ? Number(match[1].replace(/,/g,'')) : null;
 }
-</style>
-
-
-<style id="money-b340-month-heatmap">
-.monthHeat{display:flex;flex-direction:column;gap:13px;margin-top:6px}.heatYear{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}.heatYearLabel{font-weight:950;font-size:18px;padding-top:9px;font-variant-numeric:tabular-nums}.heatMonths{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.heatCell{min-height:60px;border-radius:12px;border:1px solid var(--line);padding:7px 6px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(44,106,98,var(--heat,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.heatCell.emptyMonth{background:#f3f4f1}.heatMonth{font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;color:#45555c}.heatValue{font-size:11px;font-weight:950;line-height:1.05;font-variant-numeric:tabular-nums}.heatLegend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:12px}.heatLegendRamp{height:10px;width:110px;border-radius:999px;background:linear-gradient(90deg,rgba(44,106,98,.06),rgba(44,106,98,.82))}.heatNote{color:var(--muted);font-size:11px;margin:0 0 12px}.monthHeatCard{overflow:visible}.monthHeatCard h2{margin-bottom:5px}
-@media(max-width:760px){.heatYear{grid-template-columns:1fr}.heatYearLabel{padding-top:0}.heatMonths{grid-template-columns:repeat(6,minmax(0,1fr))}.heatCell{min-height:54px}.heatValue{font-size:10px}}
-@media(max-width:430px){.heatMonths{grid-template-columns:repeat(4,minmax(0,1fr))}.heatCell{min-height:50px;padding:6px 5px}}
-</style>
-</head><body class="cueUtility"><header class="top"><div class="topin"><div class="brand">Cuebook</div><div class="tag">Money</div><span class="spacer"></span><nav class="menu"><a href="index.html?v=json-b465">Dashboard</a><a href="castbook.html?v=json-b465">Cast Book</a><a href="index.html#companions?v=json-b465">Companions</a></nav></div></header><main class="wrap" id="app"><div class="hero"><h1>Money</h1><p class="subtitle">Loading the receipts without turning theatre-going into an accounting seminar…</p></div></main><script>
-const NOW='2026-09-21',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DB,filters={year:'all',show:'all',ticket:'all',source:'all',type:'all',currency:'USD'};
-const vals=o=>o&&typeof o==='object'?Object.values(o):[];
-const median=a=>{if(!a.length)return null;let s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2};
-const show=p=>DB.shows?.[String(p.showId)]?.title||'Unknown show';
-function amount(p){if(typeof p.ticketPrice==='number'&&Number.isFinite(p.ticketPrice))return p.ticketPrice;if(typeof p.price==='number'&&Number.isFinite(p.price))return p.price;if(typeof p.performanceMetadata?.pricePaid==='number'&&Number.isFinite(p.performanceMetadata.pricePaid))return p.performanceMetadata.pricePaid;let raw=String(p.performanceMetadata?.pricePaid??'').trim();if(raw){let n=Number(raw.replace(/[^0-9.-]/g,''));if(Number.isFinite(n))return n}return null}
-function currencyNorm(p){if(p.ticketCurrency)return String(p.ticketCurrency).toUpperCase();let evidence=[p.price,p.notes,p.ticketNotes,p.performanceMetadata?.pricePaid].filter(v=>v!==null&&v!==undefined).join(' ');if(/£/.test(evidence))return'GBP';if(/\$/.test(evidence))return'USD';if(/€/.test(evidence))return'EUR';return amount(p)!==null?'Unspecified':'Unpriced'}
-function money(n,c=filters.currency){if(!Number.isFinite(n))return'–';if(c==='Unspecified')return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' (currency unspecified)';try{return n.toLocaleString(undefined,{style:'currency',currency:c,maximumFractionDigits:2})}catch{return n.toFixed(2)+' '+c}}
-function ticketNorm(p){let t=String(p.ticketType||'').trim();let tags=Array.isArray(p.tags)?p.tags.join(' '):String(p.tags||'');let markers=[...(Array.isArray(p.experienceMarkers)?p.experienceMarkers:[]),tags].join(' ');if(/comp|free/i.test(t+' '+markers)||amount(p)===0)return'Comp / Free';if(/rush/i.test(t+' '+markers))return'Rush';if(/lottery/i.test(t+' '+markers))return'Lottery';if(/tdf/i.test(t))return'TDF';return t||'Other / Unknown'}
-function sourceNorm(p){return String(p.ticketSource||p.performanceMetadata?.ticketSource||'').trim()||'Unknown'}
-function prodNorm(p){let t=String(p.type||'Other');if(/^Broadway$/i.test(t))return'Broadway';if(/Off-Broadway|Off Broadway/i.test(t))return'Off-Broadway';if(/Regional/i.test(t))return'Regional';return'Other'}
-function priced(p){return amount(p)!==null}function isPaid(p){return priced(p)&&amount(p)>0}function isComp(p){return ticketNorm(p)==='Comp / Free'}
-function allPerfs(){return vals(DB.performances).filter(p=>p.date)}
-function filteredBase(){return allPerfs().filter(p=>(filters.year==='all'||String(p.date).slice(0,4)===filters.year)&&(filters.show==='all'||String(p.showId)===filters.show)&&(filters.ticket==='all'||ticketNorm(p)===filters.ticket)&&(filters.source==='all'||sourceNorm(p)===filters.source)&&(filters.type==='all'||prodNorm(p)===filters.type))}
-function options(rows,get,val,allLabel='All'){let a=[...new Set(rows.map(get).filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y)));return `<option value="all">${esc(allLabel)}</option>`+a.map(x=>`<option value="${esc(x)}"${String(x)===String(val)?' selected':''}>${esc(x)}</option>`).join('')}
-function barChart(items,value,label,format=money,limit=12){let rows=items.slice(0,limit),mx=Math.max(1,...rows.map(value));return rows.length?rows.map(x=>`<div class="barRow"><div class="barLabel" title="${esc(label(x))}">${esc(label(x))}</div><div class="barTrack"><div class="barFill" style="width:${Math.max(1,value(x)/mx*100)}%"></div></div><div class="barValue">${esc(format(value(x)))}</div></div>`).join(''):'<div class="empty">No matching recorded-price data.</div>'}
-function monthlyHeatmap(items){if(!items.length)return'<div class="empty">No matching recorded-price data.</div>';let by=new Map(items.map(x=>[x.k,x.v])),years=[...new Set(items.map(x=>x.k.slice(0,4)))].sort(),max=Math.max(1,...items.map(x=>x.v)),mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let rows=years.map(y=>{let cells=mons.map((mon,i)=>{let k=y+'-'+String(i+1).padStart(2,'0'),v=by.get(k)||0,heat=v?(.10+.72*Math.sqrt(v/max)):0;return `<div class="heatCell ${v?'':'emptyMonth'}" style="--heat:${heat.toFixed(3)}" title="${esc(mon+' '+y+': '+money(v))}"><span class="heatMonth">${mon}</span><span class="heatValue">${v?esc(money(v)):'–'}</span></div>`}).join('');return `<div class="heatYear"><div class="heatYearLabel">${esc(y)}</div><div class="heatMonths">${cells}</div></div>`}).join('');return `<p class="heatNote">Each square is one month. Darker months mean more known paid ticket spend in the active filters.</p><div class="monthHeat">${rows}</div><div class="heatLegend"><span>Lower spend</span><span class="heatLegendRamp"></span><span>Higher spend</span></div>`}
-function cumulativeSVG(rows){let paid=rows.filter(isPaid).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!paid.length)return'<div class="empty">No paid price data in this currency/filter.</div>';let monthly=new Map(),cum=0;paid.forEach(p=>monthly.set(String(p.date).slice(0,7),(monthly.get(String(p.date).slice(0,7))||0)+amount(p)));let pts=[...monthly].map(([k,v])=>{cum+=v;return[k,cum]});let max=pts.at(-1)[1]||1,w=900,h=200,pad=18,coords=pts.map((x,i)=>[pad+(pts.length===1?0:i/(pts.length-1)*(w-pad*2)),h-pad-x[1]/max*(h-pad*2)]),d=coords.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');return `<svg class="lineChart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Cumulative known spend"><line class="axis" x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}"/><path class="line" d="${d}"/>${coords.map(c=>`<circle class="dot" cx="${c[0]}" cy="${c[1]}" r="2.5"/>`).join('')}</svg><div class="subtitle">${esc(pts[0][0])} → ${esc(pts.at(-1)[0])} · ${esc(money(pts.at(-1)[1]))} known cumulative paid spend</div>`}
-function render(){
-  let all=allPerfs(),rows=filteredBase(),known=rows.filter(priced),currencyChoices=[...new Set(known.map(currencyNorm).filter(c=>c!=='Unpriced'))].sort();
-  if(!currencyChoices.includes(filters.currency))filters.currency=currencyChoices.includes('USD')?'USD':(currencyChoices[0]||'USD');
-  let moneyRows=known.filter(p=>currencyNorm(p)===filters.currency),paid=moneyRows.filter(isPaid),comps=rows.filter(isComp),prices=paid.map(amount),today=NOW,cy=today.slice(0,4),cm=today.slice(0,7),start12=new Date(today+'T12:00:00');
-  start12.setMonth(start12.getMonth()-11);let start12k=start12.toISOString().slice(0,7);
-  let spend=paid.reduce((a,p)=>a+amount(p),0),ytd=paid.filter(p=>p.date.slice(0,4)===cy).reduce((a,p)=>a+amount(p),0),month=paid.filter(p=>p.date.slice(0,7)===cm).reduce((a,p)=>a+amount(p),0),t12=paid.filter(p=>p.date.slice(0,7)>=start12k&&p.date.slice(0,7)<=cm).reduce((a,p)=>a+amount(p),0);
-  let years=new Map(),months=new Map(),shows=new Map(),types=new Map(),sources=new Map(),prods=new Map();
-  paid.forEach(p=>{let v=amount(p),y=p.date.slice(0,4),m=p.date.slice(0,7);years.set(y,(years.get(y)||0)+v);months.set(m,(months.get(m)||0)+v);let sh=show(p),sr=sourceNorm(p),tt=ticketNorm(p),pt=prodNorm(p);for(let [map,k] of [[types,tt],[sources,sr],[prods,pt]])map.set(k,(map.get(k)||0)+v);let g=shows.get(sh)||{show:sh,spend:0,visits:0};g.spend+=v;g.visits++;shows.set(sh,g)});
-  let yearItems=[...years].map(([k,v])=>({k,v})).sort((a,b)=>a.k.localeCompare(b.k)),monthKeys=[...months.keys()].sort(),monthItems=monthKeys.map(k=>({k,v:months.get(k)||0})).sort((a,b)=>a.k.localeCompare(b.k)),showItems=[...shows.values()].sort((a,b)=>b.spend-a.spend),typeItems=[...types].map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v),sourceItems=[...sources].map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v),prodItems=[...prods].map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v);
-  let maxTicket=paid.length?paid.reduce((a,b)=>amount(a)>amount(b)?a:b):null,minTicket=paid.length?paid.reduce((a,b)=>amount(a)<amount(b)?a:b):null,topShow=showItems[0];
-  let yearsOpt=[...new Set(all.map(p=>p.date.slice(0,4)))].sort(),showsOpt=Object.values(DB.shows||{}).sort((a,b)=>String(a.title).localeCompare(String(b.title))),currencyCoverage=[...new Map(known.map(p=>[currencyNorm(p),0]))];let cc=new Map();known.forEach(p=>cc.set(currencyNorm(p),(cc.get(currencyNorm(p))||0)+1));let coverageText=[...cc].sort().map(([c,n])=>`${n} ${c}`).join(' · ');
-  document.getElementById('app').innerHTML=`<section class="hero"><h1>Money</h1><p class="subtitle">Known ticket spend only. Missing prices stay missing. Historical foreign-currency receipts are stored as USD when converted, with originals preserved in notes.</p><div class="filters"><select id="year"><option value="all">All years</option>${yearsOpt.map(y=>`<option${filters.year===y?' selected':''}>${y}</option>`).join('')}</select><select id="show"><option value="all">All shows</option>${showsOpt.map(s=>`<option value="${s.id}"${filters.show===String(s.id)?' selected':''}>${esc(s.title)}</option>`).join('')}</select><select id="ticket">${options(all,ticketNorm,filters.ticket,'All ticket types')}</select><select id="source">${options(all,sourceNorm,filters.source,'All sources')}</select><select id="type">${options(all,prodNorm,filters.type,'All production types')}</select><select id="currency">${currencyChoices.map(c=>`<option value="${esc(c)}"${filters.currency===c?' selected':''}>${esc(c==='Unspecified'?'Currency unspecified':c)}</option>`).join('')}</select></div><div class="kpis"><div class="kpi"><b>${money(spend)}</b><span>Lifetime known spend · ${esc(filters.currency)}</span></div><div class="kpi"><b>${money(ytd)}</b><span>${cy} spend</span></div><div class="kpi"><b>${money(month)}</b><span>Current month</span></div><div class="kpi"><b>${money(t12)}</b><span>Trailing 12 months</span></div><div class="kpi"><b>${paid.length}</b><span>Paid tickets · ${esc(filters.currency)}</span></div><div class="kpi"><b>${comps.length}</b><span>Comps / free</span></div><div class="kpi"><b>${money(prices.length?prices.reduce((a,b)=>a+b,0)/prices.length:null)}</b><span>Average paid</span></div><div class="kpi"><b>${money(median(prices))}</b><span>Median paid</span></div><div class="kpi"><b>${maxTicket?money(amount(maxTicket)):'–'}</b><span>Highest ticket</span></div><div class="kpi"><b>${minTicket?money(amount(minTicket)):'–'}</b><span>Lowest non-zero</span></div></div><div class="coverage">Price recorded for <b>${known.length}</b> of <b>${rows.length}</b> matching performances${coverageText?' ('+esc(coverageText)+')':''}. Spend charts show <b>${esc(filters.currency)}</b> only. ${comps.length} are identified as comps/free; no value is assigned to a comp unless a stored price exists.</div></section><section class="grid"><article class="card"><h2>Spend by year</h2>${barChart(yearItems,x=>x.v,x=>x.k,money,999)}</article><article class="card wide monthHeatCard"><h2>Monthly spend heatmap</h2>${monthlyHeatmap(monthItems)}</article><article class="card wide"><h2>Cumulative known spend</h2>${cumulativeSVG(moneyRows)}</article><article class="card"><h2>By ticket type</h2>${barChart(typeItems,x=>x.v,x=>x.k)}</article><article class="card"><h2>By source / vendor</h2>${barChart(sourceItems,x=>x.v,x=>x.k)}</article><article class="card"><h2>By production type</h2>${barChart(prodItems,x=>x.v,x=>x.k)}</article><article class="card"><h2>Quick callouts</h2><div class="callouts"><div class="callout"><b>${topShow?money(topShow.spend):'–'}</b><small>Most known spend on one show${topShow?' · '+esc(topShow.show):''}</small></div><div class="callout"><b>${maxTicket?money(amount(maxTicket)):'–'}</b><small>Most expensive single ticket${maxTicket?' · '+esc(show(maxTicket)):''}</small></div><div class="callout"><b>${comps.length}</b><small>Comp/free performances in filter</small></div><div class="callout"><b>${known.length}/${rows.length}</b><small>Known-price coverage</small></div></div></article><article class="card wide"><h2>Show breakdown</h2><div class="tableWrap"><table><thead><tr><th>Show</th><th>Paid visits</th><th>Known spend</th><th>Average paid</th></tr></thead><tbody>${showItems.map(x=>`<tr><td>${esc(x.show)}</td><td class="num">${x.visits}</td><td class="num">${money(x.spend)}</td><td class="num">${money(x.spend/x.visits)}</td></tr>`).join('')||'<tr><td colspan="4">No matching paid-price data.</td></tr>'}</tbody></table></div></article></section><div class="footer">Cuebook · B376 · v14.63.01 · Money uses stored attendance/ticket metadata; historical FX conversions are preserved in record metadata</div>`;
-  ['year','show','ticket','source','type','currency'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{filters[id]=e.target.value;render()}));
+function amount(p) {
+  if (p.attendanceCorrectedFields?.includes('ticketPrice')) return parseAmount(p.ticketPrice);
+  return parseAmount(p.ticketPrice) ?? parseAmount(p.price) ?? parseAmount(p.performanceMetadata?.pricePaid);
 }
-loadCuebookData({cache:'no-store'}).then(d=>{DB=d;render()}).catch(e=>document.getElementById('app').innerHTML=`<div class="hero"><h1>Money</h1><p>Could not load Cuebook data: ${esc(e.message)}</p></div>`)
-</script><link rel="stylesheet" href="cuebook-ui.css?v=json-b465"><script>(()=>{const tidy=()=>document.querySelectorAll(".subtitle,.eyebrow,.footer").forEach(e=>e.remove());tidy();new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});})();</script></body></html>
+function currencyOf(p) {
+  if (p.ticketCurrency) return String(p.ticketCurrency).trim().toUpperCase();
+  const evidence = [p.price,p.notes,p.ticketNotes,p.performanceMetadata?.pricePaid].join(' ');
+  for (const [symbol,currency] of [['£','GBP'],['$','USD'],['€','EUR']]) if (evidence.includes(symbol)) return currency;
+  return 'Unspecified';
+}
+function ticketKind(p, price) {
+  const label = String(p.ticketType || '').trim();
+  const evidence = [label, ...(Array.isArray(p.experienceMarkers) ? p.experienceMarkers : []), p.tags].join(' ');
+  if (price === 0 || /\b(comp|comps|comped|complimentary|free)\b/i.test(evidence)) return 'Comp / Free';
+  if (/rush/i.test(evidence)) return 'Rush';
+  if (/lottery/i.test(evidence)) return 'Lottery';
+  if (/tdf/i.test(label)) return 'TDF';
+  return label || 'Other / Unknown';
+}
+function visit(p, db) {
+  const price = amount(p);
+  const type = /^off[ -]broadway/i.test(p.type || '') ? 'Off-Broadway' : String(p.type || 'Other');
+  return {date:p.date, year:p.date.slice(0,4), month:p.date.slice(0,7), price, currency:currencyOf(p),
+    name:db.shows?.[p.showId]?.title || 'Unknown show', show:String(p.showId),
+    ticket:ticketKind(p,price), source:String(p.ticketSource || p.performanceMetadata?.ticketSource || 'Unknown'), type};
+}
+const sum = rows => rows.reduce((total,row) => total + row.price, 0);
+function groupSpend(rows, key) {
+  const totals = new Map();
+  for (const row of rows) totals.set(row[key], (totals.get(row[key]) || 0) + row.price);
+  return totals;
+}
+function median(prices) {
+  if (!prices.length) return null;
+  const sorted = [...prices].sort((a,b) => a-b), mid = Math.floor(sorted.length/2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+}
+function money(value) {
+  if (!Number.isFinite(value)) return '—';
+  const currency = filters.currency;
+  if (/^[A-Z]{3}$/.test(currency)) return value.toLocaleString('en-US',{style:'currency',currency});
+  return value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+const currencyLabel = code => code === 'Unspecified' ? 'Currency unspecified' : code;
+const empty = message => '<p class="noData">'+esc(message)+'</p>';
+function option(value,label) { return '<option value="'+esc(value)+'">'+esc(label)+'</option>'; }
+function metric(label,value) { return '<div><dt class="metricLabel">'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>'; }
+function panel(title,body,wide=false) { return '<section class="moneyPanel'+(wide?' moneyWide':'')+'"><h2>'+esc(title)+'</h2>'+body+'</section>'; }
+function localDay(now=new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const date = Object.fromEntries(parts.map(part=>[part.type,part.value]));
+  return [date.year,date.month,date.day].join('-');
+}
+function periodTotals(paid,today) {
+  const year = today.slice(0,4), month = today.slice(0,7);
+  const start = new Date(Date.UTC(Number(year),Number(month.slice(5))-12,1)).toISOString().slice(0,7);
+  const throughToday = paid.filter(r => r.date <= today);
+  return [[year+' to date',sum(throughToday.filter(r=>r.year===year))],
+    [months[Number(month.slice(5))-1]+' to date',sum(throughToday.filter(r=>r.month===month))],
+    ['Last 12 months',sum(throughToday.filter(r=>r.month>=start))]];
+}
+function rank(totals, chronological=false) {
+  const rows = [...totals].sort((a,b) => chronological
+    ? b[0].localeCompare(a[0]) : b[1]-a[1] || a[0].localeCompare(b[0]));
+  if (!rows.length) return empty('No recorded paid tickets.');
+  const largest = Math.max(...rows.map(row => row[1]));
+  const list = entries => '<ul class="moneyRank">'+entries.map(([label,value]) =>
+    '<li><span>'+esc(label)+'</span><b>'+esc(money(value))+'</b><div aria-hidden="true" class="rankTrack"><i style="width:'+100*value/largest+'%"></i></div></li>').join('')+'</ul>';
+  const limit = chronological ? 5 : 8;
+  const remainder = rows.slice(limit);
+  return list(rows.slice(0,limit)) + (remainder.length
+    ? '<details class="moneyMore"><summary>'+(chronological?'Earlier years':'More categories')+' ('+remainder.length+')</summary>'+list(remainder)+'</details>' : '');
+}
+function drawCalendar() {
+  const years = [...new Set([...visibleMonths.keys()].map(k=>k.slice(0,4)))].sort().reverse();
+  if (!years.length) return;
+  if (!years.includes(calendarYear) && calendarYear!=='all') calendarYear=years[0];
+  $('heatYear').value=calendarYear;
+  const max=Math.max(...visibleMonths.values());
+  $('monthRows').innerHTML=(calendarYear==='all' ? years : [calendarYear]).map(year=>{
+    const squares=months.map((month,i)=>{
+      const v=visibleMonths.get(year+'-'+String(i+1).padStart(2,'0'));
+      const level=v ? Math.max(1,Math.ceil(4*Math.sqrt(v/max))) : 0;
+      const palette=['#f3f6fa','#e0eefb','#b7d8f5','#4476a7','#1e4676'];
+      return '<div style="--heat:'+palette[level]+';--cellText:'+(level>=3?'#fff':'#152d47')+'"><span>'+month+'</span><b>'+esc(money(v))+'</b></div>';
+    });
+    return (calendarYear==='all'?'<h3 class="calendarYear">'+year+'</h3>':'')+'<div class="monthGrid">'+squares.join('')+'</div>';
+  }).join('');
+}
+function calendar(totals) {
+  if (!totals.size) return panel('Monthly spend',empty('No recorded paid tickets.'),true);
+  const years=[...new Set([...totals.keys()].map(k=>k.slice(0,4)))].sort().reverse();
+  return '<section class="moneyPanel moneyWide"><div class="calendarHead"><h2>Monthly spend</h2><label>Chart year<select id="heatYear">'+years.map(y=>option(y,y)).join('')+option('all','All years')+'</select></label></div><p class="chartNote">Darker blue means higher spend. A dash means no recorded paid ticket.</p><div id="monthRows"></div></section>';
+}
+function cumulative(totals) {
+  const rows=[...totals].sort((a,b)=>a[0].localeCompare(b[0]));
+  if (!rows.length) return empty('No recorded paid tickets.');
+  const monthIndex=key=>Number(key.slice(0,4))*12+Number(key.slice(5))-1;
+  const first=rows[0][0], last=rows[rows.length-1][0], start=monthIndex(first), duration=monthIndex(last)-start;
+  let total=0; const peak=rows.reduce((s,r)=>s+r[1],0);
+  const points=[];
+  for (const [key,value] of rows) {
+    const x=duration ? 2+(monthIndex(key)-start)/duration*596 : 300;
+    points.push(x+','+(97-total/peak*92)); total+=value; points.push(x+','+(97-total/peak*92));
+  }
+  return '<svg class="trendChart" role="img" aria-label="'+esc('Cumulative spend from '+first+' to '+last+', '+money(total))+'" viewBox="0 0 600 100" preserveAspectRatio="none"><path d="M0 97H600" stroke="#a7b5c5"/><polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" points="'+points.join(' ')+'"/></svg><div class="trendDates"><span>'+first+'</span><strong>'+esc(money(total))+' · '+last+'</strong></div>';
+}
+function breakdown(shows) {
+  if (!shows.length) return empty('No matching paid tickets.');
+  const table = entries => '<table class="showTable"><thead><tr><th scope="col">Show</th><th scope="col">Paid visits</th><th scope="col">Spend</th><th scope="col">Avg. paid</th></tr></thead><tbody>'+
+    entries.map(r => '<tr><th scope="row"><a href="index.html?v=json-b467#show-'+encodeURIComponent(r.show)+'">'+esc(r.name)+'</a></th><td>'+r.visits+'</td><td>'+esc(money(r.spend))+'</td><td>'+esc(money(r.spend/r.visits))+'</td></tr>').join('')+'</tbody></table>';
+  const remainder = shows.slice(8);
+  return table(shows.slice(0,8)) + (remainder.length
+    ? '<details class="moneyMore"><summary>More shows ('+remainder.length+')</summary>'+table(remainder)+'</details>' : '');
+}
+function populateControls() {
+  const options={year:'All years',show:'All shows',ticket:'All ticket types',source:'All sources',type:'All production types'};
+  for (const [key,label] of Object.entries(options)) {
+    const values=new Map(records.map(r=>[r[key],key==='show'?r.name:r[key]]));
+    const sorted=[...values].sort((a,b)=>key==='year'?b[0].localeCompare(a[0]):a[1].localeCompare(b[1]));
+    $(key).innerHTML=option('all',label)+sorted.map(([v,t])=>option(v,t)).join('');
+  }
+  $('filters').hidden=false;
+}
+function render() {
+  const rows=records.filter(r=>fields.every(k=>k==='currency'||filters[k]==='all'||r[k]===filters[k]));
+  const known=rows.filter(r=>r.price!==null);
+  const currencies=[...new Set(known.map(r=>r.currency))].sort();
+  if (currencies.length && !currencies.includes(filters.currency)) filters.currency=currencies.includes('USD')?'USD':currencies[0];
+  $('currency').innerHTML=(currencies.length ? currencies : [filters.currency]).map(c=>option(c,currencyLabel(c))).join('');
+  $('currency').disabled=!currencies.length;
+  fields.forEach(k=>$(k).value=filters[k]);
+  const active=fields.filter(k=>k!=='currency'&&filters[k]!=='all').map(k=>$(k).selectedOptions[0].textContent);
+  $('filterDescription').textContent=[...(active.length?active:['All visits']),currencyLabel(filters.currency)].join(' · ');
+  const priced=known.filter(r=>r.currency===filters.currency), paid=priced.filter(r=>r.price>0);
+  const comps=rows.filter(r=>r.ticket==='Comp / Free').length, spend=sum(paid);
+  const shows=new Map();
+  for (const r of paid) {
+    const item=shows.get(r.show)||{name:r.name,show:r.show,visits:0,spend:0};
+    item.visits++; item.spend+=r.price; shows.set(r.show,item);
+  }
+  const ranked=[...shows.values()].sort((a,b)=>b.spend-a.spend||a.name.localeCompare(b.name));
+  const priceOrder=[...paid].sort((a,b)=>a.price-b.price);
+  const low=priceOrder[0], high=priceOrder[priceOrder.length-1];
+  const today=localDay(), totalLabel=priced.length ? money(spend) : '—';
+  const note=(label,value)=>'<li><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></li>';
+  const tickets='<ul class="ticketNotes">'+note('Median paid',money(median(paid.map(r=>r.price))))+
+    note('Highest ticket',high?money(high.price)+' · '+high.name:'—')+note('Lowest paid ticket',low?money(low.price)+' · '+low.name:'—')+
+    note('Highest total for one show',ranked.length?money(ranked[0].spend)+' · '+ranked[0].name:'—')+'</ul>';
+  const period=filters.year==='all'||filters.year===today.slice(0,4) ? panel('Recent spend','<dl class="metrics">'+periodTotals(paid,today).map(([l,v])=>metric(l,priced.length?money(v):'—')).join('')+'</dl>') : '';
+  const coverage=known.length+' of '+rows.length+' matching visits have a recorded price. '+priced.length+' in '+currencyLabel(filters.currency)+'. Comp count includes all currencies.';
+  visibleMonths=groupSpend(paid,'month');
+  const summary='<section class="spendSummary"><div class="spendHeading"><h2>Recorded ticket spend · '+esc(currencyLabel(filters.currency))+'</h2><strong>'+esc(totalLabel)+'</strong></div><dl class="metrics">'+metric('Paid visits',paid.length)+metric('Average paid',paid.length?money(spend/paid.length):'—')+metric('Comp / free',comps)+'</dl><p class="coverageText">'+esc(coverage)+'</p></section>';
+  $('report').innerHTML=summary+(rows.length?'<div class="moneyGrid">'+period+panel('Ticket prices',tickets)+calendar(visibleMonths)+panel('Spend by show',breakdown(ranked),true)+panel('Spend by year',rank(groupSpend(paid,'year'),true))+panel('By ticket type',rank(groupSpend(paid,'ticket')))+panel('By source or vendor',rank(groupSpend(paid,'source')))+panel('By production type',rank(groupSpend(paid,'type')))+panel('Cumulative spend',cumulative(visibleMonths),true)+'</div>':empty('No visits match these filters.'));
+  $('report').setAttribute('aria-busy','false');
+  if ($('heatYear')) { drawCalendar(); $('heatYear').onchange=e=>{calendarYear=e.target.value;drawCalendar();}; }
+}
+$('filters').addEventListener('change',event=>{
+  const key=event.target.id;
+  if (!fields.includes(key)) return;
+  filters[key]=event.target.value;
+  calendarYear='';
+  render();
+});
+$('reset').onclick=()=>{Object.assign(filters,defaults);calendarYear='';render();};
+loadCuebookData({cache:'no-store',attendanceOnly:true}).then(db=>{
+  records=Object.values(db.performances||{}).filter(p=>p.date&&!p.cancelled&&!p.canceled&&!p.pending&&!['cancelled','canceled','pending','planned'].includes(String(p.status||'').toLowerCase())).map(p=>visit(p,db));
+  populateControls();render();
+}).catch(error=>{ $('report').setAttribute('aria-busy','false');$('report').textContent='Could not load ticket history. '+error.message; });
+</script>
+</body>
+</html>

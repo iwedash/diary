@@ -1,7 +1,7 @@
 (function(global){
 'use strict';
 const DEFAULT_MANIFEST='manifest.json';
-const BUILD_TOKEN='json-b465';
+const BUILD_TOKEN='json-b467';
 const ESSENTIAL_PATHS=new Set(['core.json','cast.json','credits.json','sources.json','attendance-overrides.json']);
 function cuePath(path){return String(path||'').split('?')[0].split('#')[0];}
 function isJsonFile(file){const path=String(file.path||'');return file.kind==='data'||file.kind==='sources'||/\.json(?:$|[?#])/i.test(path);}
@@ -83,6 +83,14 @@ async function loadCuebookData(options={}){
   if(manifest.schemaVersion!==13)throw new Error(`Unsupported Cuebook schema ${manifest.schemaVersion}`);
   const base=manifestPath.slice(0,manifestPath.lastIndexOf('/')+1);
   const jsonFiles=(manifest.files||[]).filter(isJsonFile);
+  // Spending reports need the attendance fields and corrections, without any cast or archive dictionaries from sidecar files.
+  if(options.attendanceOnly){
+    const files=jsonFiles.filter(f=>['core.json','attendance-overrides.json'].includes(cuePath(f.path)));
+    if(!files.some(f=>cuePath(f.path)==='core.json'))throw new Error('Cuebook manifest is missing core.json');
+    const parts=await loadFiles(files,base,cache,onProgress,'attendance',0,files.length);
+    const attendance=Object.assign({},...parts.map(part=>part.data));
+    return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
+  }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
   if(!sourceMeta)throw new Error('Cuebook manifest is missing sources.json');
   const essential=jsonFiles.filter(f=>ESSENTIAL_PATHS.has(cuePath(f.path))||f===sourceMeta);
