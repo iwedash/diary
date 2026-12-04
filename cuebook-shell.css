@@ -37,3 +37,11 @@ html.cueFrame :is(.cueMast,#cueMenu) :focus-visible { outline: 3px solid #a72363
 }
 @media(max-width:355px) { .cueMast .cueMenuOpener span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; } }
 @media print { html.cueFrame body > .cueMast,html.cueFrame #cueMenu { display:none!important; } }
+
+.cueSkip { position:absolute; left:12px; top:0; transform:translateY(-115%); padding:10px 14px; z-index:1; background:white; color:#173b61; }
+.cueSkip:focus { top:6px; transform:none; }
+html.cueFrame #cueMenu .cueContext:empty { display:none; }
+html.cueFrame #cueMenu .cueContext section { margin-top:12px; padding:14px 10px 8px; border:0; border-radius:8px; background:#eff4f8; }
+html.cueFrame #cueMenu .cueContext h3 { color:#173650; font-size:16px; }
+html.cueFrame #cueMenu .cueContext button { min-height:44px; text-align:left; padding:5px 8px; color:#193d63!important; font-size:15px; background:transparent!important; border:0; border-radius:6px; }
+html.cueFrame #cueMenu .cueContext :is(a,button):hover { background:#dbe8f2!important; }

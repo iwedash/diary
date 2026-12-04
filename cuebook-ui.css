@@ -557,3 +557,38 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   html.cueFrame body #app .showProductionSelect select { flex:1; }
   html.cueFrame body #app .showIdentity442 { padding:13px;gap:12px; }
 }
+
+@media screen {
+  .visitContent { min-width:0; }
+  html.cueFrame #app .visitToolbar { display:flex; flex-wrap:wrap; gap:6px; }
+  html.cueFrame #app .visitToolbar .btn { min-height:44px; }
+  html.cueFrame body #app .showIdentity442 { border:0; border-bottom:1px solid #bacbda; border-radius:0; background:transparent; padding:6px 0 16px; }
+  html.cueFrame body #app .showIdentity442 .showArtwork { box-shadow:0 2px 5px #122d4d1a!important; }
+  html.cueFrame body #app .showOverviewStats { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; margin:0 0 16px!important; }
+  html.cueFrame body #app .showOverviewStats>div { padding:13px!important; border:0!important; }
+  html.cueFrame body #app .showOverviewStats>div+div { border-left:1px solid #d1dde6!important; }
+  html.cueFrame body #app :is(.showRecent442,.showPerfCard,.showMostSeen) { padding:clamp(12px,2vw,22px)!important; }
+  .showListHeading { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  html.cueFrame #app .showListHeading a { display:inline-flex; align-items:center; min-height:44px; color:#194b73; font:600 14px Arial,sans-serif; text-underline-offset:3px; }
+  html.cueFrame body #app :is(.showMostSeen,.showListHeading,.showPerfCard,.showRolesCard) h2 { font:700 19px/1.25 Arial,sans-serif!important; color:#142f50!important; margin:0!important; text-transform:none!important; letter-spacing:normal!important; }
+  html.cueFrame body #app .showMostSeen>button { min-height:44px; padding:0 6px!important; color:#194b73!important; font-size:14px!important; }
+  html.cueFrame body #app .showMostSeenPeople>a { min-height:44px; font:500 14px/1.35 Arial,sans-serif!important; }
+  html.cueFrame body #app .showMostSeenPeople b { font-size:13px!important; }
+  html.cueFrame #app .showVisitList { list-style:none; padding:0; margin:6px 0 0; }
+  .showVisitList li { border-top:1px solid #d5dfe8; }
+  html.cueFrame body #app .showVisitList a { display:grid; grid-template-columns:minmax(125px,.8fr) minmax(140px,1.4fr) minmax(110px,1fr) auto; align-items:center; gap:6px 14px; min-height:58px; padding:9px 3px; font:400 14px/1.4 Arial,sans-serif; color:#243f58; text-decoration:none; }
+  .showVisitList a:hover,.showVisitList a:focus-visible { background:#eef4f8; }
+  .showVisitList :is(.showVisitWhen,.showVisitPlace,.showVisitDetails) { display:grid; min-width:0; }
+  .showVisitList time { color:#184d79; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .showVisitList :is(span,small) { color:#506477; font-size:13px; }
+  .showVisitDetails:empty { display:none; }
+  .showVisitNumber { justify-self:end; font-variant-numeric:tabular-nums; }
+  html.cueFrame body #app .showRoleTileMeta,html.cueFrame body #app .showRoleTileTop { font-size:13px!important; line-height:1.4!important; }
+  html.cueFrame #app :is(.showVisitList,.showMostSeen,.showRolesCard,.showListHeading) :focus-visible { outline:2px solid #962058; outline-offset:-2px; }
+}
+@media screen and (max-width:650px) {
+  html.cueFrame body #app .showVisitList a { grid-template-columns:minmax(105px,.8fr) minmax(0,1.4fr); gap:3px 10px; }
+  .showVisitNumber { grid-column:1; grid-row:2; justify-self:start; }
+  .showVisitDetails { grid-column:2; }
+  html.cueFrame body #app .showMostSeenPeople { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+}
