@@ -1,0 +1,39 @@
+html.cueFrame { scroll-padding-top: 76px; }
+html.cueFrame.cueMenuOpen { overflow: hidden; }
+html.cueFrame body { margin: 0!important; padding-left: 0!important; padding-bottom: 0!important; }
+html.cueFrame body #app.wrap { padding-bottom: max(30px,env(safe-area-inset-bottom))!important; }
+html.cueFrame .cueMast,html.cueFrame #cueMenu { box-sizing: border-box; font: 16px/1.4 Arial,Helvetica,sans-serif; }
+html.cueFrame body > .cueMast { position: sticky!important; top: 0; z-index: 55; width: 100%; margin: 0; padding: 0!important; border: 0; border-bottom: 1px solid #526d89; color: white!important; background: #122d4d!important; }
+.cueMast *,#cueMenu * { box-sizing: border-box; }
+.cueMastInner { max-width: 1200px; min-height: 60px; margin: auto; padding: 6px clamp(10px,3vw,30px); display: grid; grid-template-columns: auto minmax(0,460px) auto; align-items: center; justify-content: space-between; gap: 14px; }
+html.cueFrame .cueMast a.cueMastBrand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; color: white!important; }
+.cueMastBrand b { font-size: 20px; }
+.cueMastBrand img { flex: none; object-fit: contain; margin: 0; }
+.cueMast #globalSearch { display: flex; width: 100%; align-items: center; gap: 0; margin: 0; padding: 0; border: 1px solid #64809b; border-radius: 8px; background: #fff; }
+html.cueFrame .cueMast #topQ { flex: 1; min-width: 0; height: 44px; min-height: 44px; margin: 0; padding: 0 10px; font: 16px/1.3 Arial,sans-serif; border: 0!important; border-radius: 8px; background: #fff!important; color: #132e4b!important; }
+.cueMast input::placeholder { color: #506580; opacity: 1; }
+html.cueFrame .cueMast button,html.cueFrame #cueMenu button { cursor: pointer; font: 600 14px Arial,sans-serif; border-radius: 7px; margin: 0; min-width: 44px; min-height: 44px; box-shadow: none; }
+html.cueFrame .cueMast form button { display: grid; place-items: center; color: #204d79!important; background: #fff!important; padding: 0; border: 0; }
+.cueMast svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+html.cueFrame .cueMast .cueMenuOpener { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; color: white!important; background: #204669!important; border: 1px solid #7892ac; }
+html.cueFrame #cueMenu { position: fixed; inset: 0 0 0 auto; width: min(405px,94vw); height: 100%; height: 100dvh; max-height: 100%; max-width: 100%; overflow: auto; overscroll-behavior: contain; margin: 0; padding: max(18px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom)); border: 0; border-left: 1px solid #a1b2c0; border-radius: 0; background: #fff!important; color: #162e49!important; }
+#cueMenu::backdrop { background: rgb(10 27 45 / 52%); }
+#cueMenu:not([open]) { display: none!important; }
+.cueMenuHeading { display: flex; align-items: center; justify-content: space-between; }
+html.cueFrame #cueMenu h2 { margin: 0; font: 650 24px/1.2 Arial,sans-serif; color: #142e4e; }
+html.cueFrame #cueMenu button { color: #142e4e!important; background: #edf3f8!important; border: 1px solid #a8bcca; font-size: 24px; }
+#cueMenu nav { display: block; }
+html.cueFrame #cueMenu nav section { margin: 15px 0 0; padding: 13px 0 0; border: 0; border-top: 1px solid #d3dfe9; border-radius: 0; background: transparent; box-shadow: none; }
+#cueMenu section > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 6px; }
+html.cueFrame #cueMenu h3 { margin: 0 6px 5px; color: #4c6075; font: 600 13px/1.4 Arial,sans-serif; }
+html.cueFrame #cueMenu a { display: flex; align-items: center; min-height: 44px; padding: 5px 8px; border-radius: 6px; color: #193d63!important; font: 600 15px/1.35 Arial,sans-serif; text-decoration: none; background: transparent; }
+html.cueFrame #cueMenu a:hover,html.cueFrame #cueMenu a[aria-current] { background: #e8f1f7; }
+html.cueFrame #cueMenu a[aria-current] { box-shadow: inset 3px 0 #ac2864; }
+html.cueFrame :is(.cueMast,#cueMenu) :focus-visible { outline: 3px solid #a72363!important; outline-offset: -3px!important; }
+@media(max-width:600px) {
+  .cueMastInner { gap: 8px; grid-template-columns: auto minmax(0,1fr) auto; padding: 5px 10px; min-height: 56px; }
+  .cueMastBrand b { display: none; }
+  html.cueFrame .cueMast .cueMenuOpener { padding: 0 8px; }
+}
+@media(max-width:355px) { .cueMast .cueMenuOpener span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; } }
+@media print { html.cueFrame body > .cueMast,html.cueFrame #cueMenu { display:none!important; } }

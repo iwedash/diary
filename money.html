@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Money · Cuebook</title>
-  <link rel="stylesheet" href="cuebook-ui.css?v=json-b468">
-  <script src="cuebook-attendance.js?v=json-b468"></script>
-  <script src="data-loader.js?v=json-b468"></script>
+  <link rel="stylesheet" href="cuebook-ui.css?v=json-b469">
+  <script src="cuebook-attendance.js?v=json-b469"></script>
+  <script src="data-loader.js?v=json-b469"></script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
@@ -97,13 +97,7 @@
   </style>
 </head>
 <body class="cueUtility moneyPage">
-<header class="utilityHeader"><div class="utilityHeaderInner">
-  <a class="utilityHome" href="index.html?v=json-b468#home">Cuebook</a>
-  <details class="utilityMenu"><summary>Menu</summary><nav aria-label="Cuebook pages">
-    <a href="index.html?v=json-b468#diary">Diary</a><a href="castbook.html?v=json-b468">Cast Book</a>
-    <a href="index.html?v=json-b468#companions">Companions</a><a href="qa.html?v=json-b468">Data Health</a>
-  </nav></details>
-</div></header>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b469"><script src="cuebook-shell.js?v=json-b469"></script>
 <main class="moneyMain">
   <h1>Money</h1>
   <details id="filters" class="moneyFilters" hidden>
@@ -241,7 +235,7 @@ function cumulative(totals) {
 function breakdown(shows) {
   if (!shows.length) return empty('No matching paid tickets.');
   const table = entries => '<table class="showTable"><thead><tr><th scope="col">Show</th><th scope="col">Paid visits</th><th scope="col">Spend</th><th scope="col">Avg. paid</th></tr></thead><tbody>'+
-    entries.map(r => '<tr><th scope="row"><a href="index.html?v=json-b468#show-'+encodeURIComponent(r.show)+'">'+esc(r.name)+'</a></th><td>'+r.visits+'</td><td>'+esc(money(r.spend))+'</td><td>'+esc(money(r.spend/r.visits))+'</td></tr>').join('')+'</tbody></table>';
+    entries.map(r => '<tr><th scope="row"><a href="index.html?v=json-b469#show-'+encodeURIComponent(r.show)+'">'+esc(r.name)+'</a></th><td>'+r.visits+'</td><td>'+esc(money(r.spend))+'</td><td>'+esc(money(r.spend/r.visits))+'</td></tr>').join('')+'</tbody></table>';
   const remainder = shows.slice(8);
   return table(shows.slice(0,8)) + (remainder.length
     ? '<details class="moneyMore"><summary>More shows ('+remainder.length+')</summary>'+table(remainder)+'</details>' : '');
