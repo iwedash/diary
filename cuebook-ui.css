@@ -592,3 +592,35 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   .showVisitDetails { grid-column:2; }
   html.cueFrame body #app .showMostSeenPeople { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
 }
+
+/* Build 471: use the shared show-page controls in Roles and Company too. */
+@media screen {
+  html.cueFrame body #app :is(.showRolesCard,.companySnapshot,.showGridCard,.companyChanges) h2 {
+    font:700 19px/1.25 Arial,sans-serif!important; color:#142f50!important;
+    text-transform:none!important; letter-spacing:normal!important;
+  }
+  html.cueFrame #app .showRoleTile {
+    min-height:100px; border:1px solid #bacbda!important; border-radius:8px!important;
+    background:#fff!important; box-shadow:none!important;
+  }
+  html.cueFrame #app .showRoleTile:is(:hover,:focus-visible) { background:#eef4f8!important; border-color:#6887a5!important; }
+  html.cueFrame #app .showRoleTileTop { color:#31546f!important; }
+  html.cueFrame #app .showRolePersonHead>a { color:#194b73!important; font:600 16px/1.35 Arial,sans-serif!important; }
+  html.cueFrame #app .showRolePersonHead>b { color:#173650!important; font:600 19px Arial,sans-serif!important; }
+  html.cueFrame #app .showRolePerson :is(.roleDateSpan,summary) { color:#425972!important; font:400 13px/1.45 Arial,sans-serif!important; }
+  html.cueFrame #app .showRolePerson summary { display:flex; align-items:center; min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+  html.cueFrame #app .showRoleDates>a { display:flex; align-items:center; min-height:44px; background:#edf3f8!important; color:#194b73!important; font:400 14px/1.4 Arial,sans-serif!important; }
+  html.cueFrame #app .roleCountTrack { background:#e0e8ef!important; }
+  html.cueFrame #app .roleCountTrack span { background:#426d95!important; }
+  html.cueFrame #app .companySnapshot select { min-height:44px; font:16px/1.4 Arial,sans-serif; color:#173650; border-color:#9aafc2; }
+  html.cueFrame #app .companySnapshot>.link { display:inline-flex; align-items:center; min-height:44px; color:#194b73!important; }
+  html.cueFrame #app .gridExports>summary { display:flex; align-items:center; min-height:44px; color:#194b73!important; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+  html.cueFrame #app :is(.showRoleTile,.showRoleDates>a,.showRolePerson summary,.companySnapshot select,.companySnapshot>.link,.gridExports>summary):focus-visible { outline:2px solid #962058!important; outline-offset:2px; }
+}
+@media screen and (max-width:650px) {
+  html.cueFrame #app .showRolePersonHead { grid-template-columns:22px minmax(0,1fr) auto!important; gap:8px!important; }
+  html.cueFrame #app .showRolePersonHead>a { overflow-wrap:anywhere; }
+  html.cueFrame #app .showRolePerson :is(details,.roleDateSpan,.roleCountTrack) { margin-left:30px!important; }
+  html.cueFrame #app .showRoleDates { display:grid; grid-template-columns:minmax(0,1fr); }
+  html.cueFrame #app .showGridCard>.sliderHead { align-items:flex-start; flex-wrap:wrap; }
+}
