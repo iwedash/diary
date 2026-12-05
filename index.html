@@ -819,6 +819,11 @@ html{background:var(--blush)!important}body{background:radial-gradient(circle at
 .rolesControls{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:12px!important}.rolesToolbar{flex:1 1 420px!important}.rolesModes{display:flex!important;gap:8px!important;flex-wrap:wrap!important}.rolesSplit{display:grid!important;grid-template-columns:1fr 1fr!important;gap:18px!important}.rolesExplainer{color:var(--muted)!important;margin-bottom:12px!important}.rolesRankRow{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:12px!important;align-items:center!important;padding:11px 4px!important;border-bottom:1px solid var(--line)!important;color:var(--black)!important;text-decoration:none!important}.rolesRankPerson{display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important;flex-wrap:wrap!important}.rolesRankName{font-weight:950!important;font-size:16px!important;text-transform:uppercase!important}.rolesRankMetric{display:flex!important;align-items:baseline!important;gap:5px!important}.rolesRankMetric b{font-size:22px!important;color:var(--berry)!important}.rolesRankMetric small,.rolesRankSeen{font-size:10px!important;color:var(--muted)!important;text-transform:uppercase!important;letter-spacing:.07em!important}
 @media(max-width:760px){.topInner{grid-template-columns:minmax(0,1fr) auto!important;padding:12px 14px!important}.globalSearch{grid-column:1/-1!important;order:3!important}.menuButton{min-width:96px!important;padding:0 12px!important}.wrap{padding:14px!important}.hero h1{font-size:clamp(38px,12.5vw,62px)!important}.castListRow,.coverListRow,.creditListRow{grid-template-columns:minmax(118px,40%) minmax(0,1fr)!important;min-height:64px!important}.castRoleCell,.coverRoleCell,.creditRoleCell,.castNameCell,.coverNameCell,.creditEntityCell{padding:13px 14px!important}.roleText,.coverRoleText,.creditRoleCell{font-size:12px!important}.entityName{font-size:13.5px!important}.entityCreditLine{grid-template-columns:1fr!important;gap:3px!important;padding:12px 2px!important}.entityCreditLineRoles{grid-column:1!important}.rolesSplit{grid-template-columns:1fr!important}.rolesRankRow{grid-template-columns:minmax(0,1fr) auto!important}.rolesRankSeen{grid-column:1/-1!important}.menuLinks{grid-template-columns:1fr!important}}
 @media print{.menuButton,.menuPanel,.menuBackdrop,.entityHistoryCluster{display:none!important}}
+body #app .personAppearanceTable [hidden]{display:none!important}
+.profileRoleList summary{cursor:pointer;padding:9px 0}
+.profileRoleList .rolePersonHistory{padding:0 10px 6px}
+.profileRoleList .rolePersonHistory h3{font-size:.9rem;margin:10px 0 4px}
+.profileRoleList .rolePersonHistory small{white-space:nowrap;color:#526578}
 /* Roles rankings */
 .roleRankPanel { min-width:0; }
 .roleRankPanel .rolePersonLine { display:grid; grid-template-columns:minmax(0,1fr) auto 10px; align-items:center; column-gap:12px; row-gap:2px; min-height:48px; padding:6px 2px; cursor:pointer; }
@@ -2139,7 +2144,7 @@ function rolesSeenBreakdown(personId){
   return sections;
 }
 
-function rolesSeenList(title, entries){
+function rolesSeenList(title, entries, statuses){
   if (!entries.size) return '';
   const byShow = new Map();
   for (const {showId, label} of entries.values()){
@@ -2147,7 +2152,10 @@ function rolesSeenList(title, entries){
     byShow.get(showId).push(label);
   }
   const items = [...byShow].sort(([a],[b])=>showTitle(a).localeCompare(showTitle(b))).map(([showId, labels])=>
-    `<li><a href="#show-${idNum(showId)}">${esc(showTitle(showId))}</a><span>${labels.sort((a,b)=>a.localeCompare(b)).map(esc).join(' · ')}</span></li>`
+    `<li><a href="#show-${idNum(showId)}">${esc(showTitle(showId))}</a><span>${labels.sort((a,b)=>a.localeCompare(b)).map(label=>{
+      const covers = statuses?.get(showId+'|'+norm(label));
+      return esc(label)+(covers?.size?' <small>('+[...covers].map(t=>esc(cueCoverShort(t))).join(', ')+')</small>':'');
+    }).join(' · ')}</span></li>`
   ).join('');
   return `<h3>${title}</h3><ul>${items}</ul>`;
 }
@@ -2897,7 +2905,12 @@ function cuePersonRoleTable(id,roleStats){
         statusText=status.length?status.join(', '):'Regular',dateText=`${fmtDate(r.first,true)}${r.last!==r.first?` – ${fmtDate(r.last,true)}`:''}`;
     return `<div class="personDataRow"><span class="personDataCell">${roleHtml}</span><span class="personDataCell"><a href="#show-${r.showId}">${esc(showTitle(r.showId))}</a></span><span class="personDataCell"><b>${num(r.count)}</b></span><span class="personDataCell">${esc(statusText)}</span><span class="personDataCell">${esc(dateText)}</span><span class="personDataCell ${history?'personRoleHistoryGood':'personRoleHistoryMuted'}">${esc(history||'—')}</span><span class="personMobileRoleTop"><span class="personMobileRoleName">${roleHtml}</span><span class="personMobileRoleCount">${num(r.count)}×</span></span><span class="personMobileRoleMeta"><a href="#show-${r.showId}">${esc(showTitle(r.showId))}</a><span>·</span><span>${esc(statusText)}</span><span>·</span><span>${esc(dateText)}</span></span>${history?`<span class="personMobileRoleHistory">${esc(history)}</span>`:''}</div>`;
   }).join('');
-  return `<section class="personTableCard personRoleTable"><div class="personTableHead"><div><h2>Roles & tracks</h2></div></div><div class="personDataTable"><div class="personDataHeader"><span>Role</span><span>Show</span><span>Seen</span><span>Status</span><span>Dates</span><span>Your history</span></div>${rows}</div></section>`;
+  const {principals,ensemble,other}=rolesSeenBreakdown(id);
+  const statuses=new Map(roleStats.map(r=>[r.key,r.coverTypes]));
+  const split=num(principals.size)+' principal'+(principals.size===1?'':'s')+' / '+num(ensemble.size)+' ensemble track'+(ensemble.size===1?'':'s');
+  return `<section class="personTableCard personRoleTable"><details class="profileRoleList"><summary><strong>Roles &amp; tracks</strong> · ${split}</summary>
+    <div class="rolePersonHistory">${rolesSeenList('Principals',principals,statuses)}${rolesSeenList('Ensemble tracks',ensemble,statuses)}${rolesSeenList('Other appearances',other,statuses)}</div>
+    <details><summary>Role dates and performance counts</summary><div class="personDataTable"><div class="personDataHeader"><span>Role</span><span>Show</span><span>Seen</span><span>Status</span><span>Dates</span><span>Your history</span></div>${rows}</div></details></details></section>`;
 }
 function cuePersonProductionSummary266(groups){
   let pgs=cuePersonProductionGroups266(groups);if(groups.length<8||pgs.length<2)return'';
@@ -2922,27 +2935,39 @@ function cuePersonAppearanceFilters266(groups){
   </div>`;
 }
 function cueBindPersonFilters266(){
-  let box=document.querySelector('[data-person-filters]');if(!box)return;
+  let box=document.querySelector('[data-person-filters]');const more=document.querySelector('[data-person-more]');
+  let expanded=false;
   let rows=[...document.querySelectorAll('.personAppearanceTable .personDataRow[data-show]')];
   let apply=()=>{
-    let f={};box.querySelectorAll('select').forEach(s=>f[s.dataset.filter]=s.value);
+    let f={};box?.querySelectorAll('select').forEach(s=>f[s.dataset.filter]=s.value);
+    let matches=0;
     rows.forEach(r=>{
       let ok=(!f.show||r.dataset.show===f.show)&&(!f.production||r.dataset.production===f.production)&&(!f.role||r.dataset.roles.split('|').includes(f.role))&&(!f.status||r.dataset.status.split('|').includes(f.status))&&(!f.year||r.dataset.year===f.year);
-      r.hidden=!ok;
+      if(ok) matches++;
+      r.hidden=!ok || (!expanded && matches>5);
     });
+    if(more){
+      more.hidden=matches<=5;
+      more.textContent=expanded?'Show fewer':'Show all '+num(matches)+' performances';
+      more.setAttribute('aria-expanded',String(expanded));
+    }
+    const empty=document.querySelector('[data-person-empty]');
+    if(empty) empty.hidden=matches>0;
   };
-  box.querySelectorAll('select').forEach(s=>s.addEventListener('change',apply));
+  box?.querySelectorAll('select').forEach(s=>s.onchange=()=>{expanded=false;apply();});
+  if(more) more.onclick=()=>{expanded=!expanded;apply();};
+  apply();
 }
 function cuePersonAppearanceTable(groups){
   if(!groups.length)return'';
   let filters=cuePersonAppearanceFilters266(groups),prodSummary=cuePersonProductionSummary266(groups);
-  let rows=groups.map(g=>{
+  let rows=groups.map((g,index)=>{
     let cover=g.apps.find(a=>a.coverType),tone=cover?cueCoverRowTone(cover.coverType):'',rolesNorm=[...new Set(g.apps.map(a=>norm(cueAppearanceRoleLabel(a))))],
         statuses=[...new Set(g.apps.map(a=>a.coverType?cueCoverShort(a.coverType):'regular'))],prod=creditProductionKey(g.perf);
     let rolesHtml=g.apps.map(a=>{let role=cueAppearanceRoleLabel(a),status=a.coverType?cueCoverShort(a.coverType):'',onFor=coverOnForName(a),rid=idNum(a.roleId);
       return `<div class="personRoleAssignment">${rid?`<a href="#role-${rid}"><b>${esc(role)}</b></a>`:`<b>${esc(role)}</b>`}${status?`<span class="personDataMeta">${esc(status)}${onFor?` · on for ${esc(onFor)}`:''}</span>`:''}</div>`;}).join('');
     let mobileDate=`${fmtDate(g.perf.date,true)} ${cueDateYear(g.perf.date)}${g.perf.time?` · ${g.perf.time}`:''}`,mobileMeta=[venueName(g.perf.venueId),g.perf.type].filter(Boolean).join(' · ');
-    return `<div class="personDataRow${tone?' '+tone:''}" data-show="${idNum(g.perf.showId)}" data-production="${esc(prod)}" data-roles="${esc(rolesNorm.join('|'))}" data-status="${esc(statuses.join('|'))}" data-year="${esc(cueDateYear(g.perf.date))}">
+    return `<div class="personDataRow${tone?' '+tone:''}" ${index>=5?'hidden':''} data-show="${idNum(g.perf.showId)}" data-production="${esc(prod)}" data-roles="${esc(rolesNorm.join('|'))}" data-status="${esc(statuses.join('|'))}" data-year="${esc(cueDateYear(g.perf.date))}">
       <span class="personDataCell personDataDate"><a href="#perf-${g.perf.id}">${esc(fmtDate(g.perf.date,true))}</a><span class="personDataMeta">${esc(cueDateYear(g.perf.date))}</span></span>
       <span class="personDataCell personDataShow"><a href="#show-${g.perf.showId}"><b>${esc(showTitle(g.perf.showId))}</b></a><span class="personDataMeta">${esc(g.perf.time||'')}</span></span>
       <span class="personDataCell personDataRole">${rolesHtml}</span>
@@ -2954,7 +2979,7 @@ function cuePersonAppearanceTable(groups){
       <span class="personMobileAppearanceMeta">${esc(mobileMeta)}</span>
     </div>`;
   }).join('');
-  return `<section class="personTableCard personAppearanceTable"><div class="personTableHead"><div><h2>Appearance history</h2><p>${num(groups.length)} recorded performance${groups.length===1?'':'s'}, newest first.</p></div></div>${prodSummary}${filters}<div class="personDataTable"><div class="personDataHeader"><span>Date</span><span>Show</span><span>Role / Track</span><span>Status</span><span>Venue</span><span>Type</span></div>${rows}</div></section>`;
+  return `<section class="personTableCard personAppearanceTable"><div class="personTableHead"><div><h2>Appearance history</h2><p>${num(groups.length)} recorded performance${groups.length===1?'':'s'}, newest first.</p></div></div>${prodSummary}${filters}<div class="personDataTable"><div class="personDataHeader"><span>Date</span><span>Show</span><span>Role / Track</span><span>Status</span><span>Venue</span><span>Type</span></div>${rows}</div><p data-person-empty hidden>No matching appearances.</p>${groups.length>5?`<button type="button" class="btn secondary" data-person-more aria-expanded="false">Show all ${num(groups.length)} performances</button>`:''}</section>`;
 }
 function cuePersonCoTable266(id,groups){
   let data=cuePersonCoData266(id,groups),cross=data.people.filter(r=>r.productionCount>=2),prodGroups=data.productionGroups.filter(pg=>pg.perfIds.size>=2&&pg.people.size);
@@ -2993,7 +3018,7 @@ function personView(id){
   let specialHtml=specialRows.length?`<section class="personTableCard"><div class="personTableHead"><div><h2>Special appearances</h2></div></div><div class="personDataTable">${specialRows.map(x=>`<a class="personDataRow" style="grid-template-columns:90px minmax(180px,1fr) minmax(150px,1fr)" href="#perf-${x.perf.id}"><span class="personDataCell personDataDate">${esc(fmtDate(x.perf.date,true))}</span><span class="personDataCell"><b>${esc(showTitle(x.perf.showId))}</b></span><span class="personDataCell">${esc(x.r.appearanceType||x.r.context||'Special Appearance')}</span></a>`).join('')}</div></section>`:'';
   let secondary=[assignmentGroups.length?personCompanyAssignmentsHtml(assignmentGroups):'',musicianHtml,creditGroups.length?`<section class="card personCreditBlock"><div class="personSectionHead"><div><h2>Creative & production work</h2><p>Offstage credits only. Cover assignments do not appear here.</p></div></div>${creditFamiliesHtml(eid)}</section>`:''].filter(Boolean).join('');
   let empty=!groups.length&&!specialRows.length&&!assignmentGroups.length&&!musicianRows.length&&!creditGroups.length?'<div class="empty">No linked performance or credit history.</div>':'';
-  shell(`<div class="personArchiveWrap">${header}${facts}${cuePersonTimeline266(groups)}${cuePersonAppearanceTable(groups)}${cueCoverageProfile266(groups)}${cuePersonRoleTable(id,roleStats)}${cuePersonCoTable266(id,groups)}${specialHtml}${secondary}${empty}</div>`);
+  shell(`<div class="personArchiveWrap">${header}${facts}${cuePersonRoleTable(id,roleStats)}${cuePersonTimeline266(groups)}${cuePersonAppearanceTable(groups)}${cueCoverageProfile266(groups)}${cuePersonCoTable266(id,groups)}${specialHtml}${secondary}${empty}</div>`);
   requestAnimationFrame(cueBindPersonFilters266);
 }
 
