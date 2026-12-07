@@ -532,6 +532,7 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   html.cueFrame body #app .showTabs { display:flex!important;gap:0!important;padding:0!important;margin-bottom:12px!important;border:0!important;border-bottom:1px solid #b9cbdc!important;border-radius:0!important;background:transparent!important; }
   html.cueFrame body #app .showTabs>a { flex:0 1 auto;display:grid!important;place-items:center;min-height:44px!important;padding:5px clamp(8px,2.2vw,22px)!important;font:600 14px/1.3 Arial,sans-serif!important;border-radius:0!important;color:#334f6c!important; }
   html.cueFrame body #app .showTabs>a[aria-current] { background:#fff!important;color:#102d4c!important;box-shadow:inset 0 -3px #a52661!important; }
+  #app .showTabs>a:focus-visible { outline:2px solid #962058;outline-offset:-3px; }
   html.cueFrame .showProductionSelect { display:flex;align-items:center;gap:12px;margin:0 0 15px;color:#30485f;font:600 14px/1.3 Arial,sans-serif; }
   html.cueFrame #app .showProductionSelect select { font:16px Arial,sans-serif!important;min-height:44px;max-width:100%;min-width:0;padding:7px 10px;border:1px solid #9aafc2;background:#fff;color:#173650;border-radius:6px; }
   html.cueFrame #app .allShowRoles { display:inline-flex;align-items:center;min-height:44px;color:#204e7d;text-underline-offset:3px; }
@@ -562,7 +563,7 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   .visitContent { min-width:0; }
   html.cueFrame #app .visitToolbar { display:flex; flex-wrap:wrap; gap:6px; }
   html.cueFrame #app .visitToolbar .btn { min-height:44px; }
-  html.cueFrame body #app .showIdentity442 { border:0; border-bottom:1px solid #bacbda; border-radius:0; background:transparent; padding:6px 0 16px; }
+  html.cueFrame body #app .showIdentity442 { border:0; border-radius:0; background:transparent; padding:6px 0; margin-bottom:0; }
   html.cueFrame body #app .showIdentity442 .showArtwork { box-shadow:0 2px 5px #122d4d1a!important; }
   html.cueFrame body #app .showOverviewStats { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; margin:0 0 16px!important; }
   html.cueFrame body #app .showOverviewStats>div { padding:13px!important; border:0!important; }
@@ -623,6 +624,18 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   html.cueFrame #app .showRolePerson :is(details,.roleDateSpan,.roleCountTrack) { margin-left:30px!important; }
   html.cueFrame #app .showRoleDates { display:grid; grid-template-columns:minmax(0,1fr); }
   html.cueFrame #app .showGridCard>.sliderHead { align-items:flex-start; flex-wrap:wrap; }
+}
+
+/* On phones, the cover status travels with the performer's name. */
+#app .castNameStatus { display:none; }
+@media screen and (max-width:760px) {
+  #app .castRoleCell .roleCoverStatus { display:none; }
+  #app .castNameCell .castNameStatus {
+    display:inline-block; vertical-align:baseline; white-space:nowrap;
+    padding:1px 4px; margin:0!important; border:1px solid currentColor; border-radius:4px;
+    font:700 11px/1.2 Arial,sans-serif!important; letter-spacing:0!important;
+    text-decoration:none; text-transform:none;
+  }
 }
 
 /* Show role histories */
