@@ -1516,7 +1516,7 @@ const ROLE_ALIASES={
   'Wicked':{'The Wizard – Act 2':'The Wizard','The Wonderful Wizard of Oz':'The Wizard','Doctor Dillamond':'Doctor Dillamond','Dr. Dillamond':'Doctor Dillamond'},
   'Cats: The Jellicle Ball':{'Cassandra/Skimbleshanks':'Cassandra / Skimbleshanks','Skimbleshanks':'Cassandra / Skimbleshanks','Mistoffelees':'Magical Mister Mistoffelees','Booth Singer/Police Officer/Server':'Booth Singer / Police Officer / Server','Booth Singer / Police Officer / Server':'Booth Singer / Police Officer / Server','Booth Singer/Server':'Booth Singer / Police Officer / Server','Booth Singer / Server':'Booth Singer / Police Officer / Server','DJ':'DJ Griddlebone'},
   'Mamma Mia!':{'Donna':'Donna Sheridan','Sophie':'Sophie Sheridan','Father Alexander':'Father Alexandrios','Father Alexandrios / Ensemble':'Father Alexandrios','Pepper / Ensemble':'Pepper'},
-  'Phantom of the Opera':{'Rauol':'Raoul','Raoul / Vicomte de Chagny':'Raoul','Carlotta Guidicelli':'Carlotta','Mme. Giry':'Madame Giry','Monsieur André':'Monsieur André','Andre':'Monsieur André','Monsieur Firmin':'Monsieur Firmin','Firmin':'Monsieur Firmin','Ubaldo Piangi':'Ubaldo Piangi','Piangi':'Ubaldo Piangi','Piagni':'Ubaldo Piangi','Meg Giry':'Meg Giry','Meg':'Meg Giry','Christine':'Christine Daaé'}
+  'Phantom of the Opera':{'Rauol':'Raoul','Raoul / Vicomte de Chagny':'Raoul','Carlotta':'Carlotta Guidicelli','Mme. Giry':'Madame Giry','Monsieur Andre':'Monsieur André','André':'Monsieur André','Andre':'Monsieur André','Monsieur Firmin':'Monsieur Firmin','Firmin':'Monsieur Firmin','Ubaldo Piangi':'Ubaldo Piangi','Piangi':'Ubaldo Piangi','Piagni':'Ubaldo Piangi','Meg Giry':'Meg Giry','Meg':'Meg Giry','Christine':'Christine Daaé'}
 };
 const CREDIT_SUBTITLES={
   'Creative':'Authors, designers, direction, choreography, and core creative credits.',
@@ -2659,7 +2659,11 @@ function showRolePerformers(role, roleIndex) {
 
 function showRolesForShow(showId, ps, selectedRole) {
   const roles = showRoleHistory(showId, ps);
-  const selected = roles.findIndex(role => role.label === selectedRole);
+  let selected = roles.findIndex(role => role.label === selectedRole);
+  if (selected < 0 && selectedRole) {
+    const alias = ROLE_ALIASES[showTitle(showId)]?.[selectedRole];
+    if (alias) selected = roles.findIndex(role => role.label === alias);
+  }
   const groups = showProductionGroups(showPerfs.get(idNum(showId)) || []);
   const active = groups.find(g => g.key === state.production || g.performances.some(p => p.performanceMetadata?.previousProductionKeys?.some(k => 'key:' + norm(k) === state.production)));
   const heading = showIdentity442(showId, ps, active?.label) + showMenu(showId, 'roles') + showProductionNav(showId, groups, active?.key || '');
@@ -2687,7 +2691,7 @@ function showRolesForShow(showId, ps, selectedRole) {
   } else {
     body = '<p>No recorded roles yet.</p>';
   }
-  shell(heading + back + `<section class="card showRolesCard" id="show-role-history"><h2>${esc(selectedRole || 'Roles seen')}</h2>${body}</section>`);
+  shell(heading + back + `<section class="card showRolesCard" id="show-role-history"><h2>${esc(roles[selected]?.label || 'Roles seen')}</h2>${body}</section>`);
 
   document.getElementById('show-role-history').addEventListener('click', event => {
     if (event.target.closest('a')) return;
