@@ -2140,8 +2140,14 @@ function home(){
   const onThisWeekSection=anniversaryTable('This Week in Past Years','Past years',onThisWeek,'No performances from this week in prior years yet.');
   const ranking=`<section class="grid twoCol homeShowRanks"><div class="card"><h2>Top Shows</h2>${rankedRows(showTop,8,true)}</div><div class="card recentTopShows"><h2>Top Shows · Last 12 Months</h2>${rankedRows(recentShowTop,8,true)}</div></section>`;
   shell(`<header class="editionHead"><h1>Home</h1></header>
-    <div class="homeColumns"><div class="homeHistory">${homeSpotlight(latest)}${recentSeenTable(latestRows)}</div>
-    <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}${onThisSection}${onThisWeekSection}</div></div>${ranking}${diaryArchivePanel(years)}`);
+    <div class="homeHistory">
+      ${homeSpotlight(latest)}
+      ${ranking}
+      <div class="homeColumns">
+        <div>${recentSeenTable(latestRows)}</div>
+        <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}${onThisSection}${onThisWeekSection}</div>
+      </div>
+    </div>${diaryArchivePanel(years)}`);
 }
 function diaryHref(changes={}){const params=new URLSearchParams({q:state.q||'',year:state.year||'all',month:state.month||'all',type:state.type||'all',layout:state.layout||'list',companion:state.companion||'all',date:state.date||'',limit:state.limit||'240',...(state.weekStart?{weekStart:state.weekStart}:{}),...changes});
  if(params.get('layout')==='calendar'&&state.calendarMonth){
