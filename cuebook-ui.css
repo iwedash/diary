@@ -624,3 +624,58 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   html.cueFrame #app .showRoleDates { display:grid; grid-template-columns:minmax(0,1fr); }
   html.cueFrame #app .showGridCard>.sliderHead { align-items:flex-start; flex-wrap:wrap; }
 }
+
+/* Show role histories */
+#app .showRoleTable { width:100%; border-collapse:collapse; border-spacing:0; margin:8px 0 0; color:#19354e; font:14px/1.35 Arial,sans-serif; }
+#app .showRoleTable th, #app .showRoleTable td { padding:5px 10px; text-align:left; vertical-align:middle; border:0; border-bottom:1px solid #dae4ed; }
+#app .showRoleTable thead th { color:#495f76; background:#f2f6fa; font-size:12px; font-weight:600; }
+#app .showRoleTable .roleNumber { text-align:right; font-variant-numeric:tabular-nums; width:1%; white-space:nowrap; }
+#app .showRoleTable .roleRange { color:#495f76; font-size:13px; font-variant-numeric:tabular-nums; }
+#app .showRoleTable .roleSummaryRow { cursor:pointer; }
+#app .showRoleTable .roleSummaryRow:is(:hover,:focus-within) { background:#f3f7fa; }
+#app .showRoleTable .roleToggle { display:inline-flex; align-items:center; gap:7px; min-height:28px; padding:2px 0; margin:0; border:0; background:none; box-shadow:none; color:#214e73; font:inherit; font-weight:600; text-align:inherit; cursor:pointer; }
+#app .roleToggle::before { content:''; flex:none; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); }
+#app .roleToggle[aria-expanded="true"]::before { transform:rotate(45deg); }
+#app .showRoleTable .rolePanel { padding:4px 8px 6px 20px; background:#f8fafc; }
+#app .rolePanel .showRoleTable { margin:0; }
+#app .showRoleTable [hidden] { display:none!important; }
+#app .showRoleTable a { color:#214e73; text-underline-offset:2px; }
+#app .showRoleTable :is(a,button):focus-visible { outline:2px solid #962058; outline-offset:2px; }
+#app .roleVisitLinks { list-style:none; padding:0; margin:0; }
+#app .roleVisitLinks a, #app .rolePageLink { display:inline-block; padding:5px 0; font-size:13px; }
+@media (max-width:650px) {
+  #app .showRoleTable { font-size:13px; }
+  #app .showRoleTable th, #app .showRoleTable td { padding:3px 5px; }
+  #app .showRoleTable .roleLeader { display:none; }
+  #app .showRoleTable .rolePanel { padding:4px 0 5px 8px; }
+  #app .showRoleTable .roleToggle { min-height:33px; }
+  #app .showRoleTable .roleRange { width:36%; font-size:12px; }
+}
+
+/* Align each month's visit total with its Monday–Sunday week segments. */
+#app .attendanceChart { margin-bottom:12px; padding:14px; }
+#app .attendanceChartHead { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+#app .attendanceChartHead h2 { margin:0; }
+#app .attendanceChartHead>span, #app .attendanceChartKey { font:12px/1.35 Arial,sans-serif; color:#495f76; }
+#app .attendanceChartKey { display:flex; gap:12px; margin:6px 0; }
+#app .attendanceChartKey span::before { content:''; display:inline-block; width:8px; height:8px; background:#38678e; border-radius:2px; margin-right:4px; }
+#app .attendanceChartKey span+span::before { background:#287c83; }
+#app .attendanceMonths { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; }
+#app .attendanceMonth { min-width:0; }
+#app .attendanceMonthLink { display:grid; justify-items:center; gap:3px; text-align:center; color:#233f59; font:12px/1.25 Arial,sans-serif; text-decoration:none; }
+#app .attendanceMonthTrack { height:58px; width:65%; max-width:42px; background:#eaf1f7; display:flex; align-items:end; border-radius:3px; overflow:hidden; }
+#app .attendanceMonthTrack i { width:100%; height:var(--fill); background:#38678e; }
+#app .attendanceWeekBars { display:grid; grid-template-columns:repeat(var(--week-slots),minmax(0,1fr)); align-items:stretch; gap:2px; width:100%; height:34px; padding:4px 2px; margin:2px 0 0; border:0; border-radius:2px; background:transparent; box-shadow:none; cursor:pointer; }
+#app .attendanceWeekBars i { min-width:0; background:linear-gradient(to top,#287c83 var(--fill),#e4eff0 var(--fill)); }
+#app .attendanceWeekBars:is(:hover,[aria-expanded="true"]) { background:#d4e8e9; }
+#app .attendanceChart :is(button,a):focus-visible { outline:2px solid #962058; outline-offset:1px; }
+#app .attendanceWeeksPanel { padding-top:9px; margin-top:8px; border-top:1px solid #cddce5; }
+#app .attendanceWeeksPanel h3 { margin:0 0 4px; }
+#app .attendanceWeeksPanel ul { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0; padding:0; list-style:none; }
+#app .attendanceWeeksPanel a { display:flex; align-items:center; gap:8px; padding:6px 0; font:13px/1.4 Arial,sans-serif; color:#214e73; }
+@media (max-width:650px) {
+  #app .attendanceMonths { grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px 7px; }
+  #app .attendanceMonthTrack { height:38px; }
+  #app .attendanceWeekBars { height:26px; }
+  #app .attendanceChartHead>span { font-size:11px; }
+}
