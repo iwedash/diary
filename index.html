@@ -1820,8 +1820,15 @@ function visiblePerformanceCastNote(a){
 function actualSubstitutionsSection(id){
   let rows=(perfApps.get(idNum(id))||[]).filter(a=>a.coverType||coverOnForName(a)||a.onstageSwing).sort(compareCastImportance);
   if(!rows.length)return'';
-  let body=rows.map(a=>{let role=personSeenDisplayRole(a),person=personLabelFromAppearance(a),status=/vacation[ _]swing/i.test(a.coverType||'')?'V/S':a.coverType?labelCover(a.coverType):(a.onstageSwing?'O/Sw':'cover'),onFor=coverOnForName(a)||'',tone=(coverToneClass(a.coverType||status)||'cover-other').replace(/^cover-/,'');return `<tr class="atpTone atp-${esc(tone)}"><td data-label="Role / track">${esc(role)}</td><td data-label="Performer">${esc(person)}</td><td class="actualStatusCell" data-label="Status">${esc(status)}</td><td data-label="On for">${esc(onFor||'—')}</td></tr>`;}).join('');
-  return `<details class="card actualChangesCard" id="at-this-performance"><summary>At This Performance <small>${rows.length} covers</small></summary><div class="statsTableWrap actualChangesWrap"><table class="statsRankTable actualChangesTable"><thead><tr><th>Role / track</th><th>Performer</th><th>Status</th><th>On for</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
+  const covers=rows.map(a=>{
+    const status=/vacation[ _]swing/i.test(a.coverType||'')?'V/S':a.coverType?labelCover(a.coverType):(a.onstageSwing?'O/Sw':'cover');
+    return {person:personLabelFromAppearance(a),role:personSeenDisplayRole(a),status,
+      tone:coverToneClass(a.coverType||status)||'cover-other',onFor:coverOnForName(a)||'—'};
+  });
+  const preview=covers.slice(0,2).map(c=>`<span class="visitCoverLine"><b>${esc(c.person)}</b> · ${esc(c.role)} <span class="pill cover ${esc(c.tone)}">${esc(c.status)}</span></span>`).join('');
+  const body=covers.map(c=>`<tr class="atpTone atp-${esc(c.tone.replace(/^cover-/,''))}"><td data-label="Role / track">${esc(c.role)}</td><td data-label="Performer">${esc(c.person)}</td><td class="actualStatusCell" data-label="Status">${esc(c.status)}</td><td data-label="On for">${esc(c.onFor)}</td></tr>`).join('');
+  return `<details class="card actualChangesCard" id="at-this-performance"><summary><span class="visitCoverPreview"><strong>At This Performance</strong>${preview}${covers.length>2?`<span class="visitMoreCovers">+${num(covers.length-2)} more</span>`:''}</span></summary><div class="statsTableWrap actualChangesWrap"><table class="statsRankTable actualChangesTable"><thead><tr><th>Role / track</th><th>Performer</th><th>Status</th><th>On for</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
+
 }
 
 function legacyPerformanceToolsAndNav(p,id){
@@ -1930,6 +1937,7 @@ function deriveEntityCreditLinks(){
 function nameList(row){let ids=nameIds(row);return ids.personIds.map(personName).concat(ids.orgIds.map(orgName)).filter(Boolean).join(', ') || row.raw || ''}
 function linkedNameList(row){return entityDrawerList(row);}
 function buildIndexes(){
+  searchNames=undefined;
   people=arr(raw.people);shows=arr(raw.shows);venues=arr(raw.venues);roles=arr(raw.roles);perfs=arr(raw.performances);apps=arr(raw.appearances);
   creative=arr(raw.creativeCredits);expanded=arr(raw.expandedCredits);orch=arr(raw.orchestraCredits);music=arr(raw.musicStaff);songs=arr(raw.songLists);orgs=arr(raw.organizations);entities=arr(raw.entities);entityLinks=arr(raw.entityCreditLinks);
   coverPools=arr(raw.coverPools);specialAppearances=arr(raw.specialAppearances);companyAssignments=arr(raw.companyAssignments);productionAlternates=arr(raw.productionAlternates);aboveTitle=arr(raw.aboveTitleProducers);presenters=arr(raw.presentingOrganizations);marketing=arr(raw.marketingAndPress);ticketing=arr(raw.ticketingRevenue);dance=arr(raw.danceCaptains);fight=arr(raw.fightCaptains);assoc=arr(raw.associateCreativeTeam);prodMgmt=arr(raw.productionManagement);musicTech=arr(raw.musicTechnology);effects=arr(raw.specialEffects);consultants=arr(raw.creativeConsultants);programArchive=arr(raw.programArchive);snapshots=arr(raw.productionMetadataSnapshots);
@@ -1955,7 +1963,71 @@ function perfCode(p){let m=String(p.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
 function compactCode(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function perfSearchText(p){return [perfCode(p),showTitle(p.showId),fmtDate(p.date),p.date,p.time,p.type,venueName(p.venueId),seatDisplay(p),ticketDisplay(p),attended(p).join(' '),p.notes].filter(Boolean).join(' ');}
 function findPerformanceByCode(q){let c=compactCode(q);if(!c)return null;let hits=perfs.filter(p=>perfCode(p)===c);return hits.length?hits.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]:null;}
-function codeSuggestionRows(q,limit=10){let rawQ=String(q||'').trim();let compact=compactCode(rawQ),nq=norm(rawQ);if(!rawQ)return[];let used=new Set(),rows=[];function add(row){let key=row.kind+'|'+row.id;if(used.has(key)||rows.length>=limit)return;used.add(key);rows.push(row);}sortedPerfs.filter(p=>compact&&perfCode(p).startsWith(compact)).slice(0,limit).forEach(p=>add({kind:'performance',id:p.id,code:perfCode(p),title:perfTitle(p),meta:[performanceNumber(p)?`Show #${performanceNumber(p)}`:'',fmtDate(p.date),p.time,venueName(p.venueId)].filter(Boolean).join(' · '),href:'#perf-'+p.id}));sortedPerfs.filter(p=>nq&&norm(perfSearchText(p)).includes(nq)).slice(0,limit).forEach(p=>add({kind:'performance',id:p.id,code:perfCode(p),title:perfTitle(p),meta:[performanceNumber(p)?`Show #${performanceNumber(p)}`:'',fmtDate(p.date),p.time,venueName(p.venueId)].filter(Boolean).join(' · '),href:'#perf-'+p.id}));shows.filter(x=>nq&&norm(x.title||x.name).includes(nq)).slice(0,4).forEach(x=>add({kind:'show',id:x.id,code:'SHOW',title:x.title||x.name,meta:`${num((showPerfs.get(idNum(x.id))||[]).length)} views`,href:'#show-'+x.id}));people.filter(x=>nq&&norm([x.name||x.displayName,...(x.aliases||[])].join(' ')).includes(nq)).slice(0,4).forEach(x=>add({kind:'person',id:x.id,code:'PERSON',title:x.name||x.displayName,meta:`${num((personApps.get(idNum(x.id))||[]).length)} appearances`,href:'#person-'+x.id}));venues.filter(x=>nq&&norm([x.name,x.city].join(' ')).includes(nq)).slice(0,4).forEach(x=>add({kind:'venue',id:x.id,code:'VENUE',title:x.name,meta:x.city||'',href:'#venue-'+x.id}));return rows;}
+let searchNames;
+function buildSearchNames(){
+  const names=new Map();
+  function add(href,kind,title,aliases,count,meta){
+    let row=names.get(href);
+    if(!row){row={href,kind,title,meta,count,terms:new Set()};names.set(href,row);}
+    for(const term of [title,...aliases])if(term)row.terms.add(norm(term));
+  }
+  for(const show of shows){
+    const count=(showPerfs.get(idNum(show.id))||[]).length;
+    add('#show-'+show.id,'show',showTitle(show.id),[],count,num(count)+(count===1?' visit':' visits'));
+  }
+  for(const e of entities){
+    const pid=personIdFromEntityId(e.id),canonical=pid?entityIdForPerson(pid):e.id;
+    const entity=E.get(canonical)||e,personId=personIdFromEntityId(canonical),person=P.get(personId);
+    const visits=personId?(personApps.get(personId)||[]).length:0;
+    const credits=(entityLinksByEntity.get(String(canonical))||[]).length||entity.creditCount||0;
+    const meta=visits?num(visits)+(visits===1?' appearance':' appearances'):num(credits)+' linked credits';
+    add(entityHash(canonical),personId?'person':'organization',person?.name||entity.name,[e.name,e.sortName,...(e.aliases||[])],visits||credits,meta);
+  }
+  for(const person of people){
+    const eid=entityIdForPerson(person.id),href=entityHash(eid);
+    const canonical=P.get(personIdFromEntityId(eid)),name=canonical?.name||E.get(eid)?.name||person.name||person.displayName;
+    const count=(personApps.get(idNum(canonical?.id||person.id))||[]).length;
+    add(href,personIdFromEntityId(eid)?'person':'organization',name,[person.name,person.displayName,...(person.aliases||[])],count,num(count)+' appearances');
+  }
+  return [...names.values()];
+}
+function namedSearchMatches(q){
+  if(!searchNames)searchNames=buildSearchNames();
+  const hits=[];
+  for(const row of searchNames){
+    let score=3;
+    for(const term of row.terms){
+      if(term===q){score=0;break;}
+      if(term.startsWith(q))score=1;
+      else if(score>2&&term.includes(q))score=2;
+    }
+    if(score<3)hits.push({row,score});
+  }
+  return hits.sort((a,b)=>a.score-b.score||b.row.count-a.row.count||a.row.title.localeCompare(b.row.title)).map(hit=>hit.row);
+}
+function matchingVisits(q){
+  const code=compactCode(q);
+  return sortedPerfs.filter(p=>norm(perfSearchText(p)).includes(q)||(code&&compactCode(perfCode(p)).includes(code)));
+}
+function codeSuggestionRows(query,limit=10){
+  const q=norm(query);
+  if(!q)return [];
+  const rows=[],seen=new Set();
+  function add(href,kind,code,title,meta){
+    if(!seen.has(href)&&rows.length<limit){seen.add(href);rows.push({href,kind,code,title,meta});}
+  }
+  function addVisit(p){add('#perf-'+p.id,'performance',perfCode(p),perfTitle(p),[fmtDate(p.date),p.time,venueName(p.venueId)].filter(Boolean).join(' · '));}
+  const exact=findPerformanceByCode(q);
+  if(exact)addVisit(exact);
+  for(const h of namedSearchMatches(q).slice(0,4))add(h.href,h.kind,h.kind.toUpperCase(),h.title,h.meta);
+  const compact=compactCode(q);
+  if(compact)for(const p of sortedPerfs.filter(p=>perfCode(p).startsWith(compact)).slice(0,limit))addVisit(p);
+  for(const p of matchingVisits(q).slice(0,5))addVisit(p);
+  for(const v of venues.filter(v=>norm([v.name,v.city].join(' ')).includes(q)).slice(0,4))add('#venue-'+v.id,'venue','VENUE',v.name,v.city||'');
+  rows.splice(limit-1);
+  rows.push({href:'#search?'+new URLSearchParams({q:query}),kind:'',code:'SEARCH',title:'View all results',meta:query});
+  return rows;
+}
 function randomPerformance(){if(!perfs.length)return null;return perfs[Math.floor(Math.random()*perfs.length)];}
 function goRandomPerformance(){let p=randomPerformance();if(p)go('#perf-'+p.id);}window.goRandomPerformance=goRandomPerformance;
 function performanceTimeRank(p){let t=String(p?.time||'').toLowerCase();if(/morning/.test(t))return 0;if(/matinee|afternoon/.test(t))return 1;if(/evening|night/.test(t))return 2;let m=t.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/);if(m){let h=Number(m[1])%12+(m[3]==='pm'?12:0),min=Number(m[2]||0);return h<12?0:h<17?1:2+(h*60+min)/10000;}return 9;}
@@ -2194,7 +2266,34 @@ function diary(){
   shell(`${hero('Diary',`${num(list.length)} matching performances`,'small')}<section class="card diaryControls"><div class="diaryMode"><a class="btn ${state.layout==='calendar'?'secondary':''}" href="${esc(diaryHref({layout:'list'}))}" aria-current="${state.layout==='calendar'?'false':'page'}">List</a><a class="btn ${state.layout==='calendar'?'':'secondary'}" href="${esc(diaryHref({layout:'calendar'}))}" aria-current="${state.layout==='calendar'?'page':'false'}">Calendar</a></div><form class="toolbar" id="diaryFilters"><input name="q" aria-label="Search diary" placeholder="Show, theatre, companion…" value="${esc(state.q||'')}"><select name="year" aria-label="Year"><option value="all">All years</option>${years.map(y=>`<option value="${esc(y)}" ${state.year===y?'selected':''}>${esc(y)}</option>`).join('')}</select><select name="month" aria-label="Month"><option value="all">All months</option>${monthLabels.map((m,i)=>{let v=String(i+1).padStart(2,'0');return `<option value="${v}" ${state.month===v?'selected':''}>${m}</option>`}).join('')}</select><select name="type" aria-label="Production type"><option value="all">All types</option>${types.map(t=>`<option ${state.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select><button class="btn">Apply</button><a class="btn secondary" href="#diary">Reset</a></form></section>${content||'<section class="card empty">No matching performances.</section>'}${list.length>shown.length?`<a class="btn secondary" href="${esc(diaryHref({limit:String(limit+240)}))}">Show more · ${num(list.length-shown.length)} remaining</a>`:''}`);
   $('#diaryFilters').onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target);go(diaryHref({q:fd.get('q')||'',year:fd.get('year')||'all',month:fd.get('month')||'all',type:fd.get('type')||'all',limit:'240',weekStart:''}));};
 }
-function searchView(){let q=norm(state.q);let perfMatches=[],showMatches=[],entityMatches=[],personMatches=[],venueMatches=[],roleMatches=[];if(q){perfMatches=sortedPerfs.filter(p=>norm(perfSearchText(p)).includes(q)||compactCode(perfCode(p)).includes(compactCode(state.q))).slice(0,80);showMatches=shows.filter(s=>norm(s.title||s.name).includes(q)).slice(0,40);entityMatches=entities.filter(e=>norm([e.name,e.sortName,e.entityType].join(' ')).includes(q)).sort((a,b)=>((entityLinksByEntity.get(String(b.id))||[]).length||b.creditCount||0)-((entityLinksByEntity.get(String(a.id))||[]).length||a.creditCount||0)).slice(0,80);personMatches=people.filter(p=>norm([p.name||p.displayName,...(p.aliases||[])].join(' ')).includes(q)).slice(0,30);venueMatches=venues.filter(v=>norm([v.name,v.city].join(' ')).includes(q)).slice(0,40);roleMatches=roles.filter(r=>norm([r.name,showTitle(r.showId)].join(' ')).includes(q)).slice(0,40);}shell(`${hero('Search',state.q?`Results for “${esc(state.q)}”.`:'Search the archive.','small')}<section class="grid twoCol"><div class="card"><h2>Performances</h2><div class="list">${perfMatches.map(perfRow).join('')||'<div class="empty">No performance results.</div>'}</div></div><div class="card"><h2>Entities</h2>${entityRows(entityMatches)}</div><div class="card"><h2>Shows</h2>${simpleRows(showMatches,s=>s.title||s.name,s=>`${(showPerfs.get(idNum(s.id))||[]).length} views`,'show')}</div><div class="card"><h2>People Index</h2>${simpleRows(personMatches,p=>p.name,p=>`${(personApps.get(idNum(p.id))||[]).length} appearances`,'person')}</div><div class="card"><h2>Venues</h2>${simpleRows(venueMatches,v=>v.name,v=>v.city||'','venue')}</div><div class="card"><h2>Roles</h2>${simpleRows(roleMatches,r=>r.name,r=>showTitle(r.showId),'role')}</div></section>`)}
+function searchView(){
+  const q=norm(state.q),heading=hero('Search',state.q?`Results for “${esc(state.q)}”`:'Search the archive.','small');
+  if(!q)return shell(heading);
+  const names=namedSearchMatches(q),best=names.slice(0,4),others=names.slice(4),visits=matchingVisits(q);
+  const section=(title,body)=>`<section class="card"><h2>${esc(title)}</h2>${body}</section>`;
+  const namedRows=list=>`<div class="list">${list.map(r=>`<a class="row" href="${esc(r.href)}"><span class="date">${esc(r.kind)}</span><span><b class="rowTitle">${esc(r.title)}</b><span class="rowMeta">${esc(r.meta)}</span></span></a>`).join('')}</div>`;
+  const sections=[];
+  if(best.length)sections.push(section('Best matches',namedRows(best)));
+  if(visits.length){
+    const more=visits.length>5?`<details id="allSearchVisits"><summary>View all ${num(visits.length)} visits</summary><div class="list"></div></details>`:'';
+    sections.push(section('Visits',`<div class="list">${visits.slice(0,5).map(perfRow).join('')}</div>${more}`));
+  }
+  for(const [kind,title] of [['show','More shows'],['person','More people'],['organization','More organizations']]){
+    const matches=others.filter(r=>r.kind===kind).slice(0,80);
+    if(matches.length)sections.push(section(title,namedRows(matches)));
+  }
+  const venueMatches=venues.filter(v=>norm([v.name,v.city].join(' ')).includes(q)).slice(0,40);
+  if(venueMatches.length)sections.push(section('Venues',simpleRows(venueMatches,v=>v.name,v=>v.city||'','venue')));
+  const roleMatches=roles.filter(r=>norm([r.name,showTitle(r.showId)].join(' ')).includes(q)).slice(0,40);
+  if(roleMatches.length)sections.push(section('Roles',simpleRows(roleMatches,r=>r.name,r=>showTitle(r.showId),'role')));
+  shell(heading+`<div class="searchResults">${sections.join('')||'<div class="card empty">No matching results.</div>'}</div>`);
+  const all=$('#allSearchVisits');
+  if(all)all.ontoggle=()=>{
+    const rest=all.querySelector('.list');
+    if(all.open&&!rest.childElementCount)rest.innerHTML=visits.slice(5).map(perfRow).join('');
+    all.querySelector('summary').textContent=all.open?'Show fewer visits':'View all '+num(visits.length)+' visits';
+  };
+}
 function simpleRows(list,titleFn,metaFn,type){return `<div class="list">${list.map(x=>`<a class="row" href="#${type}-${x.id}"><div class="date">${esc(type)}</div><div><div class="rowTitle">${esc(titleFn(x))}</div><div class="rowMeta">${esc(metaFn(x))}</div></div><span class="btn secondary">Open</span></a>`).join('')||'<div class="empty">No rows.</div>'}</div>`}
 function entityRows(list){return `<div class="list">${list.map(e=>{let count=(entityLinksByEntity.get(String(e.id))||[]).length||e.creditCount||0;let label=e.entityType==='organization'?'ORG':'PERSON';let name=txt(e.name)||`Unlabeled ${e.entityType}`;let meta=[e.entityType,count?`${num(count)} linked credits`:'no linked credits',e.status&&e.status!=='active'?e.status:''].filter(Boolean).join(' · ');return `<a class="row" href="${entityHash(e.id)}"><div class="date">${esc(label)}</div><div><div class="rowTitle">${esc(name)}</div><div class="rowMeta">${esc(meta)}</div></div><span class="btn secondary">Open</span></a>`}).join('')||'<div class="empty">No entities.</div>'}</div>`}
 function entitiesView(){let q=norm(state.q),type=state.type||'all';let list=entities.filter(e=>{let name=norm(e.name||e.sortName||'');return (type==='all'||e.entityType===type)&&(!q||name.includes(q));});if(!q)list=list.sort((a,b)=>((entityLinksByEntity.get(String(b.id))||[]).length||b.creditCount||0)-((entityLinksByEntity.get(String(a.id))||[]).length||a.creditCount||0)||String(a.name||'').localeCompare(String(b.name||''))).slice(0,500);else list=list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''))).slice(0,500);let typeLinks=['all','person','organization'].map(t=>`<a class="btn ${type===t?'':'secondary'}" href="#entities?type=${t}${state.q?'&q='+encodeURIComponent(state.q):''}">${esc(t==='all'?'All':t+'s')}</a>`).join('');shell(`${hero('Entities',`${num(entities.length)} official credited entities · people + organizations.`,true)}<section class="card"><form class="toolbar" id="entityFilter"><input name="q" placeholder="Search entities" value="${esc(state.q||'')}"><select name="type"><option value="all" ${type==='all'?'selected':''}>All types</option><option value="person" ${type==='person'?'selected':''}>People</option><option value="organization" ${type==='organization'?'selected':''}>Organizations</option></select><button class="btn">Search</button><a class="btn secondary" href="#entities">Top</a></form><div class="toolbar">${typeLinks}</div>${entityRows(list)}</section>`);$('#entityFilter').onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target);go('#entities?'+new URLSearchParams({q:fd.get('q')||'',type:fd.get('type')||'all'}).toString())};}
@@ -4402,4 +4501,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=0b8c270d"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=422ade95"></body></html>
