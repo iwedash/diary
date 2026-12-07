@@ -692,3 +692,62 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
   #app .attendanceWeekBars { height:26px; }
   #app .attendanceChartHead>span { font-size:11px; }
 }
+
+/* Home reading order also serves narrow screens and keyboard navigation. */
+#app .homeColumns { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; margin-bottom:16px; }
+#app :is(.homeHistory,.homeActivity) { display:flex; flex-direction:column; gap:12px; min-width:0; }
+#app .homeColumns :is(.card,.editionMetrics) { margin:0!important; min-width:0; }
+#app .homeActivity { container-type:inline-size; }
+#app .homeColumns .homeRecentRow { grid-template-columns:32px 60px minmax(0,1fr)!important; }
+#app .homeRecentRow .homeRecentMain { display:grid; justify-content:stretch; gap:2px; grid-column:3; grid-row:1; }
+#app .homeRecentRow .homeRecentMain .homeRecentVenue { display:block; grid-area:auto!important; text-align:left!important; font-size:12px!important; }
+#app .homeColumns .homeRecentNo, #app .homeColumns .homeRecentRow>.showArtwork { grid-row:1; }
+@container (max-width:650px) {
+  #app .homeActivity .attendanceMonths { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:10px; }
+}
+@media(max-width:900px) {
+  #app .homeColumns { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Stats shares Home's ink, denim and selected pink. */
+body[data-view="stats"] #app :is(.statsTotals,.statsTableCard,.statsCounting) {
+  background:white; color:var(--cb-ink); border:1px solid var(--cb-edge); border-radius:10px; box-shadow:none;
+}
+#app .statsTotals { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:12px 0; overflow:hidden; }
+#app .statsTotals>div { display:grid; align-content:center; gap:4px; padding:12px 16px; box-shadow:inset -1px 0 var(--cb-edge); }
+#app .statsTotals b { color:var(--cb-night); font:700 clamp(20px,2vw,30px)/1.05 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+#app .statsTotals span, #app .statsTrendHeading span, #app .statsYearAxis { color:var(--cb-muted); font:13px/1.35 Arial,sans-serif; }
+#app .statsTrend { padding:14px 16px 4px; }
+#app .statsTrendHeading { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; }
+#app .statsTrendHeading h2, #app .statsLeaders h2 { margin:0 0 4px; }
+#app .statsYearBars { display:flex; align-items:stretch; gap:clamp(2px,.5vw,8px); height:55px; margin:10px 0 0; border-bottom:1px solid var(--cb-edge); }
+#app .statsYearBars>span { display:flex; align-items:flex-end; justify-content:center; flex:1; min-width:0; }
+#app .statsYearBars>span:only-child { justify-content:start; }
+#app .statsYearBars i { width:100%; max-width:44px; min-height:0; background:var(--cb-denim); border-radius:3px 3px 0 0; }
+#app .statsYearBars .peak { background:#a94479; }
+#app .statsYearAxis { display:flex; justify-content:space-between; padding-top:2px; font-size:11px; }
+#app .statsTrend .statsRankTable tbody :is(th,td) { text-align:right; font-variant-numeric:tabular-nums; }
+#app .statsTrend .statsRankTable tbody th { position:static; background:inherit; text-align:left; color:var(--cb-ink); font-size:inherit; }
+#app .statsTrend .statsRankTable thead th:not(:first-child) { text-align:right; }
+#app .statsLeaders { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0; align-items:start; }
+#app .statsLeaders .statsTableCard { padding:14px 14px 4px; }
+#app .statsLeaders .rankedRow { min-height:40px; }
+#app .statsDisclosure>summary { cursor:pointer; color:var(--cb-denim); padding:10px 2px; font:600 13px/1.4 Arial,sans-serif; }
+#app .statsDisclosure>summary:focus-visible { outline:2px solid #9d386d; outline-offset:-2px; }
+#app .statsDisclosure[open] .statsTableWrap { margin-bottom:10px; }
+#app .statsCounting { padding:0 14px; }
+#app .statsCounting p { margin:0 0 12px; font-size:14px; }
+body[data-view="stats"] #app .statsRankTable thead th { color:white; background:var(--cb-night); }
+body[data-view="stats"] #app .statsRankTable tr:nth-child(even) td { background:#f2f6f9; }
+body[data-view="stats"] #app .statsRankTable tbody tr:is(:hover,:focus-within) td { background:#e5edf4; }
+body[data-view="stats"] #app .statsTableBadge { background:var(--cb-silver); color:var(--cb-denim); }
+@media(max-width:900px) {
+  #app .statsTotals { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #app .statsTotals>div { box-shadow:inset -1px -1px var(--cb-edge); padding:10px; }
+  #app .statsLeaders { grid-template-columns:minmax(0,1fr); }
+}
+
+@media(max-width:600px) {
+  body[data-view="stats"] #statsCompanionFilter { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:0; }
+  body[data-view="stats"] #statsCompanionFilter :is(select,.btn) { min-width:0; width:100%; min-height:40px; }
+}
