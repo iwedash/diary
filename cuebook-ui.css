@@ -751,3 +751,34 @@ body[data-view="stats"] #app .statsTableBadge { background:var(--cb-silver); col
   body[data-view="stats"] #statsCompanionFilter { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:0; }
   body[data-view="stats"] #statsCompanionFilter :is(select,.btn) { min-width:0; width:100%; min-height:40px; }
 }
+
+/* Visit selectors and month navigation */
+#app .compareVisitField { display:grid; align-content:start; gap:5px; min-width:0; }
+#app .compareProduction { color:var(--cb-denim); font-size:13px; font-weight:600; line-height:1.35; }
+#app .compareProductionNotice { margin:12px 0 0; padding:9px 12px; border-left:3px solid var(--cb-stitch); background:var(--cb-silver); color:var(--cb-night); }
+#app .calendarHeading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; margin-bottom:12px; }
+#app .calendarHeading h2 { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin:0; }
+#app .calendarNavigation { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:5px; max-width:100%; }
+#app .calendarNavigation :is(select,button) { min-height:44px; min-width:0; }
+#app .calendarNavigation .calendarStep { font-size:18px; padding:4px; }
+#app .calendarNavigation .calendarStep:disabled { opacity:.4; cursor:default; }
+@media(max-width:600px) {
+  #app .calendarNavigation { width:100%; }
+}
+#app .calendarPickDay, #app #calendarAgenda { display:none; }
+body #app .calendarNavigation :is(.calendarStep,select) { min-height:44px!important; }
+body #app .calendarNavigation .calendarStep { font:600 18px/1 Arial,sans-serif!important; }
+@media(max-width:760px) {
+  body #app .diaryCalendar { min-width:0!important; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; }
+  body #app .calendarWeekday { padding:4px 0; text-align:center; }
+  body #app .calendarDay { display:grid; place-items:center; min-height:44px; padding:0; background:transparent; border:0; }
+  body #app .calendarDay .calendarDate { margin:0; font-size:13px; }
+  body #app .calendarDay.hasVisit>:is(.calendarDate,a) { display:none; }
+  body #app .calendarPickDay { position:relative; display:block; width:100%; min-height:44px; margin:0; padding:0 0 4px; border:1px solid var(--cb-edge); border-radius:6px; background:var(--cb-silver); color:var(--cb-denim); font-size:14px; font-weight:700; cursor:pointer; }
+  body #app .calendarPickDay i { position:absolute; bottom:5px; left:50%; width:4px; height:4px; border-radius:50%; background:currentColor; transform:translateX(-50%); }
+  body #app .calendarPickDay[aria-pressed="true"] { color:white; background:var(--cb-denim); border-color:var(--cb-denim); }
+  body #app #calendarAgenda { display:block; margin-top:12px; padding-top:10px; border-top:1px solid var(--cb-edge); }
+  body #app #calendarAgenda h3 { margin:0 0 4px; color:var(--cb-muted); font-size:13px; }
+  body #app #calendarAgenda a { display:flex; align-items:baseline; gap:10px; padding:8px 2px; color:var(--cb-night); }
+  body #app #calendarAgenda small { flex:0 0 4em; color:var(--cb-muted); }
+}

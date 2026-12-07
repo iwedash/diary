@@ -1869,9 +1869,18 @@ function shell(inner){
   historyScroll=null;
   window.scrollTo({top,left:0,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top,left:0,behavior:'instant'}));
 }
+function rememberDiaryHash(){
+  lastDiaryHash=location.hash||'#diary';
+  try{sessionStorage.setItem('cuebook-last-diary',lastDiaryHash);}catch(_){}
+}
+function replaceViewHash(hash){
+  history.replaceState({...history.state,cueY:window.scrollY},'',hash);
+  lastRenderedHash=location.hash;
+  if(state.view==='diary')rememberDiaryHash();
+}
 function parseHash(){
 let h=location.hash.replace(/^#/,'')||'home',ix=h.indexOf('?'),route=decodeURIComponent(ix<0?h:h.slice(0,ix)),query=ix<0?'':h.slice(ix+1),m=route.match(/^([a-z]+)-(\d+)$/);
-Object.assign(state,{q:'',lookup:'',year:'all',type:'all',month:'all',eid:'',mode:route==='roles'?'unique':'seen',production:'',tab:'',role:'',weekStart:'',layout:'list',limit:'240',snapshot:'',metric:'visits',theatre:'',companion:'all',date:'',seat:'',heatyear:''});
+Object.assign(state,{q:'',lookup:'',year:'all',type:'all',month:'all',eid:'',mode:route==='roles'?'unique':'seen',production:'',tab:'',role:'',weekStart:'',layout:'list',limit:route==='people'?'60':'240',kind:'all',calendarMonth:'',calendarDay:'',show:'',a:'',b:'',snapshot:'',metric:'visits',theatre:'',companion:'all',date:'',seat:'',heatyear:''});
 new URLSearchParams(query).forEach((v,k)=>{state[k]=v;});
 // Historical role URLs double-encode labels; ordinary query values stay literal.
 if(state.role){try{state.role=decodeURIComponent(state.role);}catch(_){}}
@@ -2134,15 +2143,35 @@ function home(){
     <div class="homeColumns"><div class="homeHistory">${homeSpotlight(latest)}${recentSeenTable(latestRows)}</div>
     <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}${onThisSection}${onThisWeekSection}</div></div>${ranking}${diaryArchivePanel(years)}`);
 }
-function diaryHref(changes={}){return '#diary?'+new URLSearchParams({q:state.q||'',year:state.year||'all',month:state.month||'all',type:state.type||'all',layout:state.layout||'list',companion:state.companion||'all',date:state.date||'',limit:state.limit||'240',...(state.weekStart?{weekStart:state.weekStart}:{}),...changes}).toString();}
+function diaryHref(changes={}){const params=new URLSearchParams({q:state.q||'',year:state.year||'all',month:state.month||'all',type:state.type||'all',layout:state.layout||'list',companion:state.companion||'all',date:state.date||'',limit:state.limit||'240',...(state.weekStart?{weekStart:state.weekStart}:{}),...changes});
+ if(params.get('layout')==='calendar'&&state.calendarMonth){
+   params.set('calendarMonth',state.calendarMonth);
+   if(state.calendarDay)params.set('calendarDay',state.calendarDay);
+ }
+ return '#diary?'+params;
+}
 function diaryMonthTitle(key){return new Date(key+'-01T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});}
 function diaryCompactRow(p){return `<a class="diaryVisit" href="#perf-${p.id}"><div class="diaryVisitDate"><b>${esc(String(p.date).slice(8))}</b><span>${esc(copyDaypart(p)||'')}</span></div><div class="diaryVisitTitle"><strong>${esc(perfTitle(p))}</strong><span>${esc(venueName(p.venueId))}</span></div><div class="diaryVisitTicket">${esc(ticketMoney(p)||'')}${p.ticketType?`<small>${esc(p.ticketType)}</small>`:''}</div><span class="diaryVisitArrow" aria-hidden="true">→</span></a>`;}
-function diaryCalendarMonth(key,rows){
+function diaryCalendarMonth(key,rows,keys=[key]){
   let [year,month]=key.split('-').map(Number),offset=new Date(year,month-1,1).getDay(),days=new Date(year,month,0).getDate(),byDay=new Map();
   rows.forEach(p=>{let day=Number(p.date.slice(8));if(!byDay.has(day))byDay.set(day,[]);byDay.get(day).push(p);});
   let cells=Array.from({length:offset},()=>'<div class="calendarBlank" aria-hidden="true"></div>');
-  for(let day=1;day<=days;day++){let visits=(byDay.get(day)||[]).sort(comparePerformancesChronological);cells.push(`<div class="calendarDay ${visits.length?'hasVisit':''}"><span class="calendarDate">${day}</span>${visits.map(p=>`<a href="#perf-${p.id}"><small>${esc(copyDaypart(p))}</small><strong>${esc(perfTitle(p))}</strong></a>`).join('')}</div>`);}
-  return `<section class="card diaryMonth"><h2>${esc(diaryMonthTitle(key))} <small>${rows.length} visits</small></h2><p class="calendarHint">Swipe across to see the full week.</p><div class="diaryCalendarWrap" tabindex="0" aria-label="Monthly calendar"><div class="diaryCalendar">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="calendarWeekday">${d}</div>`).join('')}${cells.join('')}</div></div></section>`;
+  const savedDay=Number(state.calendarDay);
+  const selectedDay=key===state.calendarMonth&&byDay.has(savedDay)?savedDay:Math.max(...byDay.keys());
+  const dayName=day=>new Date(year,month-1,day).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const agenda=[];
+  for(let day=1;day<=days;day++){
+    const visits=(byDay.get(day)||[]).sort(comparePerformancesChronological);
+    const links=visits.map(p=>`<a href="#perf-${p.id}"><small>${esc(copyDaypart(p))}</small><strong>${esc(perfTitle(p))}</strong></a>`).join('');
+    const count=visits.length+' '+(visits.length===1?'visit':'visits');
+    const dayButton=visits.length?`<button type="button" class="calendarPickDay" data-calendar-day="${day}" aria-pressed="${day===selectedDay}" aria-controls="calendarAgenda" aria-label="${esc(dayName(day))}, ${count}">${day}<i aria-hidden="true"></i></button>`:'';
+    cells.push(`<div class="calendarDay ${visits.length?'hasVisit':''}"><span class="calendarDate">${day}</span>${dayButton}${links}</div>`);
+    if(visits.length)agenda.push(`<div data-agenda-day="${day}" ${day===selectedDay?'':'hidden'}><h3>${esc(dayName(day))}</h3>${links}</div>`);
+  }
+  const index=keys.indexOf(key);
+  const monthControl=(label,arrow,target)=>`<button type="button" class="btn secondary calendarStep" aria-label="${label} month with visits" data-calendar-step="${arrow}" value="${target||''}" ${target?'':'disabled'}>${arrow==='previous'?'←':'→'}</button>`;
+  const choices=keys.map(k=>`<option value="${k}" ${k===key?'selected':''}>${esc(diaryMonthTitle(k))}</option>`).join('');
+  return `<section class="card diaryMonth"><div class="calendarHeading"><h2>${esc(diaryMonthTitle(key))} <small>${num(rows.length)} ${rows.length===1?'visit':'visits'}</small></h2><div class="calendarNavigation" role="group" aria-label="Calendar navigation">${monthControl('Previous','previous',keys[index+1])}<select id="diaryCalendarPicker" aria-label="Jump to month and year">${choices}</select>${monthControl('Next','next',keys[index-1])}</div></div><div class="diaryCalendarWrap"><div class="diaryCalendar">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="calendarWeekday">${d}</div>`).join('')}${cells.join('')}</div></div><div id="calendarAgenda" aria-live="polite">${agenda.join('')}</div></section>`;
 }
 function diary(){
   const years=[...new Set(perfs.map(yearOf))].filter(Boolean).sort().reverse(),types=[...new Set(perfs.map(p=>p.type).filter(Boolean))].sort(),monthLabels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2194,9 +2223,23 @@ function qaView(){
 function peopleView(){
  const records=people.map(p=>{const apps=personApps.get(idNum(p.id))||[],credits=personCreditRows.get(idNum(p.id))||[];return {p,seen:new Set(apps.map(a=>a.performanceId)).size,credits:credits.length};}).filter(r=>r.seen||r.credits);
  shell(`<header class="collectionHeading"><h1>People</h1><span>${num(records.length)} people</span></header><section class="card collectionCard"><form class="collectionFilters peopleCollectionFilters" id="peopleFilter"><div class="collectionSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input name="q" aria-label="Find a person" placeholder="Find a person" value="${esc(state.q||'')}"></div><select name="kind" aria-label="People category"><option value="all">Everyone</option><option value="seen">Seen onstage</option><option value="credits">Creative & staff</option></select></form><div class="collectionResultLine"><span id="peopleCount" role="status"></span><span>Onstage / credits</span></div><div class="peopleLibrary" id="peopleLibrary"></div><button type="button" class="btn secondary collectionMore" id="morePeople">Show more</button></section>`);
- const form=$('#peopleFilter'),box=$('#peopleLibrary'),more=$('#morePeople');let limit=60;
+ const form=$('#peopleFilter'),box=$('#peopleLibrary'),more=$('#morePeople');
+ form.elements.kind.value=['seen','credits'].includes(state.kind)?state.kind:'all';
+ let limit=Math.max(60,Math.min(records.length,Math.floor(Number(state.limit))||60));
+ function remember(){
+   const params=new URLSearchParams();
+   if(form.elements.q.value)params.set('q',form.elements.q.value);
+   if(form.elements.kind.value!=='all')params.set('kind',form.elements.kind.value);
+   if(limit>60)params.set('limit',String(limit));
+   replaceViewHash('#people'+(params.size?'?'+params:''));
+ }
  function paint(){const q=norm(form.elements.q.value),kind=form.elements.kind.value,list=records.filter(r=>(kind!=='seen'||r.seen)&&(kind!=='credits'||r.credits)&&(!q||norm([r.p.name||r.p.displayName,...(r.p.aliases||[])].join(' ')).includes(q))).sort((a,b)=>(kind==='credits'?b.credits-a.credits:b.seen-a.seen||b.credits-a.credits)||String(a.p.name||'').localeCompare(String(b.p.name||'')));box.innerHTML=list.slice(0,limit).map((r,i)=>`<a class="peopleLibraryItem" href="#person-${r.p.id}"><span class="personMonogram artTone${Number(r.p.id)%4}" aria-hidden="true">${esc(cueInitials(r.p.name||r.p.displayName,2))}</span><span class="peopleLibraryName"><strong>${esc(r.p.name||r.p.displayName)}</strong><small>${r.seen?'Onstage':'Creative & staff'}</small></span><span class="peopleLibraryCounts"><b>${num(r.seen)}</b><small>${num(r.credits)}</small></span><span class="libraryArrow" aria-hidden="true">↗</span></a>`).join('')||'<div class="collectionEmpty">No matching people.</div>';$('#peopleCount').textContent=num(list.length)+' people';more.hidden=list.length<=limit;}
- form.elements.q.oninput=()=>{limit=60;paint();};form.elements.kind.onchange=()=>{limit=60;paint();};form.onsubmit=e=>{e.preventDefault();paint();};more.onclick=()=>{limit+=60;paint();};paint();
+ function updateFilter(){limit=60;paint();remember();}
+ form.elements.q.oninput=updateFilter;
+ form.elements.kind.onchange=updateFilter;
+ form.onsubmit=e=>{e.preventDefault();};
+ more.onclick=()=>{limit+=60;paint();remember();};
+ paint();
 }
 
 function personUniqueActorRoles(pid){return new Set((personApps.get(idNum(pid))||[]).map(a=>norm(displayRoleName(roleNameForAppearance(a)))).filter(Boolean)).size;}
@@ -3261,10 +3304,52 @@ function comparisonCell(values){if(!values.length)return '<span class="compariso
 function comparisonTable(rows,a,b){return `<div class="tableWrap comparisonScroll" tabindex="0"><table class="comparisonTable"><thead><tr><th scope="col">Role / credit</th><th scope="col">${esc(fmtDate(a.date))}</th><th scope="col">${esc(fmtDate(b.date))}</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.label)}${r.oneSided?'<small class="comparisonScope">Listing only</small>':''}</th><td>${comparisonCell(r.left)}</td><td>${comparisonCell(r.right)}</td></tr>`).join('')}</tbody></table></div>`;}
 function comparisonView(){
  const eligible=shows.filter(s=>(showPerfs.get(Number(s.id))||[]).length>=2).sort((a,b)=>showTitle(a.id).localeCompare(showTitle(b.id)));const sid=Number(state.show)||eligible[0]?.id;if(!sid)return shell('<h1>Compare visits</h1><div class="empty">Two recorded visits to one show are needed.</div>');const ps=(showPerfs.get(sid)||[]).slice().sort(comparePerformancesChronological);if(ps.length<2)return shell(`<h1>Compare visits</h1><p class="empty">Only one visit recorded for ${esc(showTitle(sid))}.</p><a class="btn secondary" href="#compare">Choose another show</a>`);
- const b=ps.find(p=>Number(p.id)===Number(state.b))||ps.at(-1);let a=ps.find(p=>Number(p.id)===Number(state.a)&&p.id!==b.id)||ps.filter(p=>comparePerformancesChronological(p,b)<0).at(-1)||ps.find(p=>p.id!==b.id);const diff=compareSnapshots(compareSnapshot(a.id),compareSnapshot(b.id)),option=p=>`${fmtDate(p.date)} · ${copyDaypart(p)} · ${venueShortName(p.venueId)}`,opts=selected=>ps.map(p=>`<option value="${p.id}" ${Number(p.id)===Number(selected)?'selected':''}>${esc(option(p))}</option>`).join('');
+ const requestedB=ps.find(p=>Number(p.id)===Number(state.b));
+ const requestedA=ps.find(p=>Number(p.id)===Number(state.a));
+ const byProduction=new Map();
+ for(const visit of ps){
+   const key=creditProductionKey(visit);
+   if(!byProduction.has(key))byProduction.set(key,[]);
+   byProduction.get(key).push(visit);
+ }
+ const newestFirst=ps.slice().reverse();
+ function hasPartner(visit){
+   const group=byProduction.get(creditProductionKey(visit));
+   return requestedA?visit!==requestedA&&group.includes(requestedA):group.length>1;
+ }
+ const b=requestedB||newestFirst.find(hasPartner)||newestFirst.find(p=>p!==requestedA);
+ const same=byProduction.get(creditProductionKey(b));
+ const earlier=visits=>visits.filter(p=>comparePerformancesChronological(p,b)<0).at(-1);
+ const a=requestedA&&requestedA!==b?requestedA:earlier(same)||same.find(p=>p!==b)||earlier(ps)||ps.find(p=>p!==b);
+ const diff=compareSnapshots(compareSnapshot(a.id),compareSnapshot(b.id));
+ const options=selected=>[...byProduction.values()].sort((x,y)=>comparePerformancesChronological(y.at(-1),x.at(-1))).map(visits=>{
+   const visitOptions=visits.slice().reverse().map(p=>{
+     const label=[fmtDate(p.date),copyDaypart(p),venueShortName(p.venueId)].filter(Boolean).join(' · ');
+     return `<option value="${p.id}" ${p===selected?'selected':''}>${esc(label)}</option>`;
+   }).join('');
+   return `<optgroup label="${esc(productionGroupLabel(visits.at(-1)))}">${visitOptions}</optgroup>`;
+ }).join('');
+ const visitField=(name,label,p)=>`<div class="compareVisitField"><label for="visit-${name}">${label}</label><select name="${name}" id="visit-${name}" aria-describedby="production-${name}">${options(p)}</select><span class="compareProduction" id="production-${name}">${esc(productionGroupLabel(p))}</span></div>`;
  const sections=[['cast','Cast'],['covers','Cover assignments'],['orchestra','Orchestra'],['staff','Staff & creatives']].map(([key,title])=>{const rows=diff[key],changed=rows.filter(r=>r.changed),same=rows.filter(r=>!r.changed);return `<section class="card compareSection"><div class="compareSectionHead"><h2>${title}</h2><span>${changed.length} different · ${same.length} matching</span></div>${changed.length?comparisonTable(changed,a,b):`<div class="comparisonEmpty">${rows.length?'Recorded listings match.':'No structured listings recorded for either visit.'}</div>`}${same.length?`<details class="compareSame"><summary>Matching listings (${same.length})</summary>${comparisonTable(same,a,b)}</details>`:''}</section>`;}).join('');
- shell(`<header class="compactPageHeader"><h1>Compare visits</h1><a class="btn secondary" href="#show-${sid}">Show</a></header><section class="card"><form id="compareForm" class="compareForm"><label>Show<select name="show" id="compareShow">${eligible.map(s=>`<option value="${s.id}" ${Number(s.id)===sid?'selected':''}>${esc(showTitle(s.id))}</option>`).join('')}</select></label><label>First visit<select name="a">${opts(a.id)}</select></label><label>Second visit<select name="b">${opts(b.id)}</select></label><div class="compareActions"><button class="btn">Compare</button><a class="btn secondary" href="#compare?${new URLSearchParams({show:sid,a:b.id,b:a.id})}">Swap</a><a class="btn secondary" href="#perf-${a.id}">First visit</a><a class="btn secondary" href="#perf-${b.id}">Second visit</a></div></form></section><details class="compareEvidence"><summary>Comparison limits</summary><p>Differences describe recorded listings, not confirmed hires or departures. “Not recorded” means the source may be incomplete. Printed orchestra and cover pools do not confirm who performed that day. Repeated credits are grouped by discipline and linked identity.</p>${creditProductionKey(a)!==creditProductionKey(b)?'<p>These visits are from different productions.</p>':''}</details>${sections}`);
- document.getElementById('compareShow').onchange=e=>go('#compare?show='+e.target.value);document.getElementById('compareForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);if(fd.get('a')===fd.get('b')){document.querySelector('[name="b"]').setCustomValidity('Choose two different visits.');document.querySelector('[name="b"]').reportValidity();return;}go('#compare?'+new URLSearchParams(fd));};document.querySelector('[name="b"]').onchange=e=>e.target.setCustomValidity('');
+ shell(`<header class="compactPageHeader"><h1>Compare visits</h1><a class="btn secondary" href="#show-${sid}">Show</a></header><section class="card"><form id="compareForm" class="compareForm"><label>Show<select name="show" id="compareShow">${eligible.map(s=>`<option value="${s.id}" ${Number(s.id)===sid?'selected':''}>${esc(showTitle(s.id))}</option>`).join('')}</select></label>${visitField('a','First visit',a)}${visitField('b','Second visit',b)}<div class="compareActions"><button class="btn">Compare</button><a class="btn secondary" href="#compare?${new URLSearchParams({show:sid,a:b.id,b:a.id})}">Swap</a><a class="btn secondary" href="#perf-${a.id}">First visit</a><a class="btn secondary" href="#perf-${b.id}">Second visit</a></div></form></section>${creditProductionKey(a)!==creditProductionKey(b)?'<p class="compareProductionNotice">Comparing visits from different productions.</p>':''}<details class="compareEvidence"><summary>Comparison limits</summary><p>Differences describe recorded listings, not confirmed hires or departures. “Not recorded” means the source may be incomplete. Printed orchestra and cover pools do not confirm who performed that day. Repeated credits are grouped by discipline and linked identity.</p></details>${sections}`);
+ const form=$('#compareForm');
+ form.elements.show.onchange=e=>go('#compare?show='+e.target.value);
+ for(const name of ['a','b']){
+   form.elements[name].onchange=e=>{
+     form.elements.b.setCustomValidity('');
+     const visit=ps.find(p=>String(p.id)===e.target.value);
+     $('#production-'+name).textContent=productionGroupLabel(visit);
+   };
+ }
+ form.onsubmit=e=>{
+   e.preventDefault();
+   if(form.elements.a.value===form.elements.b.value){
+     form.elements.b.setCustomValidity('Choose two different visits.');
+     form.elements.b.reportValidity();
+     return;
+   }
+   go('#compare?'+new URLSearchParams(new FormData(form)));
+ };
 }
 function performanceToolsAndNav(p,id){
  const rows=perfCredits.get(Number(id))||[],departments=[...new Set(rows.map(cueCreditGroup))].sort((a,b)=>cueCreditGroupOrder(a)-cueCreditGroupOrder(b)),links=[['cast','Cast']];if((perfApps.get(Number(id))||[]).some(a=>a.coverType))links.unshift(['at-this-performance','Covers']);departments.forEach(g=>links.push([departmentAnchor(id,g),g==='Production Staff'?'Staff':g]));if(coverPools.some(r=>Number(r.performanceId)===Number(id)))links.push(['covers','Cover pool']);if(songs.some(r=>Number(r.performanceId)===Number(id)))links.push(['songs','Songs']);
@@ -3300,18 +3385,44 @@ function diary(){
   if(state.year!=='all')list=list.filter(p=>yearOf(p)===state.year);if(state.month!=='all')list=list.filter(p=>p.date.slice(5,7)===state.month);if(state.type!=='all')list=list.filter(p=>p.type===state.type);if(state.date)list=list.filter(p=>p.date===state.date);
   if(state.weekStart){const a=dateObj(state.weekStart),b=new Date(a);b.setDate(b.getDate()+6);list=list.filter(p=>dateObj(p.date)>=a&&dateObj(p.date)<=b);}
   if(state.q)list=list.filter(p=>norm(perfSearchText(p)).includes(norm(state.q)));list.sort((a,b)=>comparePerformancesChronological(b,a));
-  const shown=list.slice(0,limit),months=new Map();shown.forEach(p=>{const k=p.date.slice(0,7);if(!months.has(k))months.set(k,[]);months.get(k).push(p);});
+  const calendar=state.layout==='calendar',shown=calendar?list:list.slice(0,limit),months=new Map();shown.forEach(p=>{const k=p.date.slice(0,7);if(!months.has(k))months.set(k,[]);months.get(k).push(p);});
   $('#diaryTotal').textContent=num(list.length)+' '+(list.length===1?'visit':'visits');
-  $('#diaryResults').innerHTML=[...months].map(([k,rows])=>state.layout==='calendar'?diaryCalendarMonth(k,rows):`<section class="diaryMonth427"><h2><time datetime="${k}">${esc(diaryMonthTitle(k))}</time><span>${num(rows.length)} ${rows.length===1?'visit':'visits'}</span></h2><div class="diaryVisits">${rows.map(diaryCompactRow).join('')}</div></section>`).join('')||'<section class="card collectionEmpty">No matching visits.</section>';
+  const keys=[...months.keys()];
+  const active=months.has(state.calendarMonth)?state.calendarMonth:keys[0];
+  $('#diaryResults').innerHTML=(calendar&&active)?diaryCalendarMonth(active,months.get(active),keys):[...months].map(([k,rows])=>`<section class="diaryMonth427"><h2><time datetime="${k}">${esc(diaryMonthTitle(k))}</time><span>${num(rows.length)} ${rows.length===1?'visit':'visits'}</span></h2><div class="diaryVisits">${rows.map(diaryCompactRow).join('')}</div></section>`).join('')||'<section class="card collectionEmpty">No matching visits.</section>';
   const tokens=[];if(state.year!=='all')tokens.push(['year',state.year,'all']);if(state.month!=='all')tokens.push(['month',new Date(2026,Number(state.month)-1,1).toLocaleDateString('en-US',{month:'long'}),'all']);if(state.type!=='all')tokens.push(['type',state.type,'all']);if(state.companion&&state.companion!=='all')tokens.push(['companion',state.companion==='__unknown'?'Companion not recorded':state.companion,'all']);if(state.date)tokens.push(['date',fmtDate(state.date),'']);if(state.weekStart)tokens.push(['weekStart','Week of '+fmtDate(state.weekStart,true),'']);
   $('#diaryTokens').innerHTML=tokens.map(([key,label,value])=>`<a href="${esc(diaryHref({[key]:value}))}" aria-label="Clear ${esc(label)} filter">${esc(label)} <span aria-hidden="true">×</span></a>`).join('');
   $('#diaryFilterSummary').textContent=tokens.length?String(tokens.length)+' active':'';
   $('#diaryRecap').href='#recap?'+new URLSearchParams({year:state.year==='all'?years[0]:state.year,month:state.month,companion:state.companion||'all'});
   document.querySelectorAll('[data-diary-layout]').forEach(a=>a.href=diaryHref({layout:a.dataset.diaryLayout}));
-  more.hidden=list.length<=shown.length;more.textContent='Show '+num(Math.min(240,list.length-shown.length))+' more visits';
+  more.hidden=calendar||list.length<=shown.length;more.textContent='Show '+num(Math.min(240,list.length-shown.length))+' more visits';
  }
- function update(){Object.assign(state,Object.fromEntries(new FormData(form)));limit=240;state.limit=String(limit);history.replaceState(null,'',diaryHref());paint();}
- form.elements.q.oninput=update;form.querySelectorAll('select').forEach(el=>el.onchange=update);form.onsubmit=e=>{e.preventDefault();update();};more.onclick=()=>{limit+=240;state.limit=String(limit);history.replaceState(null,'',diaryHref());paint();};paint();
+ function changeMonth(month,focusSelector){
+   state.calendarMonth=month;
+   state.calendarDay='';
+   replaceViewHash(diaryHref());
+   paint();
+   const next=$('#diaryResults').querySelector(focusSelector);
+   (next&&!next.disabled?next:$('#diaryCalendarPicker'))?.focus({preventScroll:true});
+ }
+ const results=$('#diaryResults');
+ results.onchange=e=>{if(e.target.id==='diaryCalendarPicker')changeMonth(e.target.value,'#diaryCalendarPicker');};
+ results.onclick=e=>{
+   const day=e.target.closest('[data-calendar-day]');
+   if(day){
+     state.calendarMonth=$('#diaryCalendarPicker').value;
+     state.calendarDay=day.dataset.calendarDay;
+     replaceViewHash(diaryHref());
+     results.querySelector('[data-calendar-day][aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+     day.setAttribute('aria-pressed','true');
+     results.querySelectorAll('[data-agenda-day]').forEach(panel=>panel.hidden=panel.dataset.agendaDay!==day.dataset.calendarDay);
+     return;
+   }
+   const button=e.target.closest('[data-calendar-step]');
+   if(button&&button.value)changeMonth(button.value,'[data-calendar-step="'+button.dataset.calendarStep+'"]');
+ };
+ function update(){Object.assign(state,Object.fromEntries(new FormData(form)));limit=240;state.limit=String(limit);state.calendarMonth='';state.calendarDay='';replaceViewHash(diaryHref());paint();}
+ form.elements.q.oninput=update;form.querySelectorAll('select').forEach(el=>el.onchange=update);form.onsubmit=e=>{e.preventDefault();update();};more.onclick=()=>{limit+=240;state.limit=String(limit);replaceViewHash(diaryHref());paint();};paint();
 }
 
 function showsView(){
@@ -3389,7 +3500,7 @@ if(state.view==='search'&&state.lookup==='1'){
   location.replace(dest);return;
 }
 lastRenderedHash=location.hash;
-if(state.view==='diary'){lastDiaryHash=location.hash||'#diary';try{sessionStorage.setItem('cuebook-last-diary',lastDiaryHash);}catch(_){}}
+if(state.view==='diary')rememberDiaryHash();
 try{if(state.view==='home')home();else if(state.view==='diary')diary();else if(state.view==='search')searchView();else if(state.view==='shows')showsView();else if(state.view==='people')peopleView();else if(state.view==='roles')rolesView();else if(state.view==='entities')entitiesView();else if(state.view==='entity')entityView(state.eid);else if(state.view==='broadway')broadwayView();else if(state.view==='world'){history.replaceState(null,'','#venues');state.view='venues';venuesView();}else if(state.view==='compare')comparisonView();else if(state.view==='companions')companionsView();else if(state.view==='recap')recapView();else if(state.view==='edit')editView(state.id);else if(state.view==='corrections')publishDraftsView();else if(state.view==='offline')offlineView();else if(state.view==='venues')venuesView();else if(state.view==='musicians')musiciansView();else if(state.view==='stats')statsView();else if(state.view==='qa')qaView();else if(state.view==='perf')performanceView(state.id);else if(state.view==='show')showView(state.id);else if(state.view==='person')personView(state.id);else if(state.view==='venue')venueView(state.id);else if(state.view==='role')roleView(state.id);else home();}catch(e){console.error('Cuebook render failure',{route:location.hash,view:state.view,id:state.id,error:e});app.className='wrap';app.innerHTML=`<div class="error"><b>Render error</b>\n${esc(e.name||'Error')}: ${esc(e.message||'Unknown render failure')}\n${esc(e.stack||'')}</div>`;}}
 function setupSearchSuggest(){const form=$('#globalSearch'),input=$('#topQ'),box=$('#searchSuggest');if(!form||!input||!box)return;document.body.appendChild(box);box.classList.add('searchSuggestPortal');function position(){if(box.hidden)return;let r=form.getBoundingClientRect(),mobile=matchMedia('(max-width:760px)').matches,pad=mobile?10:12,vv=window.visualViewport,viewTop=vv?vv.offsetTop:0,viewHeight=vv?vv.height:window.innerHeight,viewBottom=viewTop+viewHeight,w=mobile?Math.max(240,window.innerWidth-pad*2):Math.min(r.width,window.innerWidth-pad*2),left=mobile?pad:Math.max(pad,Math.min(r.left,window.innerWidth-w-pad)),top=Math.max(viewTop+6,r.bottom+6),available=Math.max(118,viewBottom-top-10);box.style.left=left+'px';box.style.width=w+'px';box.style.right='auto';box.style.top=top+'px';box.style.maxHeight=Math.min(mobile?420:480,available)+'px';}function hide(){box.hidden=true;box.innerHTML='';}function render(){let q=input.value.trim(),rows=codeSuggestionRows(q,10);if(!q||!rows.length){hide();return;}box.hidden=false;box.innerHTML=rows.map((r,i)=>`<button class="searchSuggestRow ${i===0?'active':''}" type="button" data-href="${esc(r.href)}"><span class="searchSuggestCode">${esc(r.code)}</span><span><span class="searchSuggestTitle">${esc(r.title)}</span><span class="searchSuggestMeta">${esc(r.meta)}</span></span><span class="searchSuggestKind">${esc(r.kind)}</span></button>`).join('');position();}input.addEventListener('input',render);input.addEventListener('focus',render);input.addEventListener('keydown',e=>{let buttons=[...box.querySelectorAll('.searchSuggestRow')];if(box.hidden||!buttons.length)return;let ix=buttons.findIndex(b=>b.classList.contains('active'));if(e.key==='ArrowDown'){e.preventDefault();buttons[ix]?.classList.remove('active');buttons[(ix+1+buttons.length)%buttons.length].classList.add('active');}else if(e.key==='ArrowUp'){e.preventDefault();buttons[ix]?.classList.remove('active');buttons[(ix-1+buttons.length)%buttons.length].classList.add('active');}else if(e.key==='Enter'&&ix>=0){e.preventDefault();go(buttons[ix].dataset.href);hide();}else if(e.key==='Escape'){hide();}});box.addEventListener('click',e=>{let b=e.target.closest('.searchSuggestRow');if(!b)return;go(b.dataset.href);hide();});document.addEventListener('pointerdown',e=>{if(!form.contains(e.target)&&!box.contains(e.target))hide();});form.addEventListener('submit',e=>{e.preventDefault();let q=input.value.trim(),exact=findPerformanceByCode(q);if(exact){go('#perf-'+exact.id);hide();return;}go('#search?'+new URLSearchParams({q}).toString());hide();});window.addEventListener('resize',position,{passive:true});window.addEventListener('scroll',position,{passive:true,capture:true});if(window.visualViewport){window.visualViewport.addEventListener('resize',position,{passive:true});window.visualViewport.addEventListener('scroll',position,{passive:true});}}
 setupSearchSuggest();
@@ -4285,4 +4396,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=2f619104"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=0b8c270d"></body></html>
