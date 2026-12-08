@@ -1849,20 +1849,40 @@ function perfLink(id,label){return link('#perf-'+id,label,'linkBtn');}
 
 let lastRenderedHash='',lastDiaryHash='';
 const diaryScrollPositions=new Map();
+const homeReturnLinks='.homeRecentRow, .attendanceMonthLink, #attendance-weeks a';
 let historyScroll=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',event=>{historyScroll=event.state?.cueY??null;});
 let scrollTimer;
-function saveScroll(){
-  if(location.hash===lastRenderedHash && history.state?.cueY!==window.scrollY)
-    history.replaceState({...history.state,cueY:window.scrollY},'');
+function saveScroll(changes){
+  if(location.hash===lastRenderedHash && (changes || history.state?.cueY!==window.scrollY))
+    history.replaceState({...history.state,...changes,cueY:window.scrollY},'');
+}
+function rememberHome(changes){
+  saveScroll({cueHome:{...history.state?.cueHome,origin:null,...changes}});
+}
+function homeReturnTop(top){
+  const origin=history.state?.cueHome?.origin;
+  if(!origin || origin.scrollY!==top)return top;
+  const link=Array.from(app.querySelectorAll(homeReturnLinks)).find(a=>a.hash===origin.href);
+  if(!link)return top;
+  link.focus({preventScroll:true});
+  const offset=origin.offset<window.innerHeight ? origin.offset : window.innerHeight/2;
+  return Math.max(0,window.scrollY+link.getBoundingClientRect().top-offset);
 }
 window.addEventListener('scroll',()=>{
   clearTimeout(scrollTimer);
   scrollTimer=setTimeout(saveScroll,500);
 },{passive:true});
 document.addEventListener('click',event=>{
-  if(event.target.closest('a[href],.homeClickableRow'))saveScroll();
+  const link=event.target.closest('a[href],.homeClickableRow');
+  if(!link)return;
+  if(state.view==='home' && event.button===0 && !(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)){
+    const origin=link.matches(homeReturnLinks)
+      ? {href:link.hash,offset:link.getBoundingClientRect().top,scrollY:window.scrollY}
+      : null;
+    rememberHome({origin});
+  }else saveScroll();
 },true);
 try{lastDiaryHash=sessionStorage.getItem('cuebook-last-diary')||'';}catch(_){}
 function shell(inner){
@@ -1872,7 +1892,8 @@ function shell(inner){
   const heading=app.querySelector('h1')?.textContent.trim()||app.querySelector('h2')?.textContent.trim()||'Home';
   const detail=state.view==='show'?(state.role||({visits:'Visits',roles:'Roles',company:'Company'})[state.tab]):state.view==='perf'?fmtDate(performanceById(state.id)?.date):'';
   document.title=[heading,detail,'Cuebook'].filter(Boolean).join(' · ');
-  const top=historyScroll??(state.view==='diary'?(diaryScrollPositions.get(location.hash)||0):0);
+  let top=historyScroll??(state.view==='diary'?(diaryScrollPositions.get(location.hash)||0):0);
+  if(state.view==='home')top=homeReturnTop(historyScroll??history.state?.cueY??0);
   historyScroll=null;
   window.scrollTo({top,left:0,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top,left:0,behavior:'instant'}));
 }
@@ -2045,10 +2066,10 @@ function homeTableCell(text,cls=''){return `<td${cls?` class="${esc(cls)}"`:''}>
 function recentWeekday(p){let d=dateObj(p?.date);return d&&d.getFullYear()>1900?d.toLocaleDateString(undefined,{weekday:'short'}):'';}
 function venueShortName(id){const v=V.get(idNum(id));return v?(v.name||''):'';}
 function recentSeenRow(p){const n=performanceNumber(p),day=copyDaypart(p),dow=recentWeekday(p);return `<a class="homeRecentRow" href="#perf-${p.id}"><span class="homeRecentNo">${n?esc(num(n)):''}</span>${artworkHtml(p.showId,perfTitle(p))}<span class="homeRecentMain"><span class="homeRecentWhen">${dow?`${esc(dow)}, `:''}${esc(fmtDate(p.date,true))}${day?` <em>${esc(day)}</em>`:''}</span><strong>${esc(perfTitle(p))}</strong><span class="homeRecentVenue">${esc(venueShortName(p.venueId))}</span></span></a>`;}
-function recentSeenTable(items) {
+function recentSeenTable(items, limit=10) {
   const previous = items.slice(1);
   if (!previous.length) return '';
-  const visible = previous.slice(0, 10);
+  const visible = previous.slice(0, limit);
   const next = Math.min(previous.length - visible.length, 10);
   return `<section class="card homeTableCard homeRecentCard homeRecentIntegrated"><div class="sliderHead"><h2>Previous visits</h2><a class="homeHeadAction" href="#diary?year=all&month=all&type=all&q=">View diary</a></div><div class="homeRecentList" id="homeRecentList">${visible.map(recentSeenRow).join('')}</div>${next ? `<button type="button" class="btn secondary homeRecentMore" aria-controls="homeRecentList" data-offset="${visible.length+1}" onclick="showMoreRecent(this)">Show ${next} more</button>` : ''}<span class="sr" id="homeRecentStatus" aria-live="polite"></span></section>`;
 }
@@ -2059,6 +2080,7 @@ function showMoreRecent(button) {
   const end = Math.min(start+10, sortedPerfs.length);
   list.insertAdjacentHTML('beforeend', sortedPerfs.slice(start,end).map(recentSeenRow).join(''));
   button.dataset.offset = end;
+  rememberHome({recentCount:end-1});
   const next = Math.min(10, sortedPerfs.length-end);
   if (!next) list.lastElementChild?.focus();
   button.hidden = !next;
@@ -2152,18 +2174,23 @@ function homeAttendanceChart(today) {
 function wireAttendanceWeeks() {
   const chart = document.querySelector('.attendanceChart');
   if (!chart) return;
+  const panel = chart.querySelector('#attendance-weeks');
+  function showWeeks(button) {
+    chart.querySelector('[aria-expanded="true"]')?.setAttribute('aria-expanded','false');
+    panel.hidden = !button;
+    if (!button) return;
+    button.setAttribute('aria-expanded','true');
+    panel.innerHTML = '<h3>'+esc(diaryMonthTitle(button.dataset.weekMonth))+'</h3><ul></ul>';
+    panel.querySelector('ul').append(button.parentElement.querySelector('template').content.cloneNode(true));
+  }
+  const month = history.state?.cueHome?.weekMonth;
+  if (month) showWeeks(Array.from(chart.querySelectorAll('[data-week-month]')).find(b=>b.dataset.weekMonth===month));
   chart.addEventListener('click', event => {
     const button = event.target.closest('[data-week-month]');
     if (!button) return;
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    chart.querySelector('[aria-expanded="true"]')?.setAttribute('aria-expanded','false');
-    const panel = chart.querySelector('#attendance-weeks');
-    panel.hidden = !open;
-    if (open) {
-      button.setAttribute('aria-expanded','true');
-      panel.innerHTML = '<h3>'+esc(diaryMonthTitle(button.dataset.weekMonth))+'</h3><ul></ul>';
-      panel.querySelector('ul').append(button.parentElement.querySelector('template').content.cloneNode(true));
-    }
+    const selected = button.getAttribute('aria-expanded')==='true' ? null : button;
+    showWeeks(selected);
+    rememberHome({weekMonth:selected?.dataset.weekMonth??null});
   });
 }
 function topCounts(items,limit=8){return items.slice(0,limit).map(([label,count,hash])=>`<div class="mini"><span>${hash?link(hash,label,'link'):esc(label)}</span><b>${esc(num(count))}</b></div>`).join('')||'<div class="empty">No rows.</div>'}
@@ -2215,7 +2242,7 @@ function home(){
     <div class="homeHistory">
       ${homeSpotlight(latest)}
       <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}</div>
-      ${recentSeenTable(latestRows)}
+      ${recentSeenTable(latestRows,history.state?.cueHome?.recentCount)}
       <div class="homeActivity">${onThisSection}${onThisWeekSection}</div>
     </div>${diaryArchivePanel(years)}${ranking}`);
 }
