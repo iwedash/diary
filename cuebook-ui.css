@@ -687,9 +687,10 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
 #app .attendanceWeeksPanel ul { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0; padding:0; list-style:none; }
 #app .attendanceWeeksPanel a { display:flex; align-items:center; gap:8px; padding:6px 0; font:13px/1.4 Arial,sans-serif; color:#214e73; }
 @media (max-width:650px) {
-  #app .attendanceMonths { grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px 7px; }
-  #app .attendanceMonthTrack { height:38px; }
-  #app .attendanceWeekBars { height:26px; }
+  #app .attendanceMonths { gap:2px; }
+  #app .attendanceMonthLink { font-size:clamp(9px,2.55vw,12px); }
+  #app .attendanceMonthTrack { height:38px; width:50%; }
+  #app .attendanceWeekBars { height:28px; padding:3px 0; gap:1px; }
   #app .attendanceChartHead>span { font-size:11px; }
 }
 
@@ -702,9 +703,6 @@ body #app .showRecent442>h2{font:600 13px Arial,sans-serif!important;margin-bott
 #app .homeRecentRow .homeRecentMain { display:grid; justify-content:stretch; gap:2px; grid-column:3; grid-row:1; }
 #app .homeRecentRow .homeRecentMain .homeRecentVenue { display:block; grid-area:auto!important; text-align:left!important; font-size:12px!important; }
 #app .homeColumns .homeRecentNo, #app .homeColumns .homeRecentRow>.showArtwork { grid-row:1; }
-@container (max-width:650px) {
-  #app .homeActivity .attendanceMonths { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:10px; }
-}
 @media(max-width:900px) {
   #app .homeColumns { grid-template-columns:minmax(0,1fr); }
 }
