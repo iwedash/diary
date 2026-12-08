@@ -789,3 +789,37 @@ body #app .calendarNavigation .calendarStep { font:600 18px/1 Arial,sans-serif!i
 #app .searchResults .rowMeta { display:block; }
 #app #allSearchVisits summary { cursor:pointer; padding:12px 4px; color:var(--cb-denim); font-weight:600; }
 #app .visitCoverLine .pill { text-transform:none!important; }
+
+#app .characterLookup input {
+  display:block; width:100%; max-width:42rem; min-height:44px; padding:8px 12px;
+  color:var(--cb-ink); background:white; border:1px solid #9aafc2; border-radius:7px; font:inherit;
+}
+#app .characterLookup h2, #app .rolesControls h2 { margin:0 0 8px; }
+#app .rolesControls h2 { flex-basis:100%; margin:0; }
+#app #characterCount { margin:8px 0 0; color:var(--cb-muted); font-size:13px; }
+#app #characterCount:empty, #app #moreCharacters[hidden] { display:none; }
+#app #characterResults { margin:0; padding:0; list-style:none; }
+#app #characterResults a {
+  display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:44px;
+  padding:7px 3px; border-bottom:1px solid var(--cb-edge); color:var(--cb-denim); text-decoration:none;
+}
+#app #characterResults strong, #app #characterResults small { display:block; overflow-wrap:anywhere; }
+#app #characterResults small { color:var(--cb-muted); font-size:12px; }
+#app .characterCounts { flex:none; text-align:right; color:var(--cb-ink); font-size:13px; font-variant-numeric:tabular-nums; }
+#app #characterResults a:is(:hover,:focus-visible) strong { text-decoration:underline; }
+#app :is(.characterLookup,.companyViewSwitch) :focus-visible { outline:2px solid var(--cb-stitch); outline-offset:2px; }
+
+body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch, #app #calendarAgenda .diaryCastMatch {
+  display:block; margin-top:4px; white-space:normal; overflow-wrap:anywhere;
+  color:var(--cb-denim)!important; font:600 12px/1.4 Arial,sans-serif!important;
+}
+@media (max-width:760px) {
+  body #app .characterLookup input, body #app .companyVisitCast #companySnapshot { min-height:44px!important; font-size:16px!important; }
+  #app .companyVisitHeading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; }
+  #app .companyVisitHeading h2 { margin:0; }
+  #app .companyVisitHeading .link { display:inline-flex; align-items:center; min-height:44px; font-size:13px; }
+  #app .companyVisitCast label[for="companySnapshot"] { display:block; font-size:13px; color:var(--cb-muted); }
+  #app .companyVisitCast #companySnapshot { width:100%; min-width:0; margin:4px 0 8px; }
+  #app .companyViewSwitch { width:fit-content; max-width:100%; margin:6px 0 12px; }
+  #app .companyRosterNote { margin:12px 0 4px; color:var(--cb-muted); font-size:13px; }
+}
