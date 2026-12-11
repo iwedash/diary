@@ -1778,10 +1778,7 @@ function paidAmountOnlyDisplay(p){
   let numOnly=legacy.match(/(?:^|\s)([0-9]+(?:\.[0-9]{1,2})?)(?:\s|$)/);if(numOnly)return '$'+Number(numOnly[1]).toFixed(2);
   return '—';
 }
-function performanceFactStrip(p){
- const companions=attended(p),seat=normalizedSeatDisplay(p),price=[paidAmountOnlyDisplay(p),p.ticketType,p.ticketSource==='Isaac ticket audit'?'':p.ticketSource].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '),day=copyDaypart(p);
- return `<section class="card visitSummary visitTicket441"><div class="visitTicketDate"><b>${esc(String(p.date).slice(8))}</b><span>${esc(new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'}))}</span><small>${esc(String(p.date).slice(0,4))}</small></div><div class="visitTicketBody"><div class="visitSummaryVenue"><a href="#venue-${p.venueId}">${esc(venueName(p.venueId))}</a></div><div class="visitSummaryDate">${esc([new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'}),p.startTime||p.curtainTime||day,p.type].filter(Boolean).join(' · '))}</div><div class="visitSummaryFacts">${seat?`<span><small>Seat</small>${esc(seat)}</span>`:''}${price?`<span><small>Ticket</small>${esc(price)}</span>`:''}${companions.length?`<span class="visitCompanions"><small>With</small>${esc(companions.join(', '))}</span>`:''}</div></div></section>`;
-}
+
 
 function programArchiveSectionsFor(p){
   let v=p?.programArchiveText;
@@ -1817,19 +1814,7 @@ function visiblePerformanceCastNote(a){
   if(/^on for\b/i.test(String(notes||'')))return'';
   return notes;
 }
-function actualSubstitutionsSection(id){
-  let rows=(perfApps.get(idNum(id))||[]).filter(a=>a.coverType||coverOnForName(a)||a.onstageSwing).sort(compareCastImportance);
-  if(!rows.length)return'';
-  const covers=rows.map(a=>{
-    const status=/vacation[ _]swing/i.test(a.coverType||'')?'V/S':a.coverType?labelCover(a.coverType):(a.onstageSwing?'O/Sw':'cover');
-    return {person:personLabelFromAppearance(a),role:personSeenDisplayRole(a),status,
-      tone:coverToneClass(a.coverType||status)||'cover-other',onFor:coverOnForName(a)||'—'};
-  });
-  const preview=covers.slice(0,2).map(c=>`<span class="visitCoverLine"><b>${esc(c.person)}</b> · ${esc(c.role)} <span class="pill cover ${esc(c.tone)}">${esc(c.status)}</span></span>`).join('');
-  const body=covers.map(c=>`<tr class="atpTone atp-${esc(c.tone.replace(/^cover-/,''))}"><td data-label="Role / track">${esc(c.role)}</td><td data-label="Performer">${esc(c.person)}</td><td class="actualStatusCell" data-label="Status">${esc(c.status)}</td><td data-label="On for">${esc(c.onFor)}</td></tr>`).join('');
-  return `<details class="card actualChangesCard" id="at-this-performance"><summary><span class="visitCoverPreview"><strong>At This Performance</strong>${preview}${covers.length>2?`<span class="visitMoreCovers">+${num(covers.length-2)} more</span>`:''}</span></summary><div class="statsTableWrap actualChangesWrap"><table class="statsRankTable actualChangesTable"><thead><tr><th>Role / track</th><th>Performer</th><th>Status</th><th>On for</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
 
-}
 
 function legacyPerformanceToolsAndNav(p,id){
   let pid=idNum(id),archive=programArchiveSectionsFor(p),rows=perfCredits.get(pid)||[],links=[];
@@ -2058,7 +2043,7 @@ function comparePerformancesChronological(a,b){return String(a.date||'').localeC
 function chronologicalPerformances(){return perfs.slice().sort(comparePerformancesChronological);}
 function performanceNumber(p){return performanceSequence.get(idNum(p?.id))||'';}
 function showNumberBadge(p,extra=''){let n=performanceNumber(p);return n?`<span class="showNumberBadge${extra?' '+extra:''}">Show #${esc(num(n))}</span>`:'';}
-function performancePager(p){let all=chronologicalPerformances(),ix=all.findIndex(x=>idNum(x.id)===idNum(p.id));let prev=ix>0?all[ix-1]:null,next=ix>=0&&ix<all.length-1?all[ix+1]:null;return `<div class="perfPager"><a class="btn secondary ${prev?'':'disabled'}" href="${prev?'#perf-'+prev.id:'#'}">← Previous visit</a><a class="btn secondary ${next?'':'disabled'}" href="${next?'#perf-'+next.id:'#'}">Next visit →</a></div>`;}
+
 function rail(title,items,bodyFn,wide=false,empty='No rows yet.'){let extra=title==='Recently Seen'?' recentlySeenRail':'';return `<section class="card sliderCard${extra}"><div class="sliderHead"><h2>${esc(title)}</h2></div>${items.length?`<div class="rail ${wide?'wide':''}">${items.map(bodyFn).join('')}</div>`:`<div class="empty">${esc(empty)}</div>`}</section>`}
 function diaryJumpRow(years,selectedMonth='all'){let top=years.slice().reverse().slice(0,14),month=selectedMonth||'all';return `<section class="card sliderCard"><div class="sliderHead"><h2>Diary</h2><span class="sliderHint">Jump by year</span></div><div class="miniRail"><a class="diaryJump" href="#diary?year=all&month=${encodeURIComponent(month)}&type=all&q="><b>All</b><span>${esc(num(perfs.length))} views</span></a>${top.map(y=>{let n=perfs.filter(p=>yearOf(p)===y&&(month==='all'||String(p.date||'').slice(5,7)===month)).length;return `<a class="diaryJump ${state.year===y?'selected':''}" href="#diary?year=${esc(y)}&month=${encodeURIComponent(month)}&type=all&q="><b>${esc(y)}</b><span>${esc(num(n))} views</span></a>`}).join('')}</div></section>`}
 function monthJumpRow(selectedYear='all'){let counts=new Map();sortedPerfs.forEach(p=>{if(selectedYear!=='all'&&yearOf(p)!==String(selectedYear))return;let m=String(p.date||'').slice(5,7);if(/^\d{2}$/.test(m))counts.set(m,(counts.get(m)||0)+1);});let labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],year=selectedYear||'all';return `<section class="card sliderCard"><div class="sliderHead"><h2>Months</h2><span class="sliderHint">${year==='all'?'Seasonal pockets':esc(year)}</span></div><div class="miniRail">${labels.map((lab,i)=>{let m=String(i+1).padStart(2,'0'),n=counts.get(m)||0;return `<a class="diaryJump ${state.month===m?'selected':''}" href="#diary?month=${m}&year=${encodeURIComponent(year)}&type=all&q="><b>${esc(lab)}</b><span>${esc(num(n))} views</span></a>`}).join('')}</div></section>`}
@@ -2099,6 +2084,11 @@ function homeSpotlight(latest){
  return `<a class="editionTicket" href="#perf-${latest.id}"><span class="latestVisitLabel">Latest visit <b>${esc(perfCode(latest))}</b></span><div class="homeFeaturedShow">${artworkHtml(latest.showId,perfTitle(latest))}<div><h2>${esc(perfTitle(latest))}</h2><p>${esc(place)}</p></div></div><div class="editionTicketFoot"><span>${esc(when)}</span></div></a>`;
 }
 
+const diaryWide=window.matchMedia('(min-width:1001px)');
+diaryWide.addEventListener('change',()=>{
+  const panel=app.querySelector('.logFilters');
+  if(panel)panel.open=diaryWide.matches;
+});
 const desktopHome = window.matchMedia('(min-width: 960px)');
 desktopHome.addEventListener('change', () => {
   if (state.view === 'home' && app.querySelector('.homeHistory')) {
@@ -2504,6 +2494,76 @@ function homeYearLinks(year) {
   }).join('');
 }
 
+// Use the same price, currency and comp rules as the Money report.
+function boxOfficeGroups(rows) {
+  function parseAmount(value) {
+    if (typeof value === 'number') return Number.isFinite(value) && value >= 0 ? value : null;
+    const match = String(value ?? '').trim().match(/^(?:USD|GBP|EUR|[$£€])?\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)$/i);
+    return match ? Number(match[1].replace(/,/g,'')) : null;
+  }
+  function amount(p) {
+    if (p.attendanceCorrectedFields?.includes('ticketPrice')) return parseAmount(p.ticketPrice);
+    return parseAmount(p.ticketPrice) ?? parseAmount(p.price) ?? parseAmount(p.performanceMetadata?.pricePaid);
+  }
+  function currencyOf(p) {
+    if (p.ticketCurrency) return String(p.ticketCurrency).trim().toUpperCase();
+    const evidence = [p.price,p.notes,p.ticketNotes,p.performanceMetadata?.pricePaid].join(' ');
+    for (const [symbol,currency] of [['£','GBP'],['$','USD'],['€','EUR']]) if (evidence.includes(symbol)) return currency;
+    return 'Unspecified';
+  }
+  function ticketKind(p, price) {
+    const label = String(p.ticketType || '').trim();
+    const evidence = [label, ...(Array.isArray(p.experienceMarkers) ? p.experienceMarkers : []), p.tags].join(' ');
+    if (price === 0 || /\b(comp|comps|comped|complimentary|free)\b/i.test(evidence)) return 'Comp / Free';
+  }
+  const groups=new Map();
+  for(const p of rows){
+    const price=amount(p),currency=currencyOf(p);
+    if(!groups.has(currency))groups.set(currency,{currency,paid:0,comp:0,unknown:0,cents:0});
+    const g=groups.get(currency);
+    if(ticketKind(p,price)==='Comp / Free')g.comp++;
+    else if(price>0){g.paid++;g.cents+=Math.round(price*100);}
+    else g.unknown++;
+  }
+  return [...groups.values()].sort((a,b)=>b.paid+b.comp-a.paid-a.comp);
+}
+function boxOfficeFigures(key){
+  const groups=boxOfficeGroups(perfs.filter(p=>p.date.slice(0,7)===key));
+  return groups.map(({currency,paid,comp,unknown,cents})=>{
+    const known=paid+comp,amount=cents/100;
+    const money=n=>{
+      const options={minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2};
+      if(/^[A-Z]{3}$/.test(currency))Object.assign(options,{style:'currency',currency});
+      return n.toLocaleString('en-US',options);
+    };
+    const metrics=[
+      ['Spent',known?money(amount):'—'],['Paid ATP',paid?money(amount/paid):'—'],
+      ['With comps',known?money(amount/known):'—'],['Comp rate',known?(comp/known).toLocaleString('en-US',{style:'percent',maximumFractionDigits:1}):'—']
+    ];
+    const label=[groups.length>1||currency!=='USD'?currency==='Unspecified'?'Currency unspecified':currency:'',
+      num(paid)+' paid',num(comp)+(comp===1?' comp':' comps'),unknown?num(unknown)+' unpriced':''].filter(Boolean).join(' · ');
+    return `<div class="tillGroup"><dl>${metrics.map(([name,n])=>`<div><dt>${name}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>
+      <div class="tillFoot"><span>${esc(label)}</span><span class="tillBar" aria-hidden="true">${known?`<i style="width:${100*paid/known}%"></i>`:''}</span></div></div>`;
+  }).join('')||'<p>No visits this month.</p>';
+}
+function boxOffice(today) {
+  const months=[...new Set(perfs.map(p=>p.date.slice(0,7)))].sort().reverse();
+  const current=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
+  const saved=history.state?.cueHome?.office;
+  const key=months.includes(saved)?saved:months.includes(current)?current:months[0];
+  if(!key)return '';
+  return `<section class="homeTill" aria-label="Box Office"><header><h2><a href="money.html">Box Office ${homeIcon('arrow')}</a></h2>
+    <select aria-label="Box Office month">${months.map(m=>`<option value="${m}" ${key===m?'selected':''}>${esc(diaryMonthTitle(m))}</option>`).join('')}</select></header>
+    <div class="tillResults" aria-live="polite">${boxOfficeFigures(key)}</div></section>`;
+}
+function wireBoxOffice() {
+  const month=app.querySelector('.homeTill select');
+  if(month)month.onchange=()=>{
+    rememberHome({office:month.value});
+    app.querySelector('.tillResults').innerHTML=boxOfficeFigures(month.value);
+  };
+}
+
 function desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking}) {
   const saved = history.state?.cueHome;
   const featureIndex = Math.max(0,latestRows.findIndex(p=>p.id===saved?.featureId));
@@ -2515,6 +2575,7 @@ function desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking}) {
         ${recentSeenTable(latestRows,saved?.recentCount)}
         <div class="homeRight">
           ${homeAttendanceChart(today)}
+          ${boxOffice(today)}
           ${homeMemories(onThis,onThisWeek,today)}
         </div>
       </div>
@@ -2546,6 +2607,7 @@ function home(){
       ${homeSpotlight(latest)}
       <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}</div>
       ${recentSeenTable(latestRows,history.state?.cueHome?.recentCount)}
+      ${boxOffice(today)}
       <div class="homeActivity homeAnniversaries">${onThisSection}${onThisWeekSection}</div>
     </div>${diaryArchivePanel(years)}${ranking}`);
 }
@@ -2841,13 +2903,17 @@ function legacyVenuesView(){let q=norm(state.q);let list=venues.slice().filter(v
 
 let entityDrawerSerial=0;
 function nextEntityDrawerId(prefix){entityDrawerSerial+=1;return `${prefix}-${entityDrawerSerial}`;}
-function entityDrawerRow(eid,drawerId,extraClass=''){return E.has(String(eid))?`<div id="${esc(drawerId)}" class="entityInlineDrawerRow ${esc(extraClass)}" data-entity-drawer hidden><div class="entityInlineDrawer" data-eid="${esc(eid)}">${entityInlineBody(eid)}</div></div>`:'';}
+function entityDrawerRow(eid,drawerId,extraClass=''){
+  if(!E.has(String(eid)))return '';
+  const content=state.view==='perf'?'':entityInlineBody(eid);
+  return `<div id="${esc(drawerId)}" class="entityInlineDrawerRow ${esc(extraClass)}" data-entity-drawer hidden><div class="entityInlineDrawer" data-eid="${esc(eid)}">${content}</div></div>`;
+}
 function castLine(a){return castListRow(a)}
 function personDifferentRoles(pid){return new Set((personApps.get(idNum(pid))||[]).map(x=>personSeenDisplayRole(x)).filter(Boolean));}
 function personOtherRoleCountForAppearance(a){let set=personDifferentRoles(a.personId);let cur=personSeenDisplayRole(a);if(cur)set.delete(cur);return set.size;}
-function roleListLabel(a){let rn=personSeenDisplayRole(a);return `<div class="roleLine"><span class="roleText">${esc(rn)}</span></div>`;}
+
 function performanceCastNote(a){if(a.actLabel)return a.actLabel;if(a.coverType){let onFor=coverOnForName(a);return onFor?'on for '+onFor:'';}let bits=[];[a.roleNote].filter(Boolean).forEach(x=>{let t=String(x).trim();if(!t||bits.some(b=>norm(b)===norm(t)))return;bits.push(t);});return bits.join(' · ');}
-function castListSection(title,rows,cls){if(!rows.length)return'';let collapsible=cls==='ensemble'&&rows.length>8,head=`<div><h3>${esc(title)}</h3></div><span class="castListCount">${esc(num(rows.length))}</span>`,list=`<div class="castList">${rows.map(castListRow).join('')}</div>`;if(collapsible){return `<details class="castListBlock ${esc(cls)} mobileCastCollapse" open><summary class="castListHead">${head}</summary>${list}</details>`;}return `<div class="castListBlock ${esc(cls||'other')}"><div class="castListHead">${head}</div>${list}</div>`;}
+function castListSection(title,rows,cls){if(!rows.length)return'';let collapsible=cls==='ensemble'&&rows.length>8,head=`<div><h3>${esc(title)}</h3></div><span class="castListCount">${esc(num(rows.length))}</span><span class="nightColumns"><span>Roles</span><span>Visits</span></span>`,list=`<div class="castList">${rows.map(castListRow).join('')}</div>`;if(collapsible){return `<details class="castListBlock ${esc(cls)} mobileCastCollapse" open><summary class="castListHead">${head}</summary>${list}</details>`;}return `<div class="castListBlock ${esc(cls||'other')}"><div class="castListHead">${head}</div>${list}</div>`;}
 function castSection(title,rows,cls){return castListSection(title,rows,cls)}
 
 function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
@@ -2904,11 +2970,11 @@ function cueCreditLabelOrder(label){let n=norm(label),order=['book','based on','
 function cueDisplayLabel(label){let t=String(label||'Credit').replace(/\s+/g,' ').trim();let n=norm(t);if(n==='co producers'||n==='co-producers')return'Co-Producer';if(n==='carpenters')return'Carpenter';if(n==='electricians')return'Electrician';if(n==='painters')return'Painter';if(n==='follow spot operators')return'Follow Spot Operator';return t;}
 function orchestraCreditSortValue(label,index=0){let n=norm(label).replace(/[^a-z0-9]+/g,' ').trim();if(n.includes('associate conductor'))return 1;if(n.includes('assistant conductor'))return 2;if(n==='conductor'||n.startsWith('conductor ')||n.includes('music director conductor'))return 0;return 100+index;}
 function cueAggregateCredits(list){let groups=new Map();(list||[]).forEach((c,idx)=>{let label=cueDisplayLabel(cueCreditLabel(c)),key=norm(label),ids=rowEntityIds(c.row),raw=String(nameList(c.row)||c.row?.raw||'').trim(),isSub=norm(c.row?.note||'')==='sub';if(!groups.has(key))groups.set(key,{label,ids:new Map(),raws:new Set(),firstIndex:idx,hasSub:false});let g=groups.get(key);ids.forEach(x=>g.ids.set(String(x.eid),x));if(!ids.length&&raw)g.raws.add(raw);if(isSub)g.hasSub=true;});return [...groups.values()].map(g=>({label:g.label,ids:[...g.ids.values()],raws:[...g.raws],firstIndex:g.firstIndex,hasSub:g.hasSub}));}
-function creditListRow(c){let ids=c.ids||[],buttons=[],drawers=[];ids.forEach(x=>{let did=nextEntityDrawerId('credit-drawer');buttons.push(entityInlineToggle(x.eid,x.label,'',did));drawers.push(entityDrawerRow(x.eid,did));});let people=buttons.length?`<div class="entityStack">${buttons.join('')}</div>`:`<span>${esc((c.raws||[]).join(', '))}</span>`;let row=`<div class="creditListRow${c.hasSub?' orchestraSubRow':''}"><div class="creditRoleCell">${esc(c.label)}${c.hasSub?'<span class="orchestraSubBadge">sub</span>':''}</div><div class="creditEntityCell">${people}</div></div>`;return row+drawers.join('');}
+function creditListRow(c){let ids=c.ids||[],buttons=[],drawers=[];ids.forEach(x=>{let did=nextEntityDrawerId('credit-drawer');buttons.push(entityInlineToggle(x.eid,x.label,'',did));drawers.push(entityDrawerRow(x.eid,did));});let people=buttons.length?`<div class="entityStack">${buttons.join('')}</div>`:`<span>${esc((c.raws||[]).join(', '))}</span>`;let row=`<div class="creditListRow${c.hasSub?' orchestraSubRow':''}"><div class="creditRoleCell">${esc(c.label).replaceAll('/','/<wbr>')}${c.hasSub?'<span class="orchestraSubBadge">sub</span>':''}</div><div class="creditEntityCell">${people}</div></div>`;return row+drawers.join('');}
 function creditListSection(cat,list){if(!list.length)return'';let rows=cueAggregateCredits(list).sort((a,b)=>{if(cat==='Orchestra'){let d=orchestraCreditSortValue(a.label,a.firstIndex)-orchestraCreditSortValue(b.label,b.firstIndex);if(d)return d;return a.firstIndex-b.firstIndex;}return cueCreditLabelOrder(a.label)-cueCreditLabelOrder(b.label)||String(a.label||'').localeCompare(String(b.label||''));});return `<div class="castListBlock creditListBlock cueCreditGroup cue${cat.replace(/\s+/g,'')}"><div class="castListHead"><div><h3>${esc(cat)}</h3></div><span class="castListCount">${esc(num(rows.length))}</span></div><div class="creditList">${rows.map(creditListRow).join('')}</div></div>`;}
 function creditsSection(id){let pid=idNum(id),p=performanceById(pid),rows=(perfCredits.get(pid)||[]).slice(),body='';if(!rows.length){let secs=['titleCreative','orchestra','staff'].map(k=>[cueArchiveSectionTitle(k),programArchiveSectionText(p,k)]).filter(x=>x[1]);if(!secs.length)return'';body=secs.map(x=>cueArchiveSectionCard(x[0],x[1])).join('');}else{let by=new Map();rows.forEach(c=>{let group=cueCreditGroup(c);if(!by.has(group))by.set(group,[]);by.get(group).push(c);});let groups=[...by.keys()].sort((a,b)=>cueCreditGroupOrder(a)-cueCreditGroupOrder(b));body=groups.map(group=>`<section id="${departmentAnchor(pid,group)}" class="departmentSection">${creditListSection(group,by.get(group)||[])}</section>`).join('');}return `<details class="card castListCard cueCredits mobileReferenceDetails${rows.length?'':' archiveCreditsFallback'}" id="credits" open><summary><span>Company & Credits</span></summary><div class="mobileReferenceBody">${body}</div></details>`;}
 function songsSection(id){let pid=idNum(id),p=performanceById(pid),rows=songs.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||9999)-(b.displayOrder||9999)||String(a.title||'').localeCompare(String(b.title||''))),body='';if(!rows.length){let arch=programArchiveSectionText(p,'songs');if(!arch)return'';body=cueArchiveSectionCard('Printed Musical Numbers',arch);}else{let last='';body=rows.map(s=>{let act=s.act||s.location||'';let head=act&&act!==last?(last=act,`<div class="songAct">${esc(act)}</div>`):'';let performers=Array.isArray(s.performers)?s.performers.join(', '):(s.performers||'');return `${head}<div class="songRow"><div class="songTitle">${esc(s.title||'')}</div><div class="tiny">${esc(performers)}</div></div>`}).join('');}return `<details class="card mobileReferenceDetails${rows.length?'':' archiveSongsFallback'}" id="songs" open><summary><span>Songs</span></summary><div class="mobileReferenceBody">${body}</div></details>`;}
-function relatedPerfSection(p){let sid=idNum(p.showId),pid=idNum(p.id);let all=(showPerfs.get(sid)||[]).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||idNum(a.id)-idNum(b.id));let ix=all.findIndex(x=>idNum(x.id)===pid);let rel=[];if(ix>0)rel.push(['Previous',all[ix-1]]);if(ix>=0&&ix<all.length-1)rel.push(['Next',all[ix+1]]);let md=String(p.date||'').slice(5);let sameDay=sortedPerfs.filter(x=>idNum(x.id)!==pid && String(x.date||'').slice(5)===md).slice(0,6);return `<section class="card"><h3>Related</h3><div class="relatedList">${rel.map(([lab,x])=>`<a class="relatedPerf" href="#perf-${x.id}"><b>${esc(lab)}</b><span>${esc(fmtDate(x.date,true)+' · '+(x.time||''))}</span></a>`).join('')||'<div class="empty">No adjacent show performance.</div>'}</div>${sameDay.length?`<div class="divider"></div><h3>On This Day</h3><div class="relatedList">${sameDay.map(x=>`<a class="relatedPerf" href="#perf-${x.id}"><b>${esc(yearOf(x))}</b><span>${esc(perfTitle(x))}</span></a>`).join('')}</div>`:''}</section>`;}
+
 function compareCastExportOrder(a,b){
   const p=performanceById(a.performanceId);
   if(showTitle(p?.showId)==='Wicked'){
@@ -3021,7 +3087,165 @@ function performanceCastSections(p){
   ].join('');
 }
 
-function performanceView(id){let p=performanceById(id);if(!p)return notFound();let markers=markerDisplay(p).map(x=>`<span class="pill notePill">${esc(x)}</span>`).join('');let heroBlock=`<div class="performanceHeaderSlim"><div class="heroNumber">${showNumberBadge(p)}</div><section class="hero heroSmall perfHeroCompact">${artworkHtml(p.showId,perfTitle(p))}<div class="performanceTitle441"><h1>${esc(perfTitle(p))}</h1><a href="#show-${p.showId}">Show page <span aria-hidden="true">↗</span></a></div></section><div class="dbMicro"><span>DB PERF ${esc(p.id)}</span><a href="#show-${p.showId}">DB SHOW ${esc(p.showId)}</a><span>DB VENUE ${esc(p.venueId)}</span></div></div>`;let actions=performanceToolsAndNav(p,id);let castHtml=performanceCastSections(p);let castBlock=castHtml?`<section class="card castListCard" id="cast"><h2>Cast</h2>${castHtml}</section>`:'';let left=`${heroBlock}${performanceFactStrip(p)}${actions}${performancePager(p)}${actualSubstitutionsSection(id)}${castBlock}${specialAppearancesSection(id)}${coverPoolSection(id)}${creditsSection(id)}${songsSection(id)}${sourceSection(p)}`;let right=`<aside><section class="card"><h3>Notes / Markers</h3>${markers?`<div class="chips">${markers}</div>`:'<div class="empty">No markers logged.</div>'}${p.notes?`<div class="divider"></div><h3>${p.attendanceCorrectionApplied?'Original attendance note':'Notes'}</h3><div class="note">${esc(p.notes).replace(/\n/g,'<br>')}</div>`:''}</section>${relatedPerfSection(p)}${programMetaSection(p)}</aside>`;shell(`<div class="twoPane visitPage"><div class="visitContent">${left}</div>${right}</div>`)}
+function visitWhen(p){
+  const day=copyDaypart(p);
+  const clock=String(p.startTime||p.curtainTime||'').replace(/^(\d{1,2}):(\d\d)(?::00)?$/,(_,h,m)=>`${Number(h)%12||12}:${m} ${h>=12?'PM':'AM'}`);
+  return [day&&day!=='-'?day:'',clock&&norm(clock)!==norm(day)?clock:''].filter(Boolean).join(' · ');
+}
+function diaryStep(p){
+  const all=chronologicalPerformances(),i=all.findIndex(x=>idNum(x.id)===idNum(p.id));
+  const step=(row,label,icon)=>row
+    ? `<a class="nightStep" href="#perf-${row.id}" title="${esc(perfTitle(row)+' · '+fmtDate(row.date))}" aria-label="${label} visit, ${esc(perfTitle(row))}">${homeIcon(icon)}</a>`
+    : `<span class="nightStep" aria-hidden="true">${homeIcon(icon)}</span>`;
+  return `<nav class="nightPager" aria-label="Diary visits"><a class="nightBack" href="${esc(lastDiaryHash||'#diary')}">${homeIcon('calendar')} Diary</a>
+    ${step(all[i-1],'Previous','left')}<span class="nightNumber">№ ${num(performanceNumber(p))}</span>${step(all[i+1],'Next','right')}</nav>`;
+}
+function nightBanner(p) {
+  const title=perfTitle(p),date=dateObj(p.date),facts=visitSummary(p);
+  const day=date.toLocaleDateString('en-US',{weekday:'long'}),month=date.toLocaleDateString('en-US',{month:'short'});
+  const when=[day,visitWhen(p),p.type].filter(Boolean).join(' · ');
+  const ticket=[['Seat',facts.seat],['Ticket',facts.price],['With',facts.company.replace(/^With /,'')]].filter(([,v])=>v&&v!=='—');
+  const size=title.length>43?'wide':title.length>14?'medium':'';
+  return `<header class="playbillBanner nightBanner" id="visit-ticket"><div class="billWidth nightMarquee">
+    <a href="#show-${p.showId}" class="nightArt" aria-label="${esc(title)} show page">${artworkHtml(p.showId,title)}</a>
+    <div class="nightTitle"><div class="nightDate">${esc(when)}</div>
+      <h1 class="${size}"><a href="#show-${p.showId}">${esc(title)}${homeIcon('arrow')}</a></h1>
+      <a class="nightVenue" href="#venue-${p.venueId}">${esc(venueName(p.venueId))}</a>
+    </div>
+    <div class="nightStub"><time datetime="${esc(p.date)}"><b>${esc(month)}</b><strong>${date.getDate()}</strong><span>${date.getFullYear()}</span></time>
+      <dl>${ticket.length?ticket.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''):`<div><dt>Visit</dt><dd>${esc(fmtDate(p.date))}</dd></div>`}</dl>
+    </div></div></header>`;
+}
+function nightRole(a) {
+  return esc(personSeenDisplayRole(a)).replace(/\/ensemble$/i,'<wbr><span class="roleSuffix">/ensemble</span>');
+}
+function nightChanges(id) {
+  const changes=(perfApps.get(idNum(id))||[]).filter(a=>spotStatus(a)||coverOnForName(a)).sort(compareCastImportance);
+  if(!changes.length)return '';
+  return `<details open class="nightChanges" id="at-this-performance">
+    <summary>At this performance <span>${num(changes.length)}</span></summary><div class="nightRoll">${changes.map(a=>{
+      const onFor=coverOnForName(a),pid=cueAppearancePersonId(a),name=esc(personLabelFromAppearance(a));
+      return `<div class="nightChange"><div>${pid?`<a href="#person-${pid}">${name}</a>`:`<b>${name}</b>`}
+        <span>${nightRole(a)}</span>${onFor?`<em>on for ${esc(onFor)}</em>`:''}</div>${billBadge(a)}</div>`;
+    }).join('')}</div></details>`;
+}
+function nightHistory(p) {
+  const rows=(showPerfs.get(idNum(p.showId))||[]).slice().sort(comparePerformancesChronological);
+  const i=rows.findIndex(row=>idNum(row.id)===idNum(p.id));
+  const day=sortedPerfs.filter(row=>idNum(row.id)!==idNum(p.id)&&row.date.slice(5)===p.date.slice(5));
+  const other=(x,label)=>!x?'':`<a href="#perf-${x.id}" class="nightOther"><b>${label}</b><span>${esc([fmtDate(x.date),copyDaypart(x)].filter(Boolean).join(' · '))}</span>${homeIcon('right')}</a>`;
+  return `<section class="nightHistory"><h2><a href="#show-${p.showId}">${esc(perfTitle(p))} ${homeIcon('arrow')}</a></h2>
+    ${rows.length>1?`<p>Visit ${num(i+1)} of ${num(rows.length)}</p>
+      ${other(rows[i-1],'Previous')}${other(rows[i+1],'Next')}
+      <a class="nightCompare" href="${esc(visitCompareHref(p))}">Compare visits ${homeIcon('arrow')}</a>`
+      :`<p>My only visit</p>`}</section>
+    ${day.length?`<section class="nightAnniversary"><h2>On this day</h2>${day.map(x=>`<a href="#perf-${x.id}" class="nightOther"><b>${yearOf(x)}</b><span>${esc(perfTitle(x))}</span>${homeIcon('right')}</a>`).join('')}</section>`:''}`;
+}
+function nightNotes(p) {
+  const markers=markerDisplay(p);
+  if(!markers.length&&!p.notes&&!p.seatNote&&!p.attendanceDraft)return '';
+  return `<section class="nightNotes" id="visit-notes"><h2>Notes</h2>
+    ${markers.length?`<div>${markers.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+    ${p.notes?`<p>${p.attendanceCorrectionApplied?'<strong>Original attendance note</strong><br>':''}${esc(p.notes)}</p>`:''}
+    ${p.seatNote?`<p>${esc(p.seatNote)}</p>`:''}
+    ${p.attendanceDraft?'<a href="#corrections">Local draft · review GitHub update →</a>':''}</section>`;
+}
+function nightControls(){
+  return `<div class="nightTools"><div class="nightSearch">${showFind('nightFind','Find in program')}
+    <div class="nightMatches" hidden><span role="status"></span>
+      <button type="button" data-match="-1" aria-label="Previous match">${homeIcon('left')}</button>
+      <button type="button" data-match="1" aria-label="Next match">${homeIcon('right')}</button>
+    </div></div>
+    <select id="nightJump" aria-label="Jump to program section"><option value="">Jump to…</option></select></div>`;
+}
+function wireProgram(){
+  const root=app.querySelector('.nightProgram'),jump=root.querySelector('#nightJump');
+  const find=root.querySelector('#nightFind'),bar=root.querySelector('.nightMatches');
+  const sections=app.querySelectorAll('#visit-ticket,#at-this-performance,#cast,#cast .castListBlock,#covers,#credits,.departmentSection,#songs,#archive,#visit-notes');
+  const titles={'visit-ticket':'Ticket','at-this-performance':'At this performance',cast:'Cast',
+    covers:'Understudies and swings',credits:'Company & credits',songs:'Songs',archive:'Source / archive','visit-notes':'Notes'};
+  for(const el of sections){
+    const name=titles[el.id]||el.querySelector('h3')?.textContent;
+    if(!name||(name==='Cast'&&el.id!=='cast'))continue;
+    if(!el.id)el.id='program-part-'+jump.length;
+    jump.add(new Option(name,el.id));
+  }
+  jump.hidden=jump.length<3;
+  function reveal(el,focus){
+    for(let e=el;e&&e!==root;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;
+    if(focus){el.tabIndex=-1;el.focus({preventScroll:true});}
+    el.scrollIntoView({block:focus?'start':'center'});
+  }
+  jump.onchange=()=>{
+    const section=document.getElementById(jump.value);
+    if(section)reveal(section,true);
+    jump.selectedIndex=0;
+  };
+  const entries=Array.from(root.querySelectorAll('.castListRow,.creditListRow,.coverPlainLine,.songRow,.coverPlainSwings,.archiveSectionCard,.nightSpecial')).map(el=>({
+    el,text:norm(el.textContent+' '+Array.from(el.querySelectorAll('abbr'),a=>a.title).join(' '))
+  }));
+  for(const badge of root.querySelectorAll('#cast .entityPerformanceCount')){
+    badge.textContent=badge.textContent.replace(/[()]/g,'');
+    const group=badge.parentElement;
+    group.setAttribute('aria-label',group.title);
+  }
+  let matches=[],pos=0,visited=false;
+  function step(direction,scroll=true){
+    if(matches.length){
+      matches[pos].el.classList.remove('nightHit');
+      pos=(pos+direction+matches.length)%matches.length;
+      matches[pos].el.classList.add('nightHit');
+      if(scroll){visited=true;reveal(matches[pos].el,false);}
+    }
+    bar.querySelector('span').textContent=matches.length?
+      (visited?(pos+1)+' / '+matches.length:num(matches.length)+(matches.length===1?' match':' matches')):'No matches';
+    bar.querySelector('[data-match="-1"]').hidden=matches.length<2;
+    bar.querySelector('[data-match="1"]').hidden=!matches.length;
+  }
+  function clear(){
+    for(const {el} of matches)el.classList.remove('nightFound','nightHit');
+    matches=[];pos=0;visited=false;
+  }
+  find.oninput=()=>{
+    clear();
+    const q=norm(find.value);
+    bar.hidden=!q;
+    if(!q)return;
+    const words=q.split(/\s+/);
+    matches=entries.filter(item=>words.every(word=>item.text.includes(word)));
+    for(const {el} of matches)el.classList.add('nightFound');
+    step(0,false);
+  };
+  find.onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();step(e.shiftKey?-1:visited?1:0);}
+  };
+  bar.querySelectorAll('button').forEach(btn=>btn.onclick=()=>step(visited||btn.dataset.match==='-1'?Number(btn.dataset.match):0));
+}
+function performanceView(id) {
+  const p=performanceById(id);
+  if(!p)return notFound();
+  const cast=performanceCastSections(p),special=specialAppearancesSection(id);
+  const credits=creditsSection(id),covers=coverPoolSection(id),songs=songsSection(id);
+  const program=cast||special||credits||covers||songs;
+  shell(`${nightBanner(p)}
+    <div class="nightStrip"><div class="billWidth">${diaryStep(p)}${performanceToolsAndNav(p,p.id)}</div></div>
+    <div class="billWidth nightProgram">
+      <div class="nightRail">${nightChanges(id)}
+        <aside class="nightSide">${nightNotes(p)}${nightHistory(p)}${programMetaSection(p)}</aside>
+      </div>
+      <div class="nightMain">
+        ${program?nightControls():'<p>No program details recorded for this visit.</p>'}
+        ${cast?`<section id="cast" class="nightCast"><div class="nightHeading"><h2>Cast</h2>${statusLegend()}</div>${cast}</section>`:''}
+        ${special?`<div class="nightSpecial">${special}</div>`:''}
+        ${covers}${credits}${songs}${sourceSection(p)}
+      </div>
+    </div>`);
+  const banner=app.querySelector('.nightBanner');
+  mountHomeArt(banner);
+  lightFeaturedVisit(banner);
+  if(program)wireProgram();
+}
+
 
 function sourceSection(p){let chunks=[];if(p.programArchiveText)chunks.push(['Program Archive',p.programArchiveText]);if(p.programArchiveSummary)chunks.push(['Program Summary',p.programArchiveSummary]);if(p.source?.castNormalized)chunks.push(['Source Cast Text',p.source.castNormalized]);if(!chunks.length)return'';return `<details class="card archiveCard" id="archive"><summary><span>Source / Archive</span></summary><div class="archiveBody">${chunks.map(c=>cueRenderArchiveValue(c[0],c[1])).join('')}</div></details>`}
 function programMetaSection(p){let snap=snapshots.filter(x=>idNum(x.performanceId)===idNum(p.id));let pa=programArchive.filter(x=>idNum(x.performanceId)===idNum(p.id));if(!snap.length&&!pa.length&&!p.performanceMetadata&&!p.programUpdateVersion)return'';return `<details class="card compactDetails"><summary>Program Data</summary>${p.programUpdateVersion?`<div class="pill">v${esc(p.programUpdateVersion)}</div>`:''}${p.performanceMetadata?`<div class="sourceText collapsedSource">${esc(JSON.stringify(p.performanceMetadata,null,2))}</div>`:''}${snap.map(x=>`<div class="note"><b>${esc(x.label||'Snapshot')}</b><br>${esc(x.summary||x.source||'')}</div>`).join('')}${pa.map(x=>`<div class="note"><b>${esc(x.dateCaptured||'Archive')}</b><br>${esc(x.source||'')}</div>`).join('')}</details>`}
@@ -3838,7 +4062,7 @@ function legacyStatsView(){
 function cueCoverShort(t){let m={understudy:'u/s',temporary_standby:'t/sb',standby:'s/b',swing:'s/w',alternate:'alt',temporary_replacement:'t/r',emergency_cover:'emergency',onstage_swing:'o/sw',vacation_swing:'v/sw',vacation_cover:'v/c',walking_cover:'w/c',special_appearance:'special'};return m[t]||String(t||'').replace(/_/g,' ');}
 function cueCoverRowTone(t){let n=String(t||'').toLowerCase();if(n==='understudy')return'coverRow-understudy';if(n==='temporary_standby'||n==='standby'||n==='walking_cover')return'coverRow-standby';if(['swing','vacation_swing','vacation_cover','onstage_swing'].includes(n))return'coverRow-swing';if(n==='alternate')return'coverRow-alternate';if(n==='temporary_replacement'||n==='emergency_cover')return'coverRow-temporary';if(n==='replacement')return'coverRow-replacement';return'';}
 function cueCoverStatusTone(t){let n=String(t||'').toLowerCase();if(n==='understudy')return'coverStatus-understudy';if(n==='temporary_standby'||n==='standby'||n==='walking_cover')return'coverStatus-standby';if(['swing','vacation_swing','vacation_cover','onstage_swing'].includes(n))return'coverStatus-swing';if(n==='alternate')return'coverStatus-alternate';if(n==='temporary_replacement'||n==='emergency_cover')return'coverStatus-temporary';if(n==='replacement')return'coverStatus-replacement';return'';}
-function roleListLabel(a){let rn=personSeenDisplayRole(a),status=a.coverType?cueCoverShort(a.coverType):'';return `<div class="roleLine"><span class="roleText">${esc(rn)}</span>${status?`<span class="roleCoverStatus ${cueCoverStatusTone(a.coverType)}">${esc(status)}</span>`:''}</div>`;}
+
 function cueOrdinal(n){n=Number(n)||0;let s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 function cueDateYear(d){return String(d||'').slice(0,4);}
 function cueAppearanceRoleLabel(a){let role=personSeenDisplayRole(a)||'Ensemble',track=personSeenTrackName(a);if(/^ensemble$/i.test(role)&&track)return castRoleLabel(track,true);return role;}
@@ -4248,7 +4472,7 @@ function comparisonView(){
 }
 function performanceToolsAndNav(p,id){
  const rows=perfCredits.get(Number(id))||[],departments=[...new Set(rows.map(cueCreditGroup))].sort((a,b)=>cueCreditGroupOrder(a)-cueCreditGroupOrder(b)),links=[['cast','Cast']];if((perfApps.get(Number(id))||[]).some(a=>a.coverType))links.unshift(['at-this-performance','Covers']);departments.forEach(g=>links.push([departmentAnchor(id,g),g==='Production Staff'?'Staff':g]));if(coverPools.some(r=>Number(r.performanceId)===Number(id)))links.push(['covers','Cover pool']);if(songs.some(r=>Number(r.performanceId)===Number(id)))links.push(['songs','Songs']);
- return `<template data-cue-menu data-diary="${esc(lastDiaryHash||'#diary')}" data-compare="${esc(visitCompareHref(p))}"><section><h3>This visit</h3><div>${links.map(([target,label])=>`<button type="button" data-cue-jump="${esc(target)}">${esc(label)}</button>`).join('')}<a href="#edit-${id}">Edit visit</a></div></section></template><div class="visitToolbar"><button class="btn" type="button" onclick="copyPerformanceCastText(${id},this)">Copy cast</button><button class="btn secondary" type="button" onclick="copyPerformanceCastDiscord(${id},this)">Copy DC</button><button class="btn secondary" type="button" onclick="downloadProgramJSON(${id})">Program JSON</button></div>`;
+ return `<template data-cue-menu data-diary="${esc(lastDiaryHash||'#diary')}" data-compare="${esc(visitCompareHref(p))}"><section><h3>This visit</h3><div>${links.map(([target,label])=>`<button type="button" data-cue-jump="${esc(target)}">${esc(label)}</button>`).join('')}<a href="#edit-${id}">Edit visit</a></div></section></template><div class="nightActions"><button type="button" onclick="copyPerformanceCastText(${id},this)">Copy Cast</button><button type="button" onclick="copyPerformanceCastDiscord(${id},this)">Copy DC</button><button type="button" onclick="downloadProgramJSON(${id})">Program JSON</button><a href="#edit-${id}">Edit visit</a></div>`;
 }
 function enhanceCueUI(root){
  root.querySelectorAll('.editionEyebrow,.personEyebrow,.bwEyebrow,.entityEyebrow,.personCompactSub,.editionDate,.editionHead>div>p,.atlasHero>p,.hero>p,.personTableHead p,.personSectionHead p,.statsExplainer,.bwHero p,.bwRanking>p,.bwCaption,.musicianSubtitle,.personSectionSub,.subtitle,.sliderHint,.footerNote,.personTableHead .tiny').forEach(e=>e.remove());
@@ -4291,6 +4515,25 @@ function diaryCastMatchHtml(labels){
   const text=labels.slice(0,2).join(' • ')+(labels.length>2?' · +'+num(labels.length-2)+' more':'');
   return `<span class="diaryCastMatch">${esc(text)}</span>`;
 }
+function diaryNightRow(p,castMatches){
+  const date=dateObj(p.date),{price,company,seat}=visitSummary(p);
+  const statuses=new Map();
+  for(const a of perfApps.get(idNum(p.id))||[]){
+    const code=spotStatus(a);
+    if(code)statuses.set(code,(statuses.get(code)||0)+1);
+  }
+  const badges=[...statuses].map(([type,n])=>`<span class="billBadge ${cueCoverStatusTone(type)}" title="${esc(type.replace(/_/g,' '))}">${num(n)} ${esc(spotLabel(type))}</span>`).join('');
+  const seatName=seat&&/^[a-z]{0,3}\s?\d+$/i.test(seat)?'Seat '+seat:seat;
+  return `<a href="#perf-${p.id}" class="diaryVisit logVisit">
+    <time datetime="${esc(p.date)}"><b>${date.getDate()}</b><span>${date.toLocaleDateString('en-US',{weekday:'short'})}<small>${esc(copyDaypart(p))}</small></span></time>
+    ${artworkHtml(p.showId,perfTitle(p))}
+    <span class="logTitle"><strong>${esc(perfTitle(p))}</strong><span>${esc(venueName(p.venueId))}</span>
+      ${diaryCastMatchHtml(castMatches)}${company?`<small>${esc(company)}</small>`:''}</span>
+    <span class="logChanges">${badges}</span>
+    <span class="logTicket"><b>${esc(price)}</b>${seatName?`<span>${esc(seatName)}</span>`:''}</span>
+    <span class="logNo">№ ${num(performanceNumber(p))}</span>${homeIcon('right')}</a>`;
+}
+
 function diaryCompactRow(p,castMatches){
   const withNames=companionNames(p),day=copyDaypart(p)||'',date=new Date(p.date+'T12:00:00');
   return `<a class="diaryVisit" href="#perf-${p.id}"><span class="diaryVisitDate"><b>${esc(String(p.date).slice(8))}</b><span>${esc(date.toLocaleDateString('en-US',{weekday:'short'}))}</span><small>${esc(day)}</small></span>${artworkHtml(p.showId,perfTitle(p))}
@@ -4301,7 +4544,16 @@ function diaryCompactRow(p,castMatches){
 function diary(){
  const years=[...new Set(perfs.map(yearOf))].sort().reverse(),types=[...new Set(perfs.map(p=>p.type).filter(Boolean))].sort();let limit=Math.max(120,Math.min(perfs.length,Number(state.limit)||240));
  const filters=`<select name="year" aria-label="Year"><option value="all">All years</option>${years.map(y=>`<option ${state.year===y?'selected':''}>${y}</option>`).join('')}</select><select name="month" aria-label="Month"><option value="all">All months</option>${Array.from({length:12},(_,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${state.month===v?'selected':''}>${new Date(2026,i,1).toLocaleDateString('en-US',{month:'short'})}</option>`;}).join('')}</select><select name="type" aria-label="Production type"><option value="all">All types</option>${types.map(t=>`<option ${state.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select>${companionSelect()}<button class="btn" type="submit">Apply</button><a class="textAction" href="#diary">Reset</a>`;
- shell(`<header class="collectionHeading"><h1>Diary</h1><div class="diaryHeadActions442"><span id="diaryTotal" role="status"></span><a id="diaryRecap" href="#recap">Recap ↗</a></div></header><section class="card diaryWorkbench"><form id="diaryFilters"><div class="diarySearchRow"><div class="collectionSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input name="q" aria-label="Search diary" placeholder="Show, performer, role, or visit" value="${esc(state.q||'')}"></div><nav class="segmented" aria-label="Diary layout"><a data-diary-layout="list" href="${esc(diaryHref({layout:'list'}))}" ${state.layout!=='calendar'?'aria-current="page"':''}>Timeline</a><a data-diary-layout="calendar" href="${esc(diaryHref({layout:'calendar'}))}" ${state.layout==='calendar'?'aria-current="page"':''}>Calendar</a></nav></div><details class="diaryFilterPanel"><summary>Filters <span id="diaryFilterSummary"></span></summary><div class="diaryFilters427 diaryFilterGrid442">${filters}</div></details></form><div class="diaryUtilityRow"><div id="diaryTokens" class="diaryTokens"></div></div></section><div id="diaryResults" class="diaryTimeline diaryTimeline442"></div><button class="btn secondary collectionMore" id="moreDiary" type="button">Show more visits</button>`);
+ shell(`<form id="diaryFilters"><header class="playbillBanner logHeader"><div class="billWidth">
+    <div class="logName"><h1>Diary</h1><span id="diaryTotal" role="status"></span><a id="diaryRecap" href="#recap">Recap ${homeIcon('arrow')}</a></div>
+    <label class="billFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+      <input type="search" name="q" aria-label="Search diary" placeholder="Show, performer, role, or visit" value="${esc(state.q||'')}"></label>
+    </div></header>
+    <div class="logBar"><div class="billWidth">
+    <nav aria-label="Diary layout">${[['list','Timeline'],['calendar','Calendar']].map(([mode,label])=>`<a data-diary-layout="${mode}" href="${esc(diaryHref({layout:mode}))}" ${(state.layout==='calendar')===(mode==='calendar')?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+    <details class="logFilters" ${diaryWide.matches?'open':''}><summary>Filters <span id="diaryFilterSummary"></span></summary><div>${filters}</div></details></div></div>
+    </form><div class="billWidth logBody"><div id="diaryTokens" class="diaryTokens"></div>
+    <div id="diaryResults"></div><button class="btn secondary collectionMore" id="moreDiary" type="button">Show more visits</button></div>`);
  const form=$('#diaryFilters'),more=$('#moreDiary');
  function paint(){
   let list=sortedPerfs.filter(p=>companionMatches(p,state.companion));
@@ -4320,7 +4572,8 @@ function diary(){
   $('#diaryTotal').textContent=num(list.length)+' '+(list.length===1?'visit':'visits');
   const keys=[...months.keys()];
   const active=months.has(state.calendarMonth)?state.calendarMonth:keys[0];
-  $('#diaryResults').innerHTML=(calendar&&active)?diaryCalendarMonth(active,months.get(active),keys,castMatches):[...months].map(([k,rows])=>`<section class="diaryMonth427"><h2><time datetime="${k}">${esc(diaryMonthTitle(k))}</time><span>${num(rows.length)} ${rows.length===1?'visit':'visits'}</span></h2><div class="diaryVisits">${rows.map(p=>diaryCompactRow(p,castMatches.get(p.id))).join('')}</div></section>`).join('')||'<section class="card collectionEmpty">No matching visits.</section>';
+  $('#diaryResults').innerHTML=(calendar&&active)?diaryCalendarMonth(active,months.get(active),keys,castMatches):[...months].map(([k,rows])=>`<section class="logMonth"><h2><time datetime="${k}">${esc(diaryMonthTitle(k))}</time><span>${num(rows.length)} ${rows.length===1?'visit':'visits'}</span></h2><div class="logList">${rows.map(p=>diaryNightRow(p,castMatches.get(p.id))).join('')}</div></section>`).join('')||'<section class="card collectionEmpty">No matching visits.</section>';
+  mountHomeArt($('#diaryResults'));
   const tokens=[];if(state.year!=='all')tokens.push(['year',state.year,'all']);if(state.month!=='all')tokens.push(['month',new Date(2026,Number(state.month)-1,1).toLocaleDateString('en-US',{month:'long'}),'all']);if(state.type!=='all')tokens.push(['type',state.type,'all']);if(state.companion&&state.companion!=='all')tokens.push(['companion',state.companion==='__unknown'?'Companion not recorded':state.companion,'all']);if(state.date)tokens.push(['date',fmtDate(state.date),'']);if(state.weekStart)tokens.push(['weekStart','Week of '+fmtDate(state.weekStart,true),'']);
   $('#diaryTokens').innerHTML=tokens.map(([key,label,value])=>`<a href="${esc(diaryHref({[key]:value}))}" aria-label="Clear ${esc(label)} filter">${esc(label)} <span aria-hidden="true">×</span></a>`).join('');
   $('#diaryFilterSummary').textContent=tokens.length?String(tokens.length)+' active':'';
@@ -4445,8 +4698,8 @@ async function offlineStatus(){const el=$('#offlineStatus');if(!el)return;if(!('
 async function setupOffline(force=false){if(!('serviceWorker' in navigator))throw Error('This browser does not support offline saving');const reg=await navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'});if(force&&reg.active)await reg.update();await navigator.serviceWorker.ready;const worker=reg.active||reg.waiting||reg.installing;if(!worker)throw Error('Offline worker unavailable');return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('Saving is still in progress. Check again shortly.')),90000);channel.port1.onmessage=e=>{clearTimeout(timer);e.data?.ok?resolve():reject(Error(e.data?.error||'Saving failed'));};worker.postMessage({type:'CACHE_APP'},[channel.port2]);});}
 window.downloadCorrectionFile=downloadCorrectionFile;
 function enhance427(root){
- if(state.view==='home')wireAttendanceWeeks();
- if(state.view==='perf'){const p=performanceById(state.id);if(p?.attendanceDraft)root.querySelector('.visitSummary')?.insertAdjacentHTML('beforeend','<a class="localDraft" href="#corrections">Local draft · review GitHub update →</a>');if(p?.attendanceCorrectionApplied)root.querySelectorAll('.seatVisit .note').forEach(e=>e.remove());root.querySelector('.castListCard')?.insertAdjacentHTML('afterbegin',statusLegend());if(p?.seatNote)root.querySelector('.visitSummary')?.insertAdjacentHTML('beforeend',`<p class="seatNote">${esc(p.seatNote)}</p>`);}
+ if(state.view==='home'){wireAttendanceWeeks();wireBoxOffice();}
+
  if(state.view==='show'){root.querySelector('.castGridWrap')?.insertAdjacentHTML('beforebegin',statusLegend());}
  root.querySelectorAll('.pill.cover,.entityTrailBadge').forEach(e=>{const t=e.textContent.trim().toLowerCase();if(t==='standby')e.textContent='s/b';if(t==='vacation swing')e.textContent='V/S';});
 }
@@ -4489,7 +4742,10 @@ setupSearchSuggest();
 
 
 
-document.addEventListener('click',e=>{const btn=e.target.closest('.entityInlineToggle');if(!btn)return;const did=btn.getAttribute('data-drawer-id');if(!did)return;e.preventDefault();e.stopPropagation();const drawer=document.getElementById(did);if(!drawer){console.warn('Cuebook drawer target missing',did,btn);return;}const willOpen=drawer.hidden;document.querySelectorAll('[data-entity-drawer]:not([hidden])').forEach(d=>{d.hidden=true;});document.querySelectorAll('.entityInlineToggle[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));if(willOpen){drawer.hidden=false;btn.setAttribute('aria-expanded','true');requestAnimationFrame(()=>drawer.scrollIntoView({block:'nearest',behavior:'smooth'}));}},true);
+document.addEventListener('click',e=>{const btn=e.target.closest('.entityInlineToggle');if(!btn)return;const did=btn.getAttribute('data-drawer-id');if(!did)return;e.preventDefault();e.stopPropagation();const drawer=document.getElementById(did);if(!drawer){console.warn('Cuebook drawer target missing',did,btn);return;}const willOpen=drawer.hidden;document.querySelectorAll('[data-entity-drawer]:not([hidden])').forEach(d=>{d.hidden=true;});document.querySelectorAll('.entityInlineToggle[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));if(willOpen){
+  const preview=drawer.querySelector('.entityInlineDrawer');
+  if(preview&&!preview.hasChildNodes())preview.innerHTML=entityInlineBody(preview.dataset.eid);
+  drawer.hidden=false;btn.setAttribute('aria-expanded','true');requestAnimationFrame(()=>drawer.scrollIntoView({block:'nearest',behavior:'smooth'}));}},true);
 document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('entityDrawer')&&e.target.open){document.querySelectorAll('details.entityDrawer[open]').forEach(d=>{if(d!==e.target)d.open=false;});}},true);
 
 
@@ -4528,12 +4784,12 @@ personLink=function(id,label=null){
 castListRow=function(a){
   let notes=visiblePerformanceCastNote(a),pid=cueAppearancePersonId(a),label=personLabelFromAppearance(a),eid=entityIdForPerson(pid),hasEntity=!!(pid&&E.has(eid)),did=hasEntity?nextEntityDrawerId('cast-drawer'):'',rowTone=a.coverType?cueCoverRowTone(a.coverType):'';
   const type=a.coverType||(a.onstageSwing?'onstage_swing':'');
-  const status=castStatusLabel(type);
+  const status=spotLabel(type);
   const badge=type?` <abbr class="castNameStatus roleCoverStatus ${cueCoverStatusTone(type)}" title="${esc(type.replace(/_/g,' '))}">${esc(status)}</abbr>`:'';
   const name=esc(label)+badge;
   const person=hasEntity?entityInlineToggle(eid,label,'',did,badge):
     (pid?`<a class="linkBtn" href="#person-${pid}">${name}</a>`:`<span class="linkBtn disabledLink">${name}</span>`);
-  let row=`<div class="castListRow${a.coverType?' coverAssignmentRow':''}${rowTone?' '+rowTone:''}"><div class="castRoleCell">${roleListLabel(a)}</div><div class="castNameCell"><div class="entityStack">${person}${notes?`<div class="castSubstitutionNote ${/^on for\b/i.test(notes)?'onForNote':''}">${esc(notes)}</div>`:''}</div></div></div>`;
+  let row=`<div class="castListRow${a.coverType?' coverAssignmentRow':''}${rowTone?' '+rowTone:''}"><div class="castRoleCell"><div class="roleLine"><span class="roleText">${nightRole(a)}</span></div></div><div class="castNameCell"><div class="entityStack">${person}${notes?`<div class="castSubstitutionNote ${/^on for\b/i.test(notes)?'onForNote':''}">${esc(notes)}</div>`:''}</div></div></div>`;
   return row+(hasEntity?entityDrawerRow(eid,did,'performancePersonPreview'):'');
 };
 gridEntityHtml=function(a,qualifier='',compact=false){
@@ -5378,4 +5634,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=ccbfde36"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=903dd333"></body></html>

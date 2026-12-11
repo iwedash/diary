@@ -865,38 +865,38 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   }
 
   /* Masthead */
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) > .cueMast {
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) > .cueMast {
     background:var(--night)!important; border-color:#ffffff1f;
   }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMastInner {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMastInner {
     display:flex; align-items:center; gap:clamp(22px,3.1vw,52px); min-height:66px; font-family:var(--cue-font); padding:0;
   }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMastBrand b { font:400 30px/1 var(--display); letter-spacing:-1px; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMastBrand img { width:38px; height:38px; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks { display:flex; gap:clamp(18px,2.1vw,34px); align-self:stretch; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks a {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMastBrand b { font:400 30px/1 var(--display); letter-spacing:-1px; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMastBrand img { width:38px; height:38px; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks { display:flex; gap:clamp(18px,2.1vw,34px); align-self:stretch; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks a {
     position:relative; display:flex; align-items:center; color:#e1e1ec!important;
     font-size:14px; font-weight:550; text-decoration:none;
   }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks a:is([aria-current],:hover) { color:var(--gold)!important; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks a[aria-current]::after {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks a:is([aria-current],:hover) { color:var(--gold)!important; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks a[aria-current]::after {
     content:''; position:absolute; height:3px; bottom:0; inset-inline:0; background:var(--gold);
   }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #globalSearch {
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #globalSearch {
     margin-left:auto; width:min(25vw,325px); background:#ffffff0c!important;
     border:1px solid #ffffff36; border-radius:30px; flex-direction:row-reverse;
   }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #topQ {
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #topQ {
     font:450 14px/1.2 var(--cue-font); background:none!important; height:38px; min-height:38px;
     color:white!important; padding:0 15px 0 0; color-scheme:dark;
   }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #topQ::placeholder { color:#cecdda; }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast button {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #topQ::placeholder { color:#cecdda; }
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast button {
     background:none!important; color:white!important; font:550 14px/1 var(--cue-font);
     min-height:38px; min-width:40px; border:0; padding:0;
   }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast :focus-visible { outline-color:var(--gold)!important; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #globalSearch svg { width:17px; color:#dedde7; }
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast :focus-visible { outline-color:var(--gold)!important; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #globalSearch svg { width:17px; color:#dedde7; }
 
   /* The featured visit */
   #app .homeFeature {
@@ -1188,17 +1188,17 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
 }
 
 /* Shows and production profiles */
-html.cueFrame body:is([data-view="shows"],[data-view="show"]) {
+html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) {
   --ink:#161d33; --muted:#626576; --rose:#a22e51; --gold:#ffcd94; --rule:#e2dfdb;
   --paper:#fcfbf8; --night:#111629; --width:min(1180px,92vw);
   --display:'Cuebook Serif',Georgia,serif; --cue-font:'Cuebook Sans',Arial,sans-serif;
   background:var(--paper)!important;
 }
-html.cueFrame body:is([data-view="shows"],[data-view="show"]) #app.wrap {
+html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) #app.wrap {
   margin:0!important; max-width:none!important; width:100%!important; padding:0 0 44px!important;
   background:none!important; color:var(--ink); font:14px/1.4 var(--cue-font)!important;
 }
-body:is([data-view="shows"],[data-view="show"]) .cueMastInner,
+body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) .cueMastInner,
 #app .billWidth {width:var(--width); max-width:none; margin:auto;}
 #app .billWidth .homeIcon, #app .billFind svg, #app .billLayouts svg {
   width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8;
@@ -1453,9 +1453,9 @@ body #app .billBody .companySnapshot>.link {margin-left:10px}
   #app .ribbonKey {flex-wrap:wrap}
 }
 @media(max-width:959px) {
-  html.cueFrame body:is([data-view="shows"],[data-view="show"]) > .cueMast {background:var(--night)!important;border-bottom:1px solid #ffffff24}
-  html.cueFrame body:is([data-view="shows"],[data-view="show"]) .cueMastInner {padding-inline:0;width:94vw}
-  html.cueFrame body:is([data-view="shows"],[data-view="show"]) .cueMenuOpener {background:transparent!important;border-color:#ffffff50}
+  html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) > .cueMast {background:var(--night)!important;border-bottom:1px solid #ffffff24}
+  html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) .cueMastInner {padding-inline:0;width:94vw}
+  html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) .cueMenuOpener {background:transparent!important;border-color:#ffffff50}
   #app .billInner {grid-template-columns:minmax(0,1fr) 31%}
   #app .billArt {display:block}
   #app .billArt i {display:none}
@@ -1478,7 +1478,7 @@ body #app .billBody .companySnapshot>.link {margin-left:10px}
   #app .billFan {height:76px}
 }
 @media(max-width:760px) {
-  html.cueFrame body:is([data-view="shows"],[data-view="show"]) {--width:93vw}
+  html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) {--width:93vw}
   #app .billBody {padding-top:20px}
   #app .billInner {grid-template-columns:minmax(0,1fr) 30%;gap:12px;padding:18px 0}
   #app .billInfo {display:contents}
@@ -1620,3 +1620,422 @@ body #app .billBody .tableControls .columnPicker:not([hidden]) {
 }
 body #app .billBody .tableControls .columnPicker label {min-height:36px!important;font-size:13px;overflow-wrap:anywhere;cursor:pointer}
 #app .billBody .gridExports p {font:500 13px/1.3 var(--cue-font);color:var(--muted)}
+
+/* Individual performances */
+#app .nightMarquee{display:grid;grid-template-columns:18% minmax(0,1fr) 32%;gap:2.5%;align-items:center;padding:25px 0}
+#app .nightArt .showArtwork{box-shadow:0 0 0 1px #ffdda68c,0 12px 28px #06061666!important}
+#app .nightTitle{min-width:0}
+#app .nightTitle a,#app .nightProgram a,#app .nightStrip a{text-decoration:none}
+#app .nightDate{font:700 12px/1.4 var(--cue-font);color:var(--gold);text-transform:uppercase;letter-spacing:.11em!important}
+html.cueFrame body #app .nightBanner h1{font-size:clamp(44px,4.6vw,64px)!important;margin:5px 0 10px!important}
+html.cueFrame body #app .nightBanner h1.medium{font-size:clamp(32px,3.3vw,46px)!important}
+html.cueFrame body #app .nightBanner h1.wide{font-size:clamp(27px,2.6vw,36px)!important}
+#app .nightBanner h1 a{color:inherit!important}
+#app .nightBanner h1 .homeIcon{margin-left:10px;width:.47em;height:.47em;color:var(--gold);vertical-align:baseline;transform:rotate(-45deg);stroke-width:1.6}
+#app .nightVenue{font:500 15px/1.4 var(--cue-font);color:#e6e5ec!important}
+#app .nightTitle a:hover{color:var(--gold)!important}
+#app .nightStub{
+  --stub:88px;--notch:7px;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);align-items:center;
+  background:#fff0d9;color:var(--ink);border-radius:9px;position:relative;
+  mask:radial-gradient(circle at var(--stub) 0,transparent var(--notch),black calc(var(--notch) + .7px)) top/100% 51% no-repeat,
+       radial-gradient(circle at var(--stub) 100%,transparent var(--notch),black calc(var(--notch) + .7px)) bottom/100% 51% no-repeat;
+}
+#app .nightStub time{text-align:center;display:grid;gap:1px;justify-items:center;padding:13px 0;font:700 14px/1.2 var(--cue-font);letter-spacing:.06em!important}
+#app .nightStub time b{letter-spacing:.16em!important;text-transform:uppercase;color:var(--rose)}
+#app .nightStub time strong{font:400 46px/1 var(--display);letter-spacing:-.04em!important}
+#app .nightStub dl{display:grid;gap:7px;border-left:1px solid #c8aa88;margin:17px 0;padding:2px 17px}
+#app .nightStub dl div{display:grid;grid-template-columns:47px 1fr;gap:10px;align-items:baseline}
+#app .nightStub dt{font:700 10.5px/1.25 var(--cue-font);letter-spacing:.1em!important;text-transform:uppercase;color:#81574c}
+#app .nightStub dd{font:650 14px/1.3 var(--cue-font);overflow-wrap:anywhere;margin:0}
+#app .nightStrip{background:#f5f1ea;border-bottom:1px solid var(--rule)}
+#app .nightStrip>.billWidth,#app .nightPager,#app .nightPager a,#app .nightActions,#app .nightStep{display:flex;align-items:center;gap:7px}
+#app .nightStrip>.billWidth{padding:10px 0;justify-content:space-between}
+#app .nightPager a{color:var(--rose);font-weight:700}
+#app .nightPager .nightBack{padding-right:18px;margin-right:10px;border-right:1px solid #d3cdca}
+#app .nightStep{justify-content:center;border-radius:50%;border:1px solid #cbc4c3;width:33px;height:33px}
+#app .nightPager span.nightStep{opacity:.32}
+#app .nightPager a.nightStep:hover{background:var(--rose);color:white}
+#app .nightNumber{font-variant-numeric:tabular-nums;font-weight:650;margin:0 4px}
+html.cueFrame body #app .nightActions :is(a,button){
+  border-radius:7px!important;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  padding:0 14px!important;min-height:36px!important;font:650 13px/1.2 var(--cue-font)!important;
+  background:transparent!important;color:var(--ink)!important;border:1px solid transparent!important;box-shadow:none!important;cursor:pointer;
+}
+html.cueFrame body #app .nightActions button{background:#fff!important;border-color:#d7d0c9!important}
+html.cueFrame body #app .nightActions button:first-child{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+html.cueFrame body #app .nightActions :is(a,button):hover{background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important}
+#app .nightProgram{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:4%;align-items:start;padding-top:21px;overflow-wrap:anywhere}
+#app .nightRail,#app .nightProgram .nightSide{display:grid;gap:25px;min-width:0;grid-column:2;grid-row:1}
+#app .nightProgram .nightSide{grid-column:auto;grid-row:auto}
+#app .nightMain{grid-column:1;grid-row:1;min-width:0}
+#app .nightMain :is(section,details,.castListBlock,.entityInlineDrawerRow),#app .nightRail [id]{scroll-margin-top:63px}
+html.cueFrame body #app .nightProgram :is(h2,.mobileReferenceDetails>summary span,.archiveCard>summary span){
+  font:400 26px/1.22 var(--display)!important;letter-spacing:-.025em!important;color:var(--ink)!important;margin:0!important}
+#app .nightProgram h2 a{color:var(--ink)}
+#app .nightProgram h2 svg,#app .nightCompare{color:var(--rose);font-weight:700}
+#app .nightChanges{background:linear-gradient(130deg,#f6e5e6,#fcefdc);border-radius:14px;padding:18px 21px 9px}
+html.cueFrame body #app .nightRail h2{font-size:24px!important}
+html.cueFrame body #app .nightChanges summary{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:5px!important}
+#app .nightChanges summary span{color:var(--rose);font:650 16px/1.3 var(--cue-font)}
+#app .nightChange{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 0}
+#app .nightChange+.nightChange{border-top:1px solid #9b675e38}
+#app .nightChange a,#app .nightChange b{font:700 15px/1.3 var(--cue-font);color:var(--ink)}
+#app .nightChange div>span,#app .nightChange em{display:block;color:#574e59;font-size:13px;line-height:1.4}
+#app .nightChange em{font-style:italic;font-weight:400;color:#815266}
+#app .nightChange .billBadge{margin-top:2px;font-size:13px}
+#app .nightOther{display:flex;gap:18px;align-items:center;border-top:1px solid var(--rule);padding:12px 0;color:var(--ink);font-size:14px}
+#app .nightOther b{color:var(--rose);min-width:62px}
+#app .nightOther svg{margin-left:auto;color:#787884}
+#app .nightHistory p{margin:3px 0 12px;color:var(--muted)}
+#app .nightCompare{display:inline-flex;gap:5px;align-items:center;margin:6px 0}
+#app .nightAnniversary .nightOther b{min-width:44px;font:400 19px/1 var(--display)}
+#app .nightAnniversary h2+.nightOther{margin-top:12px}
+#app .nightRail a:hover{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+#app .nightNotes p{white-space:pre-line;line-height:1.55;margin:8px 0 0}
+#app .nightNotes div{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+#app .nightNotes div span{padding:3px 8px;border-radius:5px;background:#efeae3}
+#app .nightTools,#app .nightSearch,#app .nightMatches{display:flex;align-items:center;gap:10px}
+#app .nightTools{position:sticky;top:66px;z-index:5;padding:9px 0;background:var(--paper);margin-top:-9px}
+#app .nightSearch{flex:1;min-width:0}
+#app .nightSearch .billFind{min-width:0}
+#app .nightMatches{gap:3px;font:600 13px/1 var(--cue-font);white-space:nowrap}
+#app .nightMatches span{margin-right:4px}
+html.cueFrame body #app .nightMatches button{border-radius:5px!important;background:#f5f0ea!important;border:1px solid var(--rule)!important;color:var(--ink)!important;padding:0!important;width:34px!important;min-height:36px!important;cursor:pointer}
+html.cueFrame body #app .nightTools select{max-width:32%;width:auto}
+#app .nightHeading{display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+html.cueFrame body #app .nightHeading .statusLegend{margin:0!important;padding:0!important;border:none!important}
+html.cueFrame body #app .nightHeading .statusLegend summary{font:600 13px/1.3 var(--cue-font)!important;color:var(--rose)!important;cursor:pointer}
+#app .nightHeading .statusLegend[open]{width:100%}
+#app .nightProgram{--stat:46px}
+html.cueFrame body #app .nightProgram .castListBlock,
+html.cueFrame body #app .nightProgram .card{background:none!important;box-shadow:none!important;border:none!important;border-radius:0!important;margin:0 0 19px!important;padding:0!important;overflow:visible!important}
+html.cueFrame body #app .nightProgram .castListHead{
+  padding:9px 12px!important;min-height:0!important;background:#eeeae4!important;display:flex!important;
+  align-items:center;justify-content:start!important;gap:9px!important;border:none!important;border-radius:7px!important}
+html.cueFrame body #app .nightProgram .castListHead h3{font:700 14px/1.3 var(--cue-font)!important;color:var(--ink)!important;margin:0!important}
+html.cueFrame body #app .nightProgram .castListCount{font:650 13px/1 var(--cue-font)!important;color:var(--muted)!important}
+#app .nightColumns{margin-left:auto;display:grid;grid-template-columns:repeat(2,var(--stat));font:650 11px/1 var(--cue-font);text-align:right;color:var(--muted)}
+html.cueFrame body #app .nightProgram :is(.castListRow,.creditListRow){
+  display:grid!important;grid-template-columns:35% minmax(0,1fr)!important;align-items:center!important;gap:12px!important;
+  border:0!important;border-bottom:1px solid var(--rule)!important;padding:0 12px!important;margin:0!important;min-height:42px!important;background:transparent!important}
+html.cueFrame body #app .nightProgram :is(.castNameCell,.castRoleCell,.creditEntityCell,.creditRoleCell,.roleLine,.roleText,.entityStack){
+  padding:0!important;border:none!important;background:none!important;min-width:0!important;line-height:1.35!important;overflow-wrap:anywhere}
+html.cueFrame body #app .nightProgram :is(.castRoleCell,.creditRoleCell,.roleText){
+  font:500 14px/1.35 var(--cue-font)!important;color:#444759!important;text-align:left!important}
+html.cueFrame body #app .nightProgram :is(.castRoleCell,.creditRoleCell){padding-block:8px!important}
+html.cueFrame body #app .nightProgram :is(.castNameCell,.creditEntityCell){padding-block:3px!important}
+html.cueFrame body #app .nightProgram .entityStack{width:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr);gap:1px!important}
+html.cueFrame body #app .nightProgram .entityInlineToggle{
+  width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;
+  gap:6px!important;padding:5px 0!important;background:none!important;border:none!important;min-height:34px!important;margin:0!important;box-shadow:none!important}
+html.cueFrame body #app .nightProgram :is(.entityName,.castNameCell .linkBtn,.creditEntityCell){
+  color:var(--ink)!important;font:650 14px/1.35 var(--cue-font)!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere}
+html.cueFrame body #app .nightProgram .entityInlineToggle:is(:hover,[aria-expanded=true]) .entityName{color:var(--rose)!important;text-decoration:underline;text-underline-offset:3px}
+html.cueFrame body #app .nightProgram .entityHistoryCluster{display:grid!important;grid-template-columns:repeat(2,var(--stat));gap:0!important;margin:0!important;flex:none;text-align:right!important}
+html.cueFrame body #app .nightProgram :is(.entityHistoryBadge,.entityPerformanceCount){font:550 13px/1.2 var(--cue-font)!important;color:var(--muted)!important;display:block!important;font-variant-numeric:tabular-nums;text-align:right!important;background:none!important;padding:0!important;opacity:1!important}
+html.cueFrame body #app .nightProgram .castNameStatus{
+  display:inline-block!important;font:700 12px/1.15 var(--cue-font)!important;vertical-align:middle;
+  color:var(--cover-ink,#533951)!important;background:var(--cover-tint,#eee4e8)!important;
+  text-decoration:none!important;padding:2px 5px!important;border:0!important;border-radius:4px!important;white-space:nowrap}
+html.cueFrame body #app .nightProgram .coverAssignmentRow{box-shadow:inset 3px 0 var(--cover-color,#b56787)!important}
+html.cueFrame body #app .nightProgram .orchestraSubRow{box-shadow:inset 3px 0 #96652b!important}
+html.cueFrame body #app .nightProgram .castRoleCell .roleCoverStatus{display:none!important}
+html.cueFrame body #app .nightProgram :is(.mobileReferenceDetails,.archiveCard,.compactDetails)>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--rule)!important;padding:14px 0!important;cursor:pointer}
+html.cueFrame body #app .nightProgram details:is(.mobileReferenceDetails,.archiveCard,.compactDetails)>summary::after{
+  content:'+'!important;font:500 21px/1 var(--cue-font)!important;color:var(--rose)!important;background:none!important;border:none!important;padding:3px 6px!important}
+html.cueFrame body #app .nightProgram details:is(.mobileReferenceDetails,.archiveCard,.compactDetails)[open]>summary::after{content:'−'!important}
+html.cueFrame body #app .nightProgram .departmentSection{margin:0 0 16px!important}
+html.cueFrame body #app .nightProgram :is(.coverPlainLine,.coverPlainSwings p,.songRow){font:450 14px/1.55 var(--cue-font)!important;color:var(--ink)!important;border-bottom:1px solid var(--rule)!important;padding:8px 0!important;margin:0!important}
+html.cueFrame body #app .nightProgram :is(.coverPlainLine,.coverPlainSwings) a{color:var(--rose)!important;font-weight:600!important}
+html.cueFrame body #app .nightProgram .nightFound{background:#fff1bf!important}
+html.cueFrame body #app .nightProgram .nightHit{box-shadow:inset 4px 0 var(--rose)!important;background:#ffdf9a!important}
+
+#app .nightBanner h1 a,#app .nightStub time strong,#app .nightRail h2 a{font-family:var(--display)!important}
+html.cueFrame body #app .nightProgram :is(.castListCount,.entityHistoryBadge,.entityPerformanceCount){
+  height:auto!important;width:auto!important;min-width:0!important;min-height:0!important;padding:0!important;
+  box-shadow:none!important;border:0!important;background:none!important;outline:0!important}
+html.cueFrame body #app .nightProgram .castListHead h3{text-transform:none!important}
+#app .nightProgram .coverRow-understudy{--cover-color:#328774}
+#app .nightProgram .coverRow-standby{--cover-color:#8b56a7}
+#app .nightProgram .coverRow-swing{--cover-color:#4581a6}
+#app .nightProgram .coverRow-temporary{--cover-color:#ac6557}
+#app .nightProgram .coverRow-alternate{--cover-color:#b78223}
+@media(max-width:1030px){
+  #app .nightMarquee{grid-template-columns:16% minmax(0,1fr) 36%}
+  #app .nightStub{--stub:68px}
+  #app .nightStub dl{padding-inline:12px}
+  #app .nightStub dd{font-size:13px}
+  #app .nightProgram{gap:3%;grid-template-columns:minmax(0,1fr) 33%;--stat:38px}
+  #app .nightChanges{padding:14px 15px 7px}
+  html.cueFrame body #app .nightRail h2{font-size:21px!important}
+  #app .nightOther{font-size:13px;gap:8px}
+}
+@media(max-width:840px){
+  #app .nightMarquee{grid-template-columns:22% minmax(0,1fr);gap:15px 4%;padding:17px 0}
+  #app .nightStub{grid-column:1/-1;--stub:86px}
+  #app .nightStub dl{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:6px 14px;margin:10px 0}
+  #app .nightStub dl div{display:block}
+  #app .nightStub time strong{font-size:31px}
+  #app .nightStub time{font-size:12px;padding-block:8px}
+  #app .nightProgram{grid-template-columns:minmax(0,1fr);gap:15px;padding-top:14px}
+  #app .nightRail{display:contents}
+  #app .nightChanges{grid-row:1}
+  #app .nightRoll{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  html.cueFrame body #app .nightChanges summary{grid-column:1/-1;margin-bottom:0!important}
+  #app .nightChange{padding:8px 0;gap:3px}
+  #app .nightChange:nth-child(2){border-top:0}
+  #app .nightMain{grid-row:2}
+  #app .nightSide{grid-row:3;grid-column:1}
+  #app .nightProgram:not(:has(.nightChanges)) .nightMain{grid-row:1}
+  #app .nightPager .nightBack{padding-right:9px;margin-right:1px}
+  html.cueFrame body #app .nightActions :is(a,button){padding:0 9px!important}
+  #app .nightTools{top:57px}
+}
+@media(max-width:695px){
+  #app .nightStrip>.billWidth{flex-wrap:wrap;gap:7px;padding:7px 0 9px}
+  #app .nightPager,#app .nightActions{width:100%;gap:5px}
+  #app .nightPager .nightBack{margin-right:auto;border:none}
+  #app .nightStep{width:35px;height:35px}
+  html.cueFrame body #app .nightActions :is(a,button){padding-inline:3px!important;flex-grow:1;font-size:12px!important;min-height:37px!important}
+  #app .nightTitle .nightDate{font-size:10.5px;letter-spacing:.06em!important}
+  html.cueFrame body #app .nightBanner h1{font-size:36px!important;margin:4px 0!important}
+  html.cueFrame body #app .nightBanner h1.medium{font-size:26px!important}
+  html.cueFrame body #app .nightBanner h1.wide{font-size:22px!important}
+  #app .nightTitle .nightVenue{font-size:12.5px;display:block}
+  #app .nightArt .showArtwork{aspect-ratio:1.42}
+  #app .nightStub{--stub:67px;--notch:5px}
+  #app .nightStub dl{display:grid;justify-content:stretch;gap:3px;margin:10px 0}
+  #app .nightStub dl div{display:grid;grid-template-columns:44px 1fr;gap:5px}
+  #app .nightStub dt{font-size:10px}
+  #app .nightProgram{--stat:34px}
+  #app .nightRoll{column-gap:12px}
+  #app .nightChanges{padding:11px 12px 6px;border-radius:10px}
+  #app .nightChange{display:block;position:relative}
+  #app .nightChange a,#app .nightChange b{font-size:13px;line-height:1.22;display:block;padding-right:35px;min-height:18px}
+  #app .nightChange .billBadge{position:absolute;right:0;top:7px;font-size:11px;margin-left:0}
+  #app .nightChange:has(.billBadge[title="replacement"]) .billBadge,#app .nightChange:has(.billBadge[title="emergency cover"]) .billBadge{position:static}
+  #app .nightChange div>span,#app .nightChange em{font-size:12px}
+  #app .nightTools:has(.nightMatches:not([hidden])) select{display:none}
+  #app .nightTools{gap:6px}
+  #app .nightHeading{margin:5px 0 9px}
+  #app .nightHeading .statusLegend div{display:flex!important;flex-wrap:wrap}
+  html.cueFrame body #app .nightProgram :is(h2,.mobileReferenceDetails>summary span,.archiveCard>summary span){font-size:21px!important}
+  html.cueFrame body #app .nightProgram .castListHead{padding:9px 6px!important;gap:6px!important}
+  html.cueFrame body #app .nightProgram .castListHead h3{font-size:13px!important}
+  html.cueFrame body #app .nightProgram :is(.castListRow,.creditListRow){grid-template-columns:32% minmax(0,1fr)!important;gap:7px!important;padding-inline:6px!important;min-height:43px!important}
+  html.cueFrame body #app .nightProgram :is(.castRoleCell,.creditRoleCell,.roleText){font-size:12px!important}
+  html.cueFrame body #app .nightProgram :is(.entityName,.castNameCell .linkBtn,.creditEntityCell){font-size:13px!important}
+  html.cueFrame body #app .nightProgram :is(.entityPerformanceCount,.entityHistoryBadge){font-size:12px!important}
+  html.cueFrame body #app .nightProgram .castNameStatus{font-size:11px!important}
+  #app .nightColumns{font-size:10.5px}
+}
+@media(max-width:360px){
+  #app .nightRoll{grid-template-columns:1fr}
+  #app .nightChange:nth-child(2){border-top:1px solid #9b675e38}
+  #app .nightProgram{--stat:30px}
+  #app .nightColumns{font-size:10px}
+  html.cueFrame body #app .nightTools select{max-width:35%;padding-inline:6px!important}
+  html.cueFrame body #app .nightSearch .billFind input{padding-right:2px!important}
+  #app .nightStub dl{padding-inline:8px}
+  html.cueFrame body #app .nightActions :is(a,button){font-size:11.5px!important}
+}
+
+/* Keep the program controls in reach on long company lists. */
+html.cueFrame body[data-view=perf]{overflow-x:clip!important}
+html.cueFrame body #app .nightChanges summary{
+  font:400 clamp(20px,1.8vw,24px)/1.25 var(--display)!important;letter-spacing:-.02em!important;
+  color:var(--ink)!important;cursor:pointer;list-style:none}
+#app .nightChanges summary::-webkit-details-marker{display:none}
+#app .nightChanges summary span{margin-left:auto}
+#app .nightChanges summary::after{content:'+';font:500 18px/1 var(--cue-font);color:var(--rose)}
+#app .nightChanges[open] summary::after{content:'−'}
+#app .nightChanges:not([open]){padding-bottom:14px}
+html.cueFrame body #app .nightProgram :is(.entityInlineToggle,.creditRoleCell,.castRoleCell){text-decoration:none!important;text-transform:none!important}
+html.cueFrame body #app .nightProgram .roleLine{display:block!important}
+html.cueFrame body #app .nightProgram .roleSuffix{font-size:.92em!important;color:#6b6976!important}
+html.cueFrame body #app .nightProgram .entityInlineDrawerRow{padding:0!important;border:0!important;background:none!important;max-width:100%}
+html.cueFrame body #app .nightProgram .entityInlineDrawer{background:#f4efe9!important;border:0!important;padding:14px!important;border-radius:8px!important;color:var(--ink)!important}
+html.cueFrame body #app .nightProgram .entityInlineTitle{font:400 21px/1.2 var(--display)!important;color:var(--ink)!important}
+html.cueFrame body #app .nightProgram .entityInlineChip{background:#fffaf5!important;border:1px solid #dfd8d2!important;color:var(--muted)!important;text-transform:none!important;font:550 12px/1.2 var(--cue-font)!important}
+html.cueFrame body #app .nightProgram .entityInlineChip:nth-child(-n+2){display:none!important}
+html.cueFrame body #app .nightProgram .profileLinkInline{color:#fff!important;background:var(--ink)!important;box-shadow:none!important;border:none!important;font:650 13px/1.25 var(--cue-font)!important}
+html.cueFrame body #app .nightProgram .entityTrailTitle{font:700 13px/1.3 var(--cue-font)!important;text-transform:none!important;color:var(--muted)!important}
+html.cueFrame body #app .nightProgram .entityTrailTable :is(th,td){font-size:12px!important;color:var(--ink)!important;white-space:normal!important;overflow-wrap:anywhere}
+html.cueFrame body #app .nightProgram .entityTrailTable a{color:var(--rose)!important}
+@media(min-width:601px) and (max-width:959px){#app .nightTools{top:61px}}
+@media(max-width:600px){
+  html.cueFrame body #app .nightProgram .creditListRow{grid-template-columns:36% minmax(0,1fr)!important}
+  html.cueFrame body #app .nightProgram .creditEntityCell{--stat:28px}
+  #app .nightChanges summary span{font-size:14px}
+  #app .nightProgram .nightChanges summary{min-height:29px}
+  #app .nightProgram .nightChanges{padding-top:7px;padding-bottom:7px}
+}
+@media(max-width:380px){
+  html.cueFrame body #app .nightProgram .creditListRow{display:block!important;padding:6px!important}
+  html.cueFrame body #app .nightProgram .creditRoleCell{padding:0!important;color:var(--muted)!important}
+  html.cueFrame body #app .nightProgram .creditEntityCell{padding-block:0!important}
+}
+
+
+/* Diary */
+#app .logHeader>.billWidth,#app .logName,#app .logBar nav,#app .logFilters>div{display:flex;align-items:center}
+#app .logHeader>.billWidth{justify-content:space-between;gap:24px;padding:24px 0}
+#app .logName{gap:21px}
+html.cueFrame body #app .logHeader h1{font-size:55px!important;margin:0!important}
+#app .logName span{font:500 15px/1.2 var(--cue-font);color:#f9edee}
+#app .logName a{color:var(--gold);font:650 14px/1 var(--cue-font);padding-left:20px;border-left:1px solid #fff5;text-decoration:none}
+#app .logName a:hover{text-decoration:underline}
+#app .logHeader .billFind{max-width:450px}
+html.cueFrame body #app .logHeader .billFind input{min-height:43px!important;border-radius:9px!important}
+#app .logBar{background:#f5f1ea;border-bottom:1px solid var(--rule)}
+#app .logBar .billWidth{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:8px}
+#app .logBar nav{gap:30px;align-self:start}
+#app .logBar nav a{color:#4b4e62;font-weight:650;text-decoration:none;display:flex;align-items:center;min-height:56px;border-bottom:3px solid transparent}
+#app .logBar nav a[aria-current]{color:var(--rose);border-color:var(--rose)}
+#app .logBar nav a:hover{color:var(--rose)}
+#app .logFilters{min-width:0}
+#app .logFilters summary{display:none}
+#app .logFilters>div{gap:9px;justify-content:end}
+html.cueFrame body #app .logFilters select{width:auto;max-width:24%;font-size:13px!important}
+html.cueFrame body #app .logFilters .textAction{color:var(--rose)!important;font:700 13px/1 var(--cue-font)!important;margin-left:5px;text-decoration:none}
+#app .logFilters button{display:none!important}
+#app .logBody{min-width:0}
+#app .logBody .diaryTokens:empty{display:none}
+#app .logBody .diaryTokens{margin-top:15px}
+html.cueFrame body #app .logBody .diaryTokens a{font:600 13px/1.25 var(--cue-font)!important;color:#873552!important;background:#f8e5eb!important;border:0!important}
+#app .logMonth{margin-top:24px}
+html.cueFrame body #app .logBody :is(.logMonth,.calendarHeading) h2{
+  display:flex;gap:15px;align-items:baseline;justify-content:flex-start;
+  padding:0!important;margin:0 0 10px!important;letter-spacing:-.025em!important;
+  color:var(--ink)!important;font:400 26px/1.25 var(--display)!important}
+html.cueFrame body #app .logMonth h2 time{font:inherit!important}
+html.cueFrame body #app .logBody h2 :is(span,small){font:500 13px/1 var(--cue-font)!important;color:var(--muted)!important}
+#app .logList{border-top:1px solid var(--rule)}
+html.cueFrame body #app .logBody .logVisit{display:grid!important;align-items:center;min-height:80px;
+  grid-template-columns:100px 99px minmax(0,1fr) 16% 21% 70px 18px!important;
+  gap:15px!important;border:none!important;border-bottom:1px solid var(--rule)!important;padding:10px 0!important;
+  margin:0!important;background:none!important;text-decoration:none!important;outline-offset:1px;overflow-wrap:anywhere;position:relative}
+html.cueFrame body #app .logBody .logVisit:hover{background:#f6f1ec!important}
+#app .logVisit:hover::before{content:'';background:var(--rose);height:70%;width:3px;position:absolute;left:-6px;border-radius:2px}
+#app .logVisit time{display:flex;gap:10px;align-items:center;font:650 13px/1.35 var(--cue-font);color:var(--ink)}
+#app .logVisit time b{font:400 27px/1 var(--display)!important;width:32px;text-align:center;color:var(--rose)}
+#app .logVisit time small{display:block;font:500 12px/1.4 var(--cue-font);color:var(--muted);text-transform:capitalize}
+html.cueFrame body #app .logVisit>.showArtwork{aspect-ratio:1.87;width:100%!important;height:auto!important}
+#app .logTicket,#app .logTitle{display:grid;gap:2px;min-width:0}
+#app .logTitle strong{font:700 16px/1.25 var(--cue-font);letter-spacing:-.015em!important;color:var(--ink)}
+#app .logVisit:hover strong{color:var(--rose)}
+#app .logTitle>span,#app .logTitle small,#app .logTicket span{color:var(--muted);font:450 13px/1.33 var(--cue-font)}
+#app .logTitle small{color:#80526a}
+html.cueFrame body #app .logTitle .diaryCastMatch{color:var(--rose)!important;font:600 13px/1.4 var(--cue-font)!important}
+#app .logChanges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+#app .logChanges .billBadge{margin:0}
+#app .logTicket{text-align:right}
+#app .logTicket b{color:var(--ink);font:650 14px/1.32 var(--cue-font)}
+#app .logNo{text-align:right;color:var(--muted);font:500 12px/1.25 var(--cue-font)}
+#app .logVisit>svg{color:#9b9293}
+html.cueFrame body #app .logBody .diaryMonth{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;margin:20px 0!important}
+html.cueFrame body #app .logBody .calendarHeading h2{margin:0!important}
+html.cueFrame body #app .logBody .calendarStep,html.cueFrame body #app .logBody #moreDiary{
+  color:var(--ink)!important;border:1px solid #cec7c5!important;background:white!important;box-shadow:none!important;border-radius:8px!important;
+  font:650 14px/1 var(--cue-font)!important}
+html.cueFrame body #app .logBody .calendarDay{background:#f3efe9!important;border-color:var(--rule)!important}
+html.cueFrame body #app .logBody .calendarDay.hasVisit{background:#f7e6e5!important;border-color:#ce97aa!important}
+html.cueFrame body #app .logBody .calendarDay a{color:var(--ink)!important;border-color:var(--rose)!important}
+html.cueFrame body #app .logBody .calendarDay a:hover{text-decoration:underline!important}
+html.cueFrame body #app .logBody .calendarDay a strong{font:700 13px/1.3 var(--cue-font)!important;color:var(--ink)!important}
+html.cueFrame body #app .logBody .calendarDay a small{font:550 11px/1.4 var(--cue-font)!important;color:#814861!important}
+html.cueFrame body #app .logBody .calendarPickDay{background:#f9e6ea!important;color:var(--rose)!important;border-color:#d8b9c1!important}
+html.cueFrame body #app .logBody .calendarPickDay[aria-pressed=true]{background:var(--rose)!important;color:white!important;border-color:var(--rose)!important}
+html.cueFrame body #app .logBody #calendarAgenda a{display:flex;gap:13px;border-bottom:1px solid var(--rule);font:650 15px/1.3 var(--cue-font)!important;color:var(--ink)!important;text-decoration:none!important}
+#app .logBody #calendarAgenda a small{color:var(--rose)}
+@media(max-width:1000px){
+  #app .logBar .billWidth{display:block;position:relative}
+  #app .logBar nav{width:max-content}
+  #app .logFilters summary{display:block;cursor:pointer;position:absolute;right:0;top:0;line-height:54px;color:var(--rose);font-weight:650}
+  #app .logFilters summary::after{content:' +'}
+  #app .logFilters[open] summary::after{content:' −'}
+  #app .logFilters>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0 14px}
+  html.cueFrame body #app .logFilters select{max-width:100%;width:100%}
+  #app .logFilters .textAction{padding:8px 0}
+  html.cueFrame body #app .logBody .logVisit{grid-template-columns:84px 85px minmax(0,1fr) 17% 21% 18px!important;gap:10px!important}
+  #app .logNo{display:none}
+  #app .logVisit time{gap:5px}
+  #app .logVisit time b{font-size:24px!important}
+}
+@media(max-width:760px){
+  #app .logHeader>.billWidth{display:grid;grid-template-columns:1fr;gap:14px;padding:15px 0}
+  #app .logHeader .billFind{max-width:none}
+  #app .logName{gap:14px}
+  #app .logName a{margin-left:auto;padding:0;border:0}
+  html.cueFrame body #app .logHeader h1{font-size:38px!important}
+  #app .logBar nav a{min-height:48px}
+  #app .logFilters summary{line-height:46px}
+  html.cueFrame body #app .logBody :is(.logMonth,.calendarHeading) h2{font-size:22px!important;gap:9px}
+  #app .logMonth{margin-top:17px}
+  html.cueFrame body #app .logBody .logVisit{grid-template-columns:56px 70px minmax(0,1fr) 25%!important;gap:5px 9px!important}
+  #app .logVisit time{text-align:center;font-size:12px;display:block}
+  #app .logVisit time small{font-size:11px}
+  #app .logVisit time b{font-size:23px!important;display:block;margin:0 auto 2px}
+  #app .logTitle strong{font-size:14px}
+  #app .logTitle>span,#app .logTitle small,#app .logTicket span{font-size:12px}
+  #app .logTicket b{font-size:13px}
+  #app .logTicket{grid-column:4;grid-row:1}
+  #app .logVisit>svg{display:none}
+  #app .logChanges{grid-row:2;grid-column:3/-1;justify-content:start}
+  #app .logChanges:empty{display:none}
+  #app .logChanges .billBadge{font-size:11px}
+}
+@media(max-width:540px){
+  html.cueFrame body #app .logBody .logVisit{grid-template-columns:42px 62px minmax(0,1fr)!important;align-items:start!important;gap:4px 9px!important;padding:12px 0!important}
+  #app .logVisit time{grid-row:1/4}
+  html.cueFrame body #app .logVisit>.showArtwork{grid-row:1/4;margin-top:2px;aspect-ratio:1.38!important}
+  #app .logTicket{grid-column:3;grid-row:2;text-align:left;display:block;line-height:1.2}
+  #app .logTicket b{font-size:12px}
+  #app .logTicket b:not(:empty)+span::before{content:' · '}
+  #app .logChanges{grid-row:3}
+  #app .logTicket:not(:has(span)):has(b:empty){display:none}
+  #app .logVisit time small{font-size:10px}
+  #app .logVisit time b{font-size:22px!important}
+}
+@media(max-width:355px){
+  html.cueFrame body #app .logBody .logVisit{grid-template-columns:42px 48px minmax(0,1fr)!important;gap:4px 6px!important}
+}
+
+
+/* Monthly box office */
+body[data-view=home] #app .homeTill{
+  --till-ink:#161d33;--till-rose:#a22e51;
+  padding:16px 19px 14px;background:linear-gradient(115deg,#f5e5e7,#fbf0e0);border-radius:13px;
+  color:var(--till-ink);font:500 13px/1.3 'Cuebook Sans',Arial,sans-serif;min-width:0}
+#app .homeTill header,#app .homeTill h2 a,#app .tillFoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.cueFrame body[data-view=home] #app .homeTill h2{margin:0!important;padding:0!important}
+html.cueFrame body[data-view=home] #app .homeTill h2 a{font:400 25px/1.2 'Cuebook Serif',Georgia,serif!important;letter-spacing:-.035em!important;color:var(--till-ink)!important;gap:8px;text-decoration:none}
+#app .homeTill h2 a:hover{text-decoration:underline}
+#app .homeTill h2 svg{width:18px;fill:none;stroke:var(--till-rose);stroke-width:1.8}
+html.cueFrame body[data-view=home] #app .homeTill select{
+  width:auto!important;max-width:52%;padding:6px 8px!important;min-height:32px!important;border:1px solid #d4b8bb!important;
+  cursor:pointer;background:#fff8f2!important;color:var(--till-ink)!important;font:600 13px/1.25 'Cuebook Sans',Arial,sans-serif!important;border-radius:7px!important}
+#app .homeTill dl{display:flex;gap:6px;justify-content:space-between;margin:14px 0}
+#app .homeTill dt{font:550 12px/1.25 'Cuebook Sans',Arial,sans-serif;color:#645160}
+#app .homeTill dd{font:400 25px/1.22 'Cuebook Serif',Georgia,serif!important;letter-spacing:-.03em!important;margin:2px 0 0}
+#app .homeTill .tillFoot{color:#65505c;font-size:12px}
+#app .homeTill .tillBar{background:#bc4261;border-radius:6px;display:flex;flex:1;overflow:hidden;height:6px}
+#app .homeTill .tillBar i{background:#303e62}
+#app .homeTill .tillGroup+.tillGroup{margin-top:14px;border-top:1px solid #ddc4c9}
+@media(max-width:1100px){
+  body[data-view=home] #app .homeTill{padding:13px}
+  html.cueFrame body[data-view=home] #app .homeTill h2 a{font-size:22px!important}
+  #app .homeTill dd{font-size:21px!important}
+  #app .homeTill dt{font-size:11.5px}
+}
+@media(max-width:390px){
+  #app .homeTill dd{font-size:18px!important}
+  #app .homeTill dt{font-size:11px}
+  html.cueFrame body[data-view=home] #app .homeTill select{font-size:12px!important;padding:5px!important}
+}
+
+#app .homeRight .homeTill{margin-top:25px}
+#app .homeTill .tillGroup .tillBar:empty{background:#e3d9d8}
+#app .homeTill .tillGroup dl{container-type:inline-size}
+#app .homeTill .tillGroup dd{font-size:clamp(15px,5.7cqw,25px)!important}
