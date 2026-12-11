@@ -32,10 +32,69 @@
   mount.before(header,dialog);
   document.documentElement.classList.add('cueFrame');
   const openButton = header.querySelector('.cueMenuOpener');
+  // Keep a single menu and move its trigger into reach on narrow screens.
+  const phone=matchMedia('(max-width:959px)');
+  const dock=document.createElement('nav');
+  dock.id='cueDock';
+  dock.setAttribute('aria-label','Quick links');
+  const icons={
+    Home:'M3 10 12 3l9 7v10H15v-6H9v6H3Z',
+    Diary:'M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 0v18m4-13h5m-5 4h4',
+    Shows:'M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4ZM15 6v12',
+    People:'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 21v-2a7 6 0 0 1 14 0v2m0-17a4 4 0 0 1 0 7m2 3q3 1 3 6'
+  };
+  dock.innerHTML=shortcuts.filter(([name])=>icons[name]).map(([name,route])=>
+    `<a href="${destination(route)}" data-destination="${route}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>${name}</a>`
+  ).join('');
+  const mast=header.querySelector('.cueMastInner'), field=header.querySelector('#topQ');
+  const form=field.form;
+  const dismiss=document.createElement('button');
+  dismiss.className='cueDismiss';
+  dismiss.type='button';
+  dismiss.setAttribute('aria-label','Close search');
+  dismiss.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  mast.append(dismiss);
+  dialog.after(dock);
+  document.documentElement.dataset.cuePage=main?'diary':file.split('.')[0];
+  function fitNavigation(){
+    if(phone.matches)dock.append(openButton);
+    else mast.insertBefore(openButton,dismiss);
+    field.placeholder=phone.matches?'Search':'Search Cuebook…';
+    header.classList.remove('cueSearching');
+  }
+  fitNavigation();
+  phone.addEventListener('change',fitNavigation);
+  function endSearch(){
+    if(!header.classList.contains('cueSearching'))return;
+    header.classList.remove('cueSearching');
+    const box=document.getElementById('searchSuggest');
+    if(box)box.hidden=true;
+    if(document.activeElement===field)field.blur();
+  }
+  field.addEventListener('focus',()=>{
+    if(phone.matches)header.classList.add('cueSearching');
+  });
+  dismiss.addEventListener('click',()=>{field.value='';endSearch();});
+  header.addEventListener('keydown',event=>{if(event.key==='Escape')endSearch();});
+  document.addEventListener('pointerdown',event=>{
+    if(!header.contains(event.target)&&!event.target.closest('#searchSuggest'))endSearch();
+  });
+  window.addEventListener('hashchange',endSearch);
+  window.addEventListener('pagehide',endSearch);
+  form.addEventListener('submit',endSearch);
+  function markDock(active){
+    let selected=false;
+    for(const item of dock.querySelectorAll('a')){
+      if(item.dataset.destination===active){item.setAttribute('aria-current','page');selected=true;}
+      else item.removeAttribute('aria-current');
+    }
+    openButton.classList.toggle('cueMoreActive',!selected);
+  }
   function markCurrent() {
     const page = location.hash.slice(1).split('?')[0].replace(/-\d+$/,'') || 'home';
     const parent = {show:'shows',person:'people',perf:'diary',edit:'diary',role:'roles',venue:'venues',entity:'entities',qa:'qa.html'};
     const active = main ? (page === 'qa' ? parent.qa : '#' + (parent[page] || page)) : file === 'companions.html' ? '#companions' : file;
+    markDock(active);
     for (const link of header.querySelectorAll('.cueHomeLinks a')) {
       if(link.hash===active)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');

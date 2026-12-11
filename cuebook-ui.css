@@ -834,7 +834,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   font-family:'Cuebook Serif'; src:url('fonts/dm-serif-text.woff2') format('woff2');
   font-weight:400; font-display:swap;
 }
-@media screen and (min-width:960px) {
+@media screen {
   html.cueFrame body[data-view="home"] {
     --ink:#161d33; --muted:#626576; --rose:#a73254; --gold:#ffcd94; --rule:#e2dfdb;
     --paper:#fcfbf8; --night:#111629; --width:min(1180px,92vw);
@@ -865,6 +865,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   }
 
   /* Masthead */
+  @media(min-width:960px){
   html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) > .cueMast {
     background:var(--night)!important; border-color:#ffffff1f;
   }
@@ -898,6 +899,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast :focus-visible { outline-color:var(--gold)!important; }
   body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #globalSearch svg { width:17px; color:#dedde7; }
 
+  }
   /* The featured visit */
   #app .homeFeature {
     position:relative; isolation:isolate; overflow:hidden; color:white;
