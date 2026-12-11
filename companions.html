@@ -57,7 +57,7 @@ body{background:radial-gradient(circle at 10% -6%,rgba(200,154,61,.18),transpare
 .globalSearch button{background:var(--gold)!important;color:#171d20!important}
 </style>
 </head><body class="cueUtility companionsPage">
-<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=c7c057c7"></script>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=1846f675"></script>
 <main class="wrap" id="app"><div class="loading">Finding the people in the next seat…</div></main>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -121,4 +121,4 @@ function render(){
   renderResults();
 }
 loadCuebookData({cache:'no-store'}).then(d=>{DB=d;indexData();let h=new URLSearchParams(location.hash.replace(/^#/,''));selected=h.get('companion')||'';render()}).catch(e=>document.getElementById('app').innerHTML=`<div class="loading">Could not load companions: ${esc(e.message)}</div>`)
-</script><link rel="stylesheet" href="cuebook-ui.css?v=014a2f8f"><link rel="stylesheet" href="cuebook-mobile.css?v=47203fca"><script>(()=>{const tidy=()=>document.querySelectorAll(".subtitle,.eyebrow,.footer").forEach(e=>e.remove());tidy();new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});})();</script></body></html>
+</script><link rel="stylesheet" href="cuebook-ui.css?v=47609524"><link rel="stylesheet" href="cuebook-mobile.css?v=47203fca"><link rel="stylesheet" href="cuebook-sections.css?v=25c7b73a"><script>(()=>{const tidy=()=>document.querySelectorAll(".subtitle,.eyebrow,.footer").forEach(e=>e.remove());tidy();new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});})();</script></body></html>

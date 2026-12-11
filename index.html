@@ -1097,7 +1097,7 @@ body #app .personAppearanceTable [hidden]{display:none!important}
  .personSecondaryGrid{grid-template-columns:1fr}
 }
 </style>
-<script src="cast-role-label.js?v=95f179c1"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=454bd9f4"></script><script src="data-loader.js?v=json-b471"></script>
+<script src="cast-role-label.js?v=4308ee9d"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=454bd9f4"></script><script src="data-loader.js?v=json-b471"></script>
 <script>
 if(!window.loadCuebookData){
 (function(global){
@@ -1450,7 +1450,7 @@ body{background:radial-gradient(circle at 9% -8%,rgba(211,166,75,.18),transparen
 <style>.atlasWrap{max-width:1240px;margin:auto}.atlasHero{padding:32px 4px 26px}.atlasHero h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.06;letter-spacing:-1.6px;max-width:800px;margin:12px 0}.atlasHero p{color:#586864}.atlasFacts{display:flex;gap:35px;margin:24px 0}.atlasFacts>b{font-size:30px;font-variant-numeric:tabular-nums}.atlasFacts small{display:block;font:12px system-ui;color:#63716e;letter-spacing:.06em;text-transform:uppercase;margin-top:5px}.atlasLayout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}.atlasMap{background:#e7efec;border:1px solid #c8d6d1;border-radius:18px;padding:16px}.atlasMap svg{width:100%;height:auto}.atlasMap path{fill:#d0dfd9;stroke:#acbfb7;stroke-width:1.5}.atlasMap text{font:10px system-ui;letter-spacing:2px;fill:#5d7770}.atlasMap circle{fill:#bb923f;stroke:white;stroke-width:2;opacity:.85}.atlasMap circle:hover,.atlasMap .atlasSelected{fill:#164b43;stroke:#e9bd61;stroke-width:3;opacity:1}.atlasMap p{font-size:12px;color:#4e655e}.atlasCities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.atlasCity,.atlasVenue{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit;border-bottom:1px solid #dbe3df}.atlasCity{border:1px solid #dbe3df;border-radius:10px;background:#fff}.atlasCity.selected{background:#173f38;color:#fff;border-color:#173f38}.atlasCity small,.atlasVenue small,.atlasVenueRow small{display:block;font-size:12px;opacity:.7;margin-top:4px}.atlasCity>b{font-size:24px;font-variant-numeric:tabular-nums}.atlasDetail{position:sticky;top:15px}.atlasDetail h2{font-family:Georgia,serif;font-size:30px;margin:10px 0}.atlasDetail details{margin-top:20px}.atlasVenueTable{font-size:14px}.atlasVenueRow{display:grid;grid-template-columns:46px minmax(0,1fr) 65px 60px;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #dde4e0;text-decoration:none;color:inherit}.atlasVenueRow>span:nth-child(2){position:relative;padding-bottom:9px}.atlasVenueRow i{position:absolute;bottom:0;left:0;height:3px;background:#b9954b;border-radius:2px}.atlasTableHead{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#68766f}.atlasRank{color:#85918c}.atlasVenueRow:hover{background:#edf2ef}.atlasHero select{padding:8px;border:1px solid #bdcbc4;border-radius:8px;background:white}.card{border-radius:14px}.cueNav a{border-radius:8px}.homeLatestFeature{box-shadow:0 10px 30px #173f3810}.homeNowStats>div{border-radius:12px}.atlasVenueRow strong{font-variant-numeric:tabular-nums;font-size:19px}@media(max-width:760px){.atlasLayout{grid-template-columns:1fr}.atlasDetail{position:static}.atlasCities{grid-template-columns:1fr 1fr}.atlasHero{padding-top:20px}.atlasVenueRow{grid-template-columns:30px minmax(0,1fr) 40px 40px;gap:8px;font-size:12px}.atlasFacts{gap:25px}.atlasCity{padding:10px}.atlasCity>b{font-size:20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body>
-<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=c7c057c7"></script>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=1846f675"></script>
 <div id="app" role="main" class="loading"><img class="loadingLogo" src="cuebook-logo.png" alt=""><b>Cuebook</b><p>Loading split Cuebook data…</p></div>
 <script id="cue-preboot">
 (function(){
@@ -1633,7 +1633,13 @@ function coverOnForName(a){
 }
 function coverOnForTextHtml(n){return n?` <span class="onForTag"><i>on for ${esc(n)}</i></span>`:'';}
 function coverOnForHtml(a){return coverOnForTextHtml(coverOnForName(a));}
-function personSeenDisplayRole(a){return castRoleLabel(roleNameForAppearance(a), hasEnsembleCredit(a));}
+function appearanceRoleLabel(a, label, alsoEnsemble) {
+  const perf = performanceById(a.performanceId);
+  return castRoleLabel(label, alsoEnsemble, showTitle(perf?.showId));
+}
+function personSeenDisplayRole(a) {
+  return appearanceRoleLabel(a, roleNameForAppearance(a), hasEnsembleCredit(a));
+}
 function personSeenTrackName(a){let role=displayRoleName(roleNameForAppearance(a));if(!/^ensemble$/i.test(role))return'';let owner=txt(a.trackOwnerName||a.coverFor||'');if(owner)return owner;let raw=txt(a.trackRoleOriginal||'');let m=raw.match(/^(.+?)(?:['’]s)?\s+(?:ensemble\s+)?track$/i);return m?m[1].trim():'';}
 function personTrackBits(a){let onFor=coverOnForName(a);return onFor?['on for '+onFor]:[];}
 function personTrackText(a){return personTrackBits(a).join(' · ');}
@@ -1870,9 +1876,64 @@ document.addEventListener('click',event=>{
   }else saveScroll();
 },true);
 try{lastDiaryHash=sessionStorage.getItem('cuebook-last-diary')||'';}catch(_){}
+// Keep collection filters in reach and give long reports a local section index.
+function prepareSection(root, view) {
+  if (view==='people'||view==='venues') {
+    const filters=root.querySelector('.collectionFilters');
+    const heading=root.querySelector('.collectionHeading');
+    if (filters && heading) heading.append(filters);
+  }
+  if (view==='roles') {
+    const controls=root.querySelector('.rolesControls');
+    const lookup=root.querySelector('.characterLookup');
+    if (controls && lookup) {
+      const filters=document.createElement('div');
+      filters.className='roleSearches';
+      lookup.before(filters);
+      filters.append(lookup,controls);
+    }
+  }
+  const targets={
+    stats:'.statsTableCard h2',
+    person:'.profileRoleList>summary,.personTimelineCard,.personTableHead h2,.personSectionHead h2',
+    compare:'.compareSectionHead h2',
+    musicians:'.musicianCard h2',
+    recap:'.card h2',
+    search:'.searchResults h2'
+  };
+  const heading=root.querySelector('.hero,.compactPageHeader,.personCompactHeader');
+  if (!targets[view] || !heading) return;
+  const sections=Array.from(root.querySelectorAll(targets[view]));
+  if (sections.length<3) return;
+  const jump=document.createElement('select');
+  jump.className='cueSectionJump';
+  jump.setAttribute('aria-label','Jump to a section');
+  jump.add(new Option('Jump to…',''));
+  sections.forEach((el,i)=>{
+    const label=el.matches('summary')?'Roles & tracks':el.matches('.personTimelineCard')?'Timeline':el.textContent.trim();
+    jump.add(new Option(label,String(i)));
+  });
+  jump.onchange=()=>{
+    if (!jump.value) return;
+    const el=sections[Number(jump.value)];
+    jump.value='';
+    if (el.matches('summary')) el.parentElement.open=true;
+    if (!el.hasAttribute('tabindex') && !el.matches('summary')) el.tabIndex=-1;
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'start'});
+  };
+  heading.append(jump);
+}
+
 function shell(inner){
   const focusShowSection=document.activeElement?.closest('.showTabs');
-  app.className='wrap';document.body.dataset.view=state.view;app.innerHTML=inner;enhanceCueUI(app);enhance427(app);
+  app.className='wrap';
+  document.body.dataset.view=state.view;
+  app.classList.toggle('cueSection',!['home','diary','perf','shows','show'].includes(state.view));
+  app.innerHTML=inner;
+  enhanceCueUI(app);
+  enhance427(app);
+  if (app.classList.contains('cueSection')) prepareSection(app,state.view);
   if(focusShowSection)app.querySelector('.showTabs [aria-current="page"]')?.focus({preventScroll:true});
   const heading=app.querySelector('h1')?.textContent.trim()||app.querySelector('h2')?.textContent.trim()||'Home';
   const detail=state.view==='show'?(state.role||({visits:'Visits',roles:'Roles',company:'Company'})[state.tab]):state.view==='perf'?fmtDate(performanceById(state.id)?.date):'';
@@ -1962,7 +2023,19 @@ function buildIndexes(){
 }
 function hero(title,sub='',small=false){return `<section class="hero ${small?'heroSmall':''}"><h1>${esc(title)}</h1></section>`}
 function stat(n,label,small=''){return `<div class="stat"><b>${esc(num(n))}</b><span>${esc(label)}</span>${small?`<small>${esc(small)}</small>`:''}</div>`}
-function perfRow(p){let chips=[p.type,seatDisplay(p),ticketDisplay(p)].filter(Boolean).slice(0,3).map(x=>`<span class="pill">${esc(x)}</span>`).join(' ');return `<a class="row" href="#perf-${p.id}"><div class="date">${esc(fmtDate(p.date,true))}<div class="tiny">${esc(String(p.date||'').slice(0,4))}</div>${showNumberBadge(p)}</div><div><div class="rowTitle">${esc(perfTitle(p))}</div><div class="rowMeta">${esc([p.time,venueName(p.venueId)].filter(Boolean).join(' · '))}</div><div class="chips">${chips}</div></div><span class="btn secondary">Open</span></a>`}
+function perfRow(p, includeCompany=false) {
+  const date=dateObj(p.date), title=perfTitle(p);
+  const {price,seat,company}=visitSummary(p);
+  const when=date.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const info=[copyDaypart(p),p.type,venueName(p.venueId)].filter(Boolean).join(' · ');
+  return `<a class="cueVisitRow" href="#perf-${p.id}">
+    <time datetime="${esc(p.date)}"><b>${esc(when)}</b>${date.getFullYear()}</time>
+    ${artworkHtml(p.showId,title)}
+    <span class="cueVisitName"><strong>${esc(title)}</strong><span>${esc(info)}</span>${includeCompany===true && company?`<small>${esc(company)}</small>`:''}</span>
+    <span class="cueVisitPrice"><b>${esc(price)}</b>${seat?`<span>${esc(seat)}</span>`:''}</span>
+    <span class="cueVisitIndex">№ ${num(performanceNumber(p))}</span>
+  </a>`;
+}
 function perfTile(p,compact=false){let vp=venueParts(p.venueId),day=copyDaypart(p),bottom=[p.type,seatDisplay(p)].filter(Boolean).join(' · ');return `<a class="perfTile ${compact?'compact':''}" href="#perf-${p.id}"><div class="tileNumber">${showNumberBadge(p)}</div><div class="tileDate"><span class="tileDateMain">${esc(fmtDate(p.date,false))}</span>${day?` <span class="tileDaypart">${esc(day)}</span>`:''}</div><div class="tileTitle">${esc(perfTitle(p))}</div><div class="tileMeta"><span>${esc(vp.name)}</span>${vp.city?`<span>${esc(vp.city)}</span>`:''}</div>${bottom?`<div class="tileBottom">${esc(bottom)}</div>`:''}</a>`}
 function showCodeInitial(title){
  const cleaned=String(title||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/^[^A-Za-z0-9]+/,'').replace(/^(?:(?:the|an|a)\s+)+/i,'').trim();const m=cleaned.match(/[A-Za-z0-9]/);return (m?m[0]:'X').toUpperCase();
@@ -2650,7 +2723,7 @@ function searchView(){
   if(best.length)sections.push(section('Best matches',namedRows(best)));
   if(visits.length){
     const more=visits.length>5?`<details id="allSearchVisits"><summary>View all ${num(visits.length)} visits</summary><div class="list"></div></details>`:'';
-    sections.push(section('Visits',`<div class="list">${visits.slice(0,5).map(perfRow).join('')}</div>${more}`));
+    sections.push(section('Visits',`<div class="list">${visits.slice(0,5).map(p=>perfRow(p)).join('')}</div>${more}`));
   }
   for(const [kind,title] of [['show','More shows'],['person','More people'],['organization','More organizations']]){
     const matches=others.filter(r=>r.kind===kind).slice(0,80);
@@ -2664,7 +2737,7 @@ function searchView(){
   const all=$('#allSearchVisits');
   if(all)all.ontoggle=()=>{
     const rest=all.querySelector('.list');
-    if(all.open&&!rest.childElementCount)rest.innerHTML=visits.slice(5).map(perfRow).join('');
+    if(all.open&&!rest.childElementCount)rest.innerHTML=visits.slice(5).map(p=>perfRow(p)).join('');
     all.querySelector('summary').textContent=all.open?'Show fewer visits':'View all '+num(visits.length)+' visits';
   };
 }
@@ -2682,7 +2755,7 @@ function venueView(id){
   if(!venue){shell(`${hero('Venue not found','No venue exists for this record.','small')}`);return;}
   let ps=(venuePerfs.get(idNum(id))||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   let showCount=new Set(ps.map(p=>p.showId)).size;
-  shell(`${hero(venue.name||'Venue',`${num(ps.length)} performances · ${num(showCount)} shows`,'small')}<section class="card"><h2>Performance History</h2>${ps.length?ps.map(perfRow).join(''):'<div class="empty">No performances recorded.</div>'}</section>`);
+  shell(`${hero(venue.name||'Venue',`${num(ps.length)} performances · ${num(showCount)} shows`,'small')}<section class="card"><h2>Performance History</h2>${ps.length?ps.map(p=>perfRow(p)).join(''):'<div class="empty">No performances recorded.</div>'}</section>`);
 }
 
 function qaView(){
@@ -3903,7 +3976,7 @@ coverPools.forEach(r=>{if((r.personIds||[]).map(idNum).includes(pid))add(r,'cove
   if(idNum(r.personId)!==pid)return;
   const ensembleNote=/^also ensemble\b[;. ]*/i, note=String(r.note||'');
   const hasSuffix=r.role&&ensembleNote.test(note);
-  const role=hasSuffix?castRoleLabel(r.role,true):r.role;
+  const role=hasSuffix?appearanceRoleLabel(r,r.role,true):r.role;
   add(r,'companyAssignments',[r.assignment,role].filter(Boolean).join(': ')||'Company assignment',hasSuffix?note.replace(ensembleNote,''):note);
 });return [...groups.values()].map(g=>({...g,items:[...g.items.values()]})).filter(g=>g.items.length).sort((a,b)=>String(b.latest).localeCompare(String(a.latest))||a.prod.localeCompare(b.prod));}
 function personProductionRoleHtml(r){let secondary=[...r.secondary],owners=secondary.filter(v=>/^on for\b/i.test(v)),other=secondary.filter(v=>!/^on for\b/i.test(v)),count=new Set(r.rows.map(x=>idNum(x.perf.id))).size,meta=[compactDateList(r.rows),`${num(count)} performance${count===1?'':'s'}`,...other].filter(Boolean).join(' · '),ownerHtml=owners.length?`<span class="profileOnFor"><i>${esc(owners.join(' · '))}</i></span>`:'',badge=r.kind?badgePillHtml(r.kind):'';return `<b>${esc(r.role)}${badge?` ${badge}`:''}</b><span class="dateRun">${esc(meta)}</span>${ownerHtml}`;}
@@ -3971,7 +4044,10 @@ function statsYearSection(records){
   const peak=Math.max(...years.map(y=>byYear.get(y).visits));
   const bars=Array.from({length:last-first+1},(_,i)=>{
     const year=String(first+i),n=byYear.get(year)?.visits||0;
-    return `<span title="${year} · ${num(n)} visits"><i style="height:${100*n/peak}%"${n===peak?' class="peak"':''}></i></span>`;
+    const yearLabel=`${year} · ${num(n)} ${n===1?'visit':'visits'}`;
+    const bar=`<i style="height:${100*n/peak}%"${n===peak?' class="peak"':''}></i>`;
+    return n ? `<a href="#diary?year=${year}&amp;companion=${encodeURIComponent(state.companion||'all')}" aria-label="${yearLabel}" title="${yearLabel}" data-year="${year}" data-count="${num(n)}">${bar}</a>`
+      : `<span data-year="${year}" title="${yearLabel}">${bar}</span>`;
   }).join('');
   const peakYears=years.filter(year=>byYear.get(year).visits===peak);
   const rows=years.map(y=>{
@@ -3979,7 +4055,7 @@ function statsYearSection(records){
     return `<tr><th scope="row">${y}</th>${[r.visits,r.shows.size,r.productions.size,r.venues.size].map(n=>`<td>${num(n)}</td>`).join('')}</tr>`;
   }).join('');
   return `<section class="statsTableCard statsTrend"><div class="statsTrendHeading"><h2>Visits by year</h2><span>Peak · ${num(peak)} ${peak===1?'visit':'visits'} in ${peakYears.join(', ')}</span></div>
-    <div class="statsYearBars" aria-hidden="true">${bars}</div><div class="statsYearAxis" aria-hidden="true"><span>${first}</span>${first===last?'':'<span>'+last+'</span>'}</div>
+    <div class="statsYearBars" role="group" aria-label="Visits by year">${bars}</div><div class="statsYearAxis" aria-hidden="true"><span>${first}</span>${first===last?'':'<span>'+last+'</span>'}</div>
     <details class="statsDisclosure"><summary>${years.length===1?'View year details':'View all '+years.length+' years'}</summary>
     <div class="statsTableWrap"><table class="statsRankTable" aria-label="Attendance by year"><thead><tr>${['Year','Visits','Shows','Productions','Venues'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></details></section>`;
 }
@@ -4046,7 +4122,7 @@ function cueCoverStatusTone(t){let n=String(t||'').toLowerCase();if(n==='underst
 
 function cueOrdinal(n){n=Number(n)||0;let s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 function cueDateYear(d){return String(d||'').slice(0,4);}
-function cueAppearanceRoleLabel(a){let role=personSeenDisplayRole(a)||'Ensemble',track=personSeenTrackName(a);if(/^ensemble$/i.test(role)&&track)return castRoleLabel(track,true);return role;}
+function cueAppearanceRoleLabel(a){let role=personSeenDisplayRole(a)||'Ensemble',track=personSeenTrackName(a);if(/^ensemble$/i.test(role)&&track)return appearanceRoleLabel(a,track,true);return role;}
 function cuePerfGroupsForPerson(id){let map=new Map();(personApps.get(idNum(id))||[]).forEach(a=>{let perf=performanceById(a.performanceId);if(!perf)return;let k=idNum(perf.id);if(!map.has(k))map.set(k,{perf,apps:[]});map.get(k).apps.push(a);});return [...map.values()].sort((a,b)=>String(b.perf.date).localeCompare(String(a.perf.date))||idNum(b.perf.id)-idNum(a.perf.id));}
 function cuePersonRoleStats(id,groups){let m=new Map();groups.forEach(g=>g.apps.forEach(a=>{let role=cueAppearanceRoleLabel(a),key=`${idNum(g.perf.showId)}|${norm(role)}`;if(!m.has(key))m.set(key,{key,showId:idNum(g.perf.showId),role,perfIds:new Set(),coverTypes:new Set(),first:g.perf.date,last:g.perf.date,rows:[]});let r=m.get(key);r.perfIds.add(idNum(g.perf.id));if(a.coverType)r.coverTypes.add(a.coverType);if(g.perf.date<r.first)r.first=g.perf.date;if(g.perf.date>r.last)r.last=g.perf.date;r.rows.push({a,perf:g.perf});}));return [...m.values()].map(r=>({...r,count:r.perfIds.size})).sort((a,b)=>b.count-a.count||showTitle(a.showId).localeCompare(showTitle(b.showId))||a.role.localeCompare(b.role));}
 function cueRoleComparison(showId,role){let keyNorm=norm(role),m=new Map();apps.forEach(a=>{let perf=performanceById(a.performanceId);if(!perf||idNum(perf.showId)!==idNum(showId)||norm(cueAppearanceRoleLabel(a))!==keyNorm)return;let pid=idNum(a.personId);if(!m.has(pid))m.set(pid,{pid,perfIds:new Set(),first:perf.date,last:perf.date});let r=m.get(pid);r.perfIds.add(idNum(perf.id));if(perf.date<r.first)r.first=perf.date;if(perf.date>r.last)r.last=perf.date;});let rows=[...m.values()].map(r=>({...r,count:r.perfIds.size,name:personName(r.pid)}));rows.sort((a,b)=>b.count-a.count||a.first.localeCompare(b.first)||a.name.localeCompare(b.name));let firstOrder=[...rows].sort((a,b)=>a.first.localeCompare(b.first)||a.name.localeCompare(b.name));return {rows,firstOrder};}
@@ -4214,7 +4290,7 @@ function cuePersonTimeline266(groups){
   let counts=new Map();groups.forEach(g=>{let y=Number(cueDateYear(g.perf.date));if(y)counts.set(y,(counts.get(y)||0)+1);});
   let ys=[...counts.keys()].sort((a,b)=>a-b),min=ys[0],max=ys[ys.length-1],all=[];for(let y=min;y<=max;y++)all.push(y);
   let maxCount=Math.max(...counts.values(),1),active=ys.length;
-  return `<section class="personTimelineCard"><div class="personTimelineHead"><b>Archive timeline</b><span>${min===max?min:`${min}–${max}`}</span></div><div class="personTimeline" style="--year-count:${all.length};--active-year-count:${active}">${all.map(y=>{let n=counts.get(y)||0,h=n?Math.max(7,Math.round(n/maxCount*30)):2;return `<div class="personTimelineYear${n?'':' zero'}" title="${esc(`${y}: ${n} recorded appearance${n===1?'':'s'}`)}"><span class="personTimelineMark" style="height:${h}px"></span><span class="personTimelineLabel">${n||y===min||y===max?y:''}</span></div>`}).join('')}</div></section>`;
+  return `<section class="personTimelineCard"><div class="personTimelineHead"><b>Visits by year</b><span>${min===max?min:`${min}–${max}`}</span></div><div class="personTimeline${active>9?' manyYears':''}" style="--year-count:${all.length};--active-year-count:${active}">${all.map(y=>{let n=counts.get(y)||0,h=n?Math.max(7,Math.round(n/maxCount*30)):2;return `<div class="personTimelineYear${n?'':' zero'}" title="${esc(`${y}: ${n} recorded appearance${n===1?'':'s'}`)}"><span class="personTimelineMark" data-count="${n||''}" style="height:${h}px"></span><span class="personTimelineLabel">${n||y===min||y===max?y:''}</span></div>`}).join('')}</div></section>`;
 }
 function cueCoverageProfile266(groups){
   let coverGroups=groups.filter(g=>g.apps.some(a=>a.coverType)),roles=new Set(),counts=new Map();
@@ -4363,7 +4439,7 @@ function personView(id){
     ];
   }
   if(mostSeenRole)metrics.push(['Most Seen As',`${mostSeenRole.role} · ${num(mostSeenRole.count)}`]);
-  let header=`<section class="personCompactHeader"><span class="personMonogram profileMonogram artTone${Number(id)%4}" aria-hidden="true">${esc(cueInitials(p.name||p.displayName,2))}</span><div><div class="personEyebrow">Cuebook person</div><h1>${esc(p.name||p.displayName)}</h1><div class="personCompactSub">${first&&last?`${esc(fmtDate(first.perf.date))} – ${esc(fmtDate(last.perf.date))}`:'Archive profile'}${aliases?esc(aliases):''}</div></div>${rankLabel?`<span class="personRankBadge">${esc(rankLabel)}</span>`:''}</section>`;
+  let header=`<section class="personCompactHeader"><span class="personMonogram profileMonogram artTone${Number(id)%4}" aria-hidden="true">${esc(cueInitials(p.name||p.displayName,2))}</span><div><a class="personReturn" href="#people">← People</a><h1>${esc(p.name||p.displayName)}</h1><div class="personCompactSub">${first&&last?`${esc(fmtDate(first.perf.date))} – ${esc(fmtDate(last.perf.date))}`:'Archive profile'}${aliases?esc(aliases):''}</div></div>${rankLabel?`<span class="personRankBadge">${esc(rankLabel)}</span>`:''}</section>`;
   let facts=`<section class="personFactStrip">${metrics.map(([l,n])=>`<div class="personFact"><b class="${l==='Most Seen As'?'personMostSeenValue':''}">${typeof n==='number'?num(n):esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</section>`;
   let musicianHtml=musicianRows.length?(()=>{let prodMap=new Map();musicianRows.forEach(x=>{let key=`${x.perf.showId}|${creditProductionKey(x.perf)}`;if(!prodMap.has(key))prodMap.set(key,{showId:x.perf.showId,prod:appearanceProductionDisplay(x.perf),chairs:new Set(),first:x.perf.date,last:x.perf.date,pid:x.perf.id});let g=prodMap.get(key);g.chairs.add(x.o.chair||x.o.credit||'Orchestra');if(x.perf.date<g.first)g.first=x.perf.date;if(x.perf.date>g.last){g.last=x.perf.date;g.pid=x.perf.id;}});let prodRows=[...prodMap.values()].sort((a,b)=>b.last.localeCompare(a.last));return `<section class="personTableCard"><div class="personTableHead"><div><h2>Orchestra history</h2><p>Program-documented orchestra credits.</p></div><a class="btn secondary" href="#musicians">Musicians</a></div><div class="personDataTable">${prodRows.map(r=>`<a class="personDataRow" style="grid-template-columns:minmax(160px,1.2fr) minmax(180px,1.3fr) 90px" href="#perf-${r.pid}"><span class="personDataCell"><b>${esc(showTitle(r.showId))}</b><span class="personDataMeta">${esc(r.prod)}</span></span><span class="personDataCell">${esc([...r.chairs].join(', '))}</span><span class="personDataCell">${esc(fmtDate(r.last,true))}</span></a>`).join('')}</div></section>`})():'';
   let specialHtml=specialRows.length?`<section class="personTableCard"><div class="personTableHead"><div><h2>Special appearances</h2></div></div><div class="personDataTable">${specialRows.map(x=>`<a class="personDataRow" style="grid-template-columns:90px minmax(180px,1fr) minmax(150px,1fr)" href="#perf-${x.perf.id}"><span class="personDataCell personDataDate">${esc(fmtDate(x.perf.date,true))}</span><span class="personDataCell"><b>${esc(showTitle(x.perf.showId))}</b></span><span class="personDataCell">${esc(x.r.appearanceType||x.r.context||'Special Appearance')}</span></a>`).join('')}</div></section>`:'';
@@ -4654,7 +4730,7 @@ function statusLegend(){return `<details class="statusLegend"><summary>Cast stat
 function seatRows(records){const grouped=new Map();for(const p of records){const label=normalizedSeatDisplay(p);if(!label||/^(—|unknown|not recorded|n\/a|tbd|not assigned|assigned at (?:the )?box office)$/i.test(label))continue;const key=norm(label).replace(/\s+/g,'');if(!grouped.has(key))grouped.set(key,{label,rows:[]});grouped.get(key).rows.push(p);}return [...grouped.values()].sort((a,b)=>b.rows.length-a.rows.length||a.label.localeCompare(b.label,undefined,{numeric:true}));}
 function venueView(id){const v=V.get(Number(id));if(!v)return notFound();const records=(venuePerfs.get(Number(id))||[]).filter(atlasActive).slice().sort((a,b)=>comparePerformancesChronological(b,a)),seats=seatRows(records),selected=seats.find(s=>s.label===state.seat),shown=selected?selected.rows:records,showCounts=new Map();records.forEach(p=>showCounts.set(p.showId,(showCounts.get(p.showId)||0)+1));
  const top=[...showCounts].sort((a,b)=>b[1]-a[1]||showTitle(a[0]).localeCompare(showTitle(b[0]))).slice(0,6);
- shell(`<a class="collectionBack442" href="#venues">← Venues</a><header class="venueProfile442"><span class="venueIdentity442" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 26h24M6 26V12h20v14M4 12l12-7 12 7M10 16v7m6-7v7m6-7v7"/></svg></span><div><h1>${esc(v.name)}</h1><span>${esc(v.city||'')}</span></div></header><div class="venueFacts442"><span><b>${num(records.length)}</b> visits</span><span><b>${num(showCounts.size)}</b> shows</span><span><b>${num(seats.length)}</b> seats</span></div>${top.length?`<section class="card venueShows442"><div class="sectionLine"><h2>Shows here</h2></div><div class="venueShowRail442">${top.map(([showId,n])=>`<a href="#show-${showId}">${artworkHtml(showId,showTitle(showId))}<span>${esc(showTitle(showId))}</span><b>${num(n)}</b></a>`).join('')}</div></section>`:''}<details class="card venueSeatPanel442" ${selected?'open':''}><summary>Seat history <span>${num(seats.length)}</span></summary><div class="seatGrid">${seats.map(s=>`<a href="#venue-${id}?seat=${encodeURIComponent(s.label)}" ${s===selected?'aria-current="true"':''}><b>${esc(s.label)}</b><span>${s.rows.length} visit${s.rows.length===1?'':'s'}</span></a>`).join('')||'<div class="empty">No seats recorded.</div>'}</div></details><section class="card venueVisitHistory442"><div class="sectionLine"><h2>${selected?esc(selected.label):'Visits'}</h2>${selected?`<a class="quietAction" href="#venue-${id}">All visits</a>`:''}</div>${shown.map(p=>`<div class="seatVisit">${diaryCompactRow(p)}${p.seatNote?`<p class="seatNote">${esc(p.seatNote)}</p>`:''}<a class="quietAction" href="#edit-${p.id}">${p.seatNote?'Edit seat note':'Add seat note'}</a></div>`).join('')||'<div class="empty">No visits.</div>'}</section>`);
+ shell(`<a class="collectionBack442" href="#venues">← Venues</a><header class="venueProfile442"><span class="venueIdentity442" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 26h24M6 26V12h20v14M4 12l12-7 12 7M10 16v7m6-7v7m6-7v7"/></svg></span><div><h1>${esc(v.name)}</h1><span>${esc(v.city||'')}</span></div></header><div class="venueFacts442"><span><b>${num(records.length)}</b> visits</span><span><b>${num(showCounts.size)}</b> shows</span><span><b>${num(seats.length)}</b> seats</span></div>${top.length?`<section class="card venueShows442"><div class="sectionLine"><h2>Shows here</h2></div><div class="venueShowRail442">${top.map(([showId,n])=>`<a href="#show-${showId}">${artworkHtml(showId,showTitle(showId))}<span>${esc(showTitle(showId))}</span><b>${num(n)}</b></a>`).join('')}</div></section>`:''}<details class="card venueSeatPanel442" ${selected?'open':''}><summary>Seat history <span>${num(seats.length)}</span></summary><div class="seatGrid">${seats.map(s=>`<a href="#venue-${id}?seat=${encodeURIComponent(s.label)}" ${s===selected?'aria-current="true"':''}><b>${esc(s.label)}</b><span>${s.rows.length} visit${s.rows.length===1?'':'s'}</span></a>`).join('')||'<div class="empty">No seats recorded.</div>'}</div></details><section class="card venueVisitHistory442"><div class="sectionLine"><h2>${selected?esc(selected.label):'Visits'}</h2>${selected?`<a class="quietAction" href="#venue-${id}">All visits</a>`:''}</div>${shown.map(p=>`<div class="seatVisit">${perfRow(p,true)}${p.seatNote?`<p class="seatNote">${esc(p.seatNote)}</p>`:''}<a class="quietAction" href="#edit-${p.id}">${p.seatNote?'Edit seat note':'Add seat note'}</a></div>`).join('')||'<div class="empty">No visits.</div>'}</section>`);
 }
 
 function companionsView(){let list=perfs.filter(p=>atlasActive(p)&&(state.year==='all'||yearOf(p)===state.year)&&(state.month==='all'||p.date.slice(5,7)===state.month));const groups=companionGroups(list);shell(`${hero('Companions')}<section class="card"><form class="toolbar" id="companionFilters"><select name="year" aria-label="Year"><option value="all">All years</option>${[...new Set(perfs.map(yearOf))].sort().reverse().map(y=>`<option ${state.year===y?'selected':''}>${y}</option>`).join('')}</select><select name="month" aria-label="Month"><option value="all">All months</option>${Array.from({length:12},(_,i)=>{const n=String(i+1).padStart(2,'0');return `<option value="${n}" ${state.month===n?'selected':''}>${new Date(2026,i,1).toLocaleDateString('en-US',{month:'short'})}</option>`;}).join('')}</select><button class="btn">Apply</button></form><div class="compactFacts"><span>${list.filter(p=>companionNames(p).some(n=>norm(n)!=='alone')).length} accompanied visits</span><span>${list.filter(p=>!companionNames(p).length).length} not recorded</span><a href="#diary?companion=Alone">Solo visits</a></div>${rankedRows(groups.map(g=>[g.name,g.rows.length,'#diary?'+new URLSearchParams({companion:g.name,year:state.year,month:state.month})]),groups.length)}</section>`);$('#companionFilters').onsubmit=e=>{e.preventDefault();go('#companions?'+new URLSearchParams(new FormData(e.target)));};}
@@ -5615,4 +5691,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=014a2f8f"><link rel="stylesheet" href="cuebook-mobile.css?v=47203fca"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=47609524"><link rel="stylesheet" href="cuebook-mobile.css?v=47203fca"><link rel="stylesheet" href="cuebook-sections.css?v=25c7b73a"></body></html>

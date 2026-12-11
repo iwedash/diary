@@ -864,42 +864,6 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     outline:2px solid var(--rose)!important; outline-offset:2px;
   }
 
-  /* Masthead */
-  @media(min-width:960px){
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) > .cueMast {
-    background:var(--night)!important; border-color:#ffffff1f;
-  }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMastInner {
-    display:flex; align-items:center; gap:clamp(22px,3.1vw,52px); min-height:66px; font-family:var(--cue-font); padding:0;
-  }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMastBrand b { font:400 30px/1 var(--display); letter-spacing:-1px; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMastBrand img { width:38px; height:38px; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks { display:flex; gap:clamp(18px,2.1vw,34px); align-self:stretch; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks a {
-    position:relative; display:flex; align-items:center; color:#e1e1ec!important;
-    font-size:14px; font-weight:550; text-decoration:none;
-  }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks a:is([aria-current],:hover) { color:var(--gold)!important; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueHomeLinks a[aria-current]::after {
-    content:''; position:absolute; height:3px; bottom:0; inset-inline:0; background:var(--gold);
-  }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #globalSearch {
-    margin-left:auto; width:min(25vw,325px); background:#ffffff0c!important;
-    border:1px solid #ffffff36; border-radius:30px; flex-direction:row-reverse;
-  }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #topQ {
-    font:450 14px/1.2 var(--cue-font); background:none!important; height:38px; min-height:38px;
-    color:white!important; padding:0 15px 0 0; color-scheme:dark;
-  }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #topQ::placeholder { color:#cecdda; }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast button {
-    background:none!important; color:white!important; font:550 14px/1 var(--cue-font);
-    min-height:38px; min-width:40px; border:0; padding:0;
-  }
-  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast :focus-visible { outline-color:var(--gold)!important; }
-  body:is([data-view="home"],[data-view="show"],[data-view="shows"],[data-view="perf"],[data-view="diary"]) .cueMast #globalSearch svg { width:17px; color:#dedde7; }
-
-  }
   /* The featured visit */
   #app .homeFeature {
     position:relative; isolation:isolate; overflow:hidden; color:white;
