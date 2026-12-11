@@ -1849,7 +1849,7 @@ function perfLink(id,label){return link('#perf-'+id,label,'linkBtn');}
 
 let lastRenderedHash='',lastDiaryHash='';
 const diaryScrollPositions=new Map();
-const homeReturnLinks='.homeRecentRow, .attendanceMonthLink, #attendance-weeks a';
+const homeReturnLinks='.editionTicket, .homeRecentRow, .attendanceMonthLink, #attendance-weeks a, .homeArchiveVisit, .homeConnection';
 let historyScroll=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',event=>{historyScroll=event.state?.cueY??null;});
@@ -1864,7 +1864,7 @@ function rememberHome(changes){
 function homeReturnTop(top){
   const origin=history.state?.cueHome?.origin;
   if(!origin || origin.scrollY!==top)return top;
-  const link=Array.from(app.querySelectorAll(homeReturnLinks)).find(a=>a.hash===origin.href);
+  const link=Array.from(app.querySelectorAll(homeReturnLinks)).find(a=>a.hash===origin.href && (!origin.key || (a.id||a.className)===origin.key));
   if(!link)return top;
   link.focus({preventScroll:true});
   const offset=origin.offset<window.innerHeight ? origin.offset : window.innerHeight/2;
@@ -1879,7 +1879,7 @@ document.addEventListener('click',event=>{
   if(!link)return;
   if(state.view==='home' && event.button===0 && !(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)){
     const origin=link.matches(homeReturnLinks)
-      ? {href:link.hash,offset:link.getBoundingClientRect().top,scrollY:window.scrollY}
+      ? {href:link.hash,key:link.id||link.className,offset:link.getBoundingClientRect().top,scrollY:window.scrollY}
       : null;
     rememberHome({origin});
   }else saveScroll();
@@ -2069,11 +2069,10 @@ function recentWeekday(p){let d=dateObj(p?.date);return d&&d.getFullYear()>1900?
 function venueShortName(id){const v=V.get(idNum(id));return v?(v.name||''):'';}
 function recentSeenRow(p){const n=performanceNumber(p),day=copyDaypart(p),dow=recentWeekday(p);return `<a class="homeRecentRow" href="#perf-${p.id}"><span class="homeRecentNo">${n?esc(num(n)):''}</span>${artworkHtml(p.showId,perfTitle(p))}<span class="homeRecentMain"><span class="homeRecentWhen">${dow?`${esc(dow)}, `:''}${esc(fmtDate(p.date,true))}${day?` <em>${esc(day)}</em>`:''}</span><strong>${esc(perfTitle(p))}</strong><span class="homeRecentVenue">${esc(venueShortName(p.venueId))}</span></span></a>`;}
 function recentSeenTable(items, limit=10) {
-  const previous = items.slice(1);
-  if (!previous.length) return '';
-  const visible = previous.slice(0, limit);
-  const next = Math.min(previous.length - visible.length, 10);
-  return `<section class="card homeTableCard homeRecentCard homeRecentIntegrated"><div class="sliderHead"><h2>Previous visits</h2><a class="homeHeadAction" href="#diary?year=all&month=all&type=all&q=">View diary</a></div><div class="homeRecentList" id="homeRecentList">${visible.map(recentSeenRow).join('')}</div>${next ? `<button type="button" class="btn secondary homeRecentMore" aria-controls="homeRecentList" data-offset="${visible.length+1}" onclick="showMoreRecent(this)">Show ${next} more</button>` : ''}<span class="sr" id="homeRecentStatus" aria-live="polite"></span></section>`;
+  if (!items.length) return '';
+  const visible = items.slice(0, limit);
+  const next = Math.min(items.length - visible.length, 10);
+  return `<section class="card homeTableCard homeRecentCard homeRecentIntegrated"><div class="sliderHead"><h2>Recent visits</h2><a class="homeHeadAction" href="#diary?year=all&month=all&type=all&q=">View diary</a></div><div class="homeRecentList" id="homeRecentList">${visible.map(recentSeenRow).join('')}</div>${next ? `<button type="button" class="btn secondary homeRecentMore" aria-controls="homeRecentList" data-offset="${visible.length}" onclick="showMoreRecent(this)">Show ${next} more</button>` : ''}<span class="sr" id="homeRecentStatus" aria-live="polite"></span></section>`;
 }
 function showMoreRecent(button) {
   const list = document.getElementById('homeRecentList');
@@ -2082,18 +2081,97 @@ function showMoreRecent(button) {
   const end = Math.min(start+10, sortedPerfs.length);
   list.insertAdjacentHTML('beforeend', sortedPerfs.slice(start,end).map(recentSeenRow).join(''));
   button.dataset.offset = end;
-  rememberHome({recentCount:end-1});
+  rememberHome({recentCount:end});
   const next = Math.min(10, sortedPerfs.length-end);
   if (!next) list.lastElementChild?.focus();
   button.hidden = !next;
   if (next) button.textContent = `Show ${next} more`;
-  document.getElementById('homeRecentStatus').textContent = `Showing ${end-1} previous visits`;
+  document.getElementById('homeRecentStatus').textContent = `Showing ${end} recent visits`;
 }
 window.showMoreRecent=showMoreRecent;
 function homeSpotlight(latest){
  if(!latest)return '';
- const place=venueName(latest.venueId),when=fmtDate(latest.date)+' · '+copyDaypart(latest);
- return `<a class="editionTicket" href="#perf-${latest.id}"><span class="latestVisitLabel">Latest visit <b>${esc(perfCode(latest))}</b></span><div class="homeFeaturedShow">${artworkHtml(latest.showId,perfTitle(latest))}<div><h2>${esc(perfTitle(latest))}</h2><p>${esc(place)}</p></div></div><div class="editionTicketFoot"><span>${esc(when)}</span></div></a>`;
+ const place=venueName(latest.venueId),when=[fmtDate(latest.date),copyDaypart(latest)].filter(Boolean).join(' · ');
+ const seat=seatDisplay(latest),stub=[seat && 'Seat '+seat,latest.ticketType].filter(Boolean).join(' · ');
+ return `<a class="editionTicket" href="#perf-${latest.id}"><span class="latestVisitLabel">Latest visit <b>${esc(perfCode(latest))}</b></span><div class="homeFeaturedShow">${artworkHtml(latest.showId,perfTitle(latest))}<div><h2>${esc(perfTitle(latest))}</h2><p>${esc(place)}</p></div></div><div class="editionTicketFoot"><span>${esc(when)}</span>${stub?`<span class="homeStubDetails">${esc(stub)}</span>`:''}</div></a>`;
+}
+
+function homeCastConnections(latest){
+  if(!latest)return '';
+  const links=[],seen=new Set();
+  for(const actor of perfApps.get(idNum(latest.id))||[]){
+    const id=idNum(actor.personId);
+    if(!id || seen.has(id) || actor.listedOnly || actor.countsAsSeen===false)continue;
+    seen.add(id);
+    let otherVisit,otherRole;
+    for(const appearance of personApps.get(id)||[]){
+      const visit=performanceById(appearance.performanceId);
+      if(!visit || idNum(visit.showId)===idNum(latest.showId) || !atlasActive(visit) || appearance.listedOnly || appearance.countsAsSeen===false)continue;
+      if(!otherVisit || comparePerformancesChronological(visit,otherVisit)>0){
+        otherVisit=visit;
+        otherRole=roleNameForAppearance(appearance);
+      }
+    }
+    if(!otherVisit)continue;
+    const past=[otherRole,perfTitle(otherVisit)].filter(Boolean).join(' · ');
+    links.push(`<a class="homeConnection" id="home-connection-${id}" href="#perf-${otherVisit.id}">${artworkHtml(otherVisit.showId,perfTitle(otherVisit))}<span><strong>${esc(personName(id))}</strong><small>${esc(past)}</small></span><time datetime="${esc(otherVisit.date)}">${esc(yearOf(otherVisit))}</time></a>`);
+    if(links.length===3)break;
+  }
+  return links.length?`<section class="card homeConnections"><div class="homePanelHead"><h2>Cast connections</h2><span>From ${esc(perfTitle(latest))}</span></div>${links.join('')}</section>`:'';
+}
+
+function wireArchivePick(today){
+  const panel=document.querySelector('.homeArchivePick');
+  const visits=sortedPerfs.filter(p=>atlasActive(p) && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && Number(yearOf(p))<today.getFullYear());
+  if(!visits.length)return;
+  const saved=history.state?.cueHome?.archiveId;
+  let index=visits.findIndex(p=>p.id===saved);
+  if(index<0)index=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%visits.length;
+  const output=panel.querySelector('.homeArchiveResult');
+  function paint(){
+    const p=visits[index];
+    output.innerHTML=`<a class="homeArchiveVisit" href="#perf-${p.id}">${artworkHtml(p.showId,perfTitle(p))}<span><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><strong>${esc(perfTitle(p))}</strong><small>${esc(venueName(p.venueId))}</small></span></a>`;
+  }
+  panel.hidden=false;
+  paint();
+  const button=panel.querySelector('button');
+  button.hidden=visits.length<2;
+  button.onclick=()=>{
+    index=(index+1+Math.floor(Math.random()*(visits.length-1)))%visits.length;
+    rememberHome({archiveId:visits[index].id});
+    paint();
+  };
+}
+
+// Use the featured artwork for the ticket's accent, keeping text on a dark ground.
+function tintHomeTicket(){
+  const image=document.querySelector('.homeFeaturedShow img');
+  if(!image)return;
+  function sample(){
+    if(!image.isConnected || !image.naturalWidth)return;
+    try{
+      const canvas=document.createElement('canvas');
+      canvas.width=canvas.height=24;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(image,0,0,24,24);
+      const {data}=ctx.getImageData(0,0,24,24);
+      const bins=new Map();
+      for(let i=0;i<data.length;i+=4){
+        const [r,g,b]=[data[i],data[i+1],data[i+2]];
+        const chroma=Math.max(r,g,b)-Math.min(r,g,b);
+        if(data[i+3]<200 || chroma<55 || Math.max(r,g,b)<110)continue;
+        const key=(r>>6)*16+(g>>6)*4+(b>>6),bin=bins.get(key)||{weight:0,r:0,g:0,b:0};
+        bin.weight+=chroma;bin.r+=r*chroma;bin.g+=g*chroma;bin.b+=b*chroma;
+        bins.set(key,bin);
+      }
+      const color=[...bins.values()].sort((a,b)=>b.weight-a.weight)[0];
+      if(color){
+        const rgb=[color.r,color.g,color.b].map(v=>Math.round(v/color.weight));
+        image.closest('.editionTicket').style.setProperty('--ticket-accent',`rgb(${rgb.join(',')})`);
+      }
+    }catch{/* Missing or unreadable artwork uses the standard ticket accent. */}
+  }
+  if(image.complete)sample();else image.addEventListener('load',sample,{once:true});
 }
 function homeMetrics(today){
  const currentYear=String(today.getFullYear()),yr=perfs.filter(p=>yearOf(p)===currentYear);
@@ -2243,10 +2321,17 @@ function home(){
   shell(`<header class="editionHead"><h1>Home</h1></header>
     <div class="homeHistory">
       ${homeSpotlight(latest)}
-      <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}</div>
+      <div class="homeActivity homeRight">${homeMetrics(today)}${homeAttendanceChart(today)}
+        <div class="homeDesktopExtras">
+          <section class="card homeArchivePick" hidden><div class="homePanelHead"><h2>From the archive</h2><button type="button" aria-controls="home-archive-result">Shuffle visit <span aria-hidden="true">⤨</span></button></div><div id="home-archive-result" class="homeArchiveResult" aria-live="polite"></div></section>
+          ${homeCastConnections(latest)}
+        </div>
+      </div>
       ${recentSeenTable(latestRows,history.state?.cueHome?.recentCount)}
-      <div class="homeActivity">${onThisSection}${onThisWeekSection}</div>
+      <div class="homeActivity homeAnniversaries">${onThisSection}${onThisWeekSection}</div>
     </div>${diaryArchivePanel(years)}${ranking}`);
+  wireArchivePick(today);
+  tintHomeTicket();
 }
 function diaryHref(changes={}){const params=new URLSearchParams({q:state.q||'',year:state.year||'all',month:state.month||'all',type:state.type||'all',layout:state.layout||'list',companion:state.companion||'all',date:state.date||'',limit:state.limit||'240',...(state.weekStart?{weekStart:state.weekStart}:{}),...changes});
  if(params.get('layout')==='calendar'&&state.calendarMonth){
@@ -4733,4 +4818,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=084803d8"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=501fd549"></body></html>
