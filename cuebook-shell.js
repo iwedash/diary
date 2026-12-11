@@ -11,10 +11,16 @@
     ['Tools', [['Cast Book','castbook.html'], ['Compare visits','#compare'], ['Random performance','#random'], ['Souvenir Program','souvenir.html'], ['Logo Manager','logo-manager.html'], ['Corrections','#corrections'], ['Data Health','qa.html'], ['Offline','#offline']]]
   ];
   function destination(route) { return route.startsWith('#') ? home + route : route + version; }
+  const shortcuts = sections.flatMap(([,items])=>items)
+    .filter(([,route])=>['#home','#diary','#shows','#people','#stats'].includes(route));
   const header = document.createElement('header');
   header.className = 'cueMast';
   header.innerHTML = `<a class="cueSkip" href="#cue-content">Skip to content</a><div class="cueMastInner">
     <a class="cueMastBrand" href="${destination('#home')}" aria-label="Cuebook home"><img src="cuebook-logo.png" alt="" width="34" height="34"><b>Cuebook</b></a>
+    ${main ? `<nav class="cueHomeLinks" aria-label="Shortcuts">
+      ${shortcuts.map(([label,route]) =>
+        `<a href="${route}"${route==='#home'?' aria-current="page"':''}>${label}</a>`).join('')}
+    </nav>` : ''}
     <form id="globalSearch" role="search"><input id="topQ" type="search" aria-label="Search Cuebook" placeholder="Search Cuebook…" autocomplete="off"><button aria-label="Search" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><div id="searchSuggest" class="searchSuggest" hidden></div></form>
     <button type="button" class="cueMenuOpener" aria-controls="cueMenu" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
   </div>`;

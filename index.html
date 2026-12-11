@@ -1450,7 +1450,7 @@ body{background:radial-gradient(circle at 9% -8%,rgba(211,166,75,.18),transparen
 <style>.atlasWrap{max-width:1240px;margin:auto}.atlasHero{padding:32px 4px 26px}.atlasHero h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.06;letter-spacing:-1.6px;max-width:800px;margin:12px 0}.atlasHero p{color:#586864}.atlasFacts{display:flex;gap:35px;margin:24px 0}.atlasFacts>b{font-size:30px;font-variant-numeric:tabular-nums}.atlasFacts small{display:block;font:12px system-ui;color:#63716e;letter-spacing:.06em;text-transform:uppercase;margin-top:5px}.atlasLayout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}.atlasMap{background:#e7efec;border:1px solid #c8d6d1;border-radius:18px;padding:16px}.atlasMap svg{width:100%;height:auto}.atlasMap path{fill:#d0dfd9;stroke:#acbfb7;stroke-width:1.5}.atlasMap text{font:10px system-ui;letter-spacing:2px;fill:#5d7770}.atlasMap circle{fill:#bb923f;stroke:white;stroke-width:2;opacity:.85}.atlasMap circle:hover,.atlasMap .atlasSelected{fill:#164b43;stroke:#e9bd61;stroke-width:3;opacity:1}.atlasMap p{font-size:12px;color:#4e655e}.atlasCities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.atlasCity,.atlasVenue{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit;border-bottom:1px solid #dbe3df}.atlasCity{border:1px solid #dbe3df;border-radius:10px;background:#fff}.atlasCity.selected{background:#173f38;color:#fff;border-color:#173f38}.atlasCity small,.atlasVenue small,.atlasVenueRow small{display:block;font-size:12px;opacity:.7;margin-top:4px}.atlasCity>b{font-size:24px;font-variant-numeric:tabular-nums}.atlasDetail{position:sticky;top:15px}.atlasDetail h2{font-family:Georgia,serif;font-size:30px;margin:10px 0}.atlasDetail details{margin-top:20px}.atlasVenueTable{font-size:14px}.atlasVenueRow{display:grid;grid-template-columns:46px minmax(0,1fr) 65px 60px;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #dde4e0;text-decoration:none;color:inherit}.atlasVenueRow>span:nth-child(2){position:relative;padding-bottom:9px}.atlasVenueRow i{position:absolute;bottom:0;left:0;height:3px;background:#b9954b;border-radius:2px}.atlasTableHead{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#68766f}.atlasRank{color:#85918c}.atlasVenueRow:hover{background:#edf2ef}.atlasHero select{padding:8px;border:1px solid #bdcbc4;border-radius:8px;background:white}.card{border-radius:14px}.cueNav a{border-radius:8px}.homeLatestFeature{box-shadow:0 10px 30px #173f3810}.homeNowStats>div{border-radius:12px}.atlasVenueRow strong{font-variant-numeric:tabular-nums;font-size:19px}@media(max-width:760px){.atlasLayout{grid-template-columns:1fr}.atlasDetail{position:static}.atlasCities{grid-template-columns:1fr 1fr}.atlasHero{padding-top:20px}.atlasVenueRow{grid-template-columns:30px minmax(0,1fr) 40px 40px;gap:8px;font-size:12px}.atlasFacts{gap:25px}.atlasCity{padding:10px}.atlasCity>b{font-size:20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body>
-<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=json-b471"></script>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=84851cbd"></script>
 <div id="app" role="main" class="loading"><img class="loadingLogo" src="cuebook-logo.png" alt=""><b>Cuebook</b><p>Loading split Cuebook data…</p></div>
 <script id="cue-preboot">
 (function(){
@@ -1849,7 +1849,7 @@ function perfLink(id,label){return link('#perf-'+id,label,'linkBtn');}
 
 let lastRenderedHash='',lastDiaryHash='';
 const diaryScrollPositions=new Map();
-const homeReturnLinks='.editionTicket, .homeRecentRow, .attendanceMonthLink, #attendance-weeks a, .homeArchiveVisit, .homeConnection';
+const homeReturnLinks='.editionTicket, .homeRecentRow, .attendanceMonthLink, #attendance-weeks a, .homeArchiveVisit, .featureLink, .memoryVisit, .homeMonths a';
 let historyScroll=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',event=>{historyScroll=event.state?.cueY??null;});
@@ -2080,6 +2080,10 @@ function showMoreRecent(button) {
   const start = Number(button.dataset.offset);
   const end = Math.min(start+10, sortedPerfs.length);
   list.insertAdjacentHTML('beforeend', sortedPerfs.slice(start,end).map(recentSeenRow).join(''));
+  if (desktopHome.matches) {
+    mountHomeArt(list);
+    markFeaturedRow();
+  }
   button.dataset.offset = end;
   rememberHome({recentCount:end});
   const next = Math.min(10, sortedPerfs.length-end);
@@ -2092,91 +2096,239 @@ window.showMoreRecent=showMoreRecent;
 function homeSpotlight(latest){
  if(!latest)return '';
  const place=venueName(latest.venueId),when=[fmtDate(latest.date),copyDaypart(latest)].filter(Boolean).join(' · ');
- const seat=seatDisplay(latest),stub=[seat && 'Seat '+seat,latest.ticketType].filter(Boolean).join(' · ');
- return `<a class="editionTicket" href="#perf-${latest.id}"><span class="latestVisitLabel">Latest visit <b>${esc(perfCode(latest))}</b></span><div class="homeFeaturedShow">${artworkHtml(latest.showId,perfTitle(latest))}<div><h2>${esc(perfTitle(latest))}</h2><p>${esc(place)}</p></div></div><div class="editionTicketFoot"><span>${esc(when)}</span>${stub?`<span class="homeStubDetails">${esc(stub)}</span>`:''}</div></a>`;
+ return `<a class="editionTicket" href="#perf-${latest.id}"><span class="latestVisitLabel">Latest visit <b>${esc(perfCode(latest))}</b></span><div class="homeFeaturedShow">${artworkHtml(latest.showId,perfTitle(latest))}<div><h2>${esc(perfTitle(latest))}</h2><p>${esc(place)}</p></div></div><div class="editionTicketFoot"><span>${esc(when)}</span></div></a>`;
 }
 
-function homeCastConnections(latest){
-  if(!latest)return '';
-  const links=[],seen=new Set();
-  for(const actor of perfApps.get(idNum(latest.id))||[]){
-    const id=idNum(actor.personId);
-    if(!id || seen.has(id) || actor.listedOnly || actor.countsAsSeen===false)continue;
-    seen.add(id);
-    let otherVisit,otherRole;
-    for(const appearance of personApps.get(id)||[]){
-      const visit=performanceById(appearance.performanceId);
-      if(!visit || idNum(visit.showId)===idNum(latest.showId) || !atlasActive(visit) || appearance.listedOnly || appearance.countsAsSeen===false)continue;
-      if(!otherVisit || comparePerformancesChronological(visit,otherVisit)>0){
-        otherVisit=visit;
-        otherRole=roleNameForAppearance(appearance);
+const desktopHome = window.matchMedia('(min-width: 960px)');
+desktopHome.addEventListener('change', () => {
+  if (state.view === 'home' && app.querySelector('.homeHistory')) {
+    saveScroll();
+    home();
+  }
+});
+
+function homeIcon(name) {
+  const paths = {
+    arrow: 'M4 12h16m-7-7 7 7-7 7',
+    left: 'm15 5-7 7 7 7',
+    right: 'm9 5 7 7-7 7',
+    rewind: 'M4 5v14M20 5 9 12l11 7Z',
+    calendar: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm3-3v6m8-6v6M3 10h18m-14 4h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+    ticket: 'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v14',
+    shows: 'M3 21h18M5 18V9m5 9V9m4 9V9m5 9V9M2 7l10-5 10 5Z',
+    city: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
+    shuffle: 'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5m4-5C16 7 17 6 19 6h2m-3-3 3 3-3 3'
+  };
+  return `<svg class="homeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+}
+
+function featureTicket(p, latest) {
+  const title = perfTitle(p);
+  const number = performanceNumber(p);
+  const date = dateObj(p.date);
+  const validDate = date.getFullYear() > 1900;
+  const daypart = copyDaypart(p);
+  const when = [fmtDate(p.date), daypart && daypart[0].toUpperCase()+daypart.slice(1)].filter(Boolean).join(' · ');
+  const seat = seatDisplay(p);
+  const ticket = [seat && (/^[a-z]{0,3}\s?\d+$/i.test(seat) ? 'Seat '+seat : seat), p.ticketType].filter(Boolean).join(' · ');
+  let size = '';
+  if (title.length > 38) size = 'longTitle';
+  else if (title.length > 17) size = 'mediumTitle';
+  const stubDate = validDate ? `<span>${date.toLocaleDateString('en-US',{month:'short'})}</span>
+    <strong>${date.getDate()}</strong><small>${date.getFullYear()}</small>` : '';
+  return `<a class="featureLink" href="#perf-${p.id}">
+    <div class="featureCopy">
+      <div class="featureKicker">${latest ? 'Latest visit' : 'Past visit'}${number ? `<span>№ ${esc(num(number))}</span>` : ''}</div>
+      <h2 class="${size}">${esc(title)}</h2>
+      <p>${esc(venueName(p.venueId))}</p>
+      <div class="featureDetails">
+        ${when ? `<span>${homeIcon('calendar')}${esc(when)}</span>` : ''}
+        ${ticket ? `<span>${homeIcon('ticket')}${esc(ticket)}</span>` : ''}
+      </div>
+      <span class="featureOpen">View visit ${homeIcon('arrow')}</span>
+    </div>
+    <div class="ticketStage" aria-hidden="true">
+      <div class="paperTicket">
+        ${artworkHtml(p.showId,title)}
+        <span class="ticketStub">${stubDate}<i></i><code>${esc(perfCode(p))}</code></span>
+      </div>
+    </div>
+  </a>`;
+}
+
+function homeFeature(index) {
+  if (!sortedPerfs.length) return '';
+  return `<section class="homeFeature" aria-label="Featured visit">
+    <div class="homeWidth">
+      <div id="featuredVisit" aria-live="polite" aria-atomic="true">${featureTicket(sortedPerfs[index],index===0)}</div>
+      ${sortedPerfs.length>1 ? `<div class="featureControls">
+        <button type="button" aria-controls="featuredVisit" aria-label="Previous visit" aria-keyshortcuts="ArrowLeft" title="Previous visit (←)">${homeIcon('left')}</button>
+        <button type="button" aria-controls="featuredVisit" aria-label="Next visit" aria-keyshortcuts="ArrowRight" title="Next visit (→)">${homeIcon('right')}</button>
+        <button type="button" class="featureFirst" aria-controls="featuredVisit" hidden>${homeIcon('rewind')}<span></span></button>
+        <button type="button" aria-controls="featuredVisit" hidden>Latest</button>
+      </div>` : ''}
+    </div>
+  </section>`;
+}
+
+// Extend the edges of portrait or square artwork into the landscape mount.
+function mountHomeArt(root) {
+  for (const img of root.querySelectorAll('.showArtwork:not([style]) img')) {
+    const mount = img.parentElement;
+    mount.style.setProperty('--art-image', `url(${JSON.stringify(img.getAttribute('src'))})`);
+  }
+}
+
+// Pull the ticket's spotlight colour from the artwork, including portrait posters.
+function lightFeaturedVisit() {
+  const stage = app.querySelector('.homeFeature');
+  if (!stage) return;
+  stage.style.removeProperty('--spot');
+  const image = stage.querySelector('img');
+  if (!image) return;
+  function sample() {
+    if (!image.isConnected || !image.naturalWidth) return;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 20;
+      const context = canvas.getContext('2d');
+      context.drawImage(image,0,0,20,20);
+      const {data} = context.getImageData(0,0,20,20);
+      let red=0, green=0, blue=0, total=0;
+      for (let i=0; i<data.length; i+=4) {
+        const r=data[i], g=data[i+1], b=data[i+2];
+        const weight = Math.max(r,g,b)-Math.min(r,g,b);
+        if (data[i+3]<200 || weight<55) continue;
+        red+=r*weight;
+        green+=g*weight;
+        blue+=b*weight;
+        total+=weight;
       }
-    }
-    if(!otherVisit)continue;
-    const past=[otherRole,perfTitle(otherVisit)].filter(Boolean).join(' · ');
-    links.push(`<a class="homeConnection" id="home-connection-${id}" href="#perf-${otherVisit.id}">${artworkHtml(otherVisit.showId,perfTitle(otherVisit))}<span><strong>${esc(personName(id))}</strong><small>${esc(past)}</small></span><time datetime="${esc(otherVisit.date)}">${esc(yearOf(otherVisit))}</time></a>`);
-    if(links.length===3)break;
+      if (total) {
+        const rgb=[red,green,blue].map(value=>Math.round(value/total));
+        stage.style.setProperty('--spot',`rgb(${rgb.join(',')})`);
+      }
+    } catch { /* Artwork without pixel access uses the house palette. */ }
   }
-  return links.length?`<section class="card homeConnections"><div class="homePanelHead"><h2>Cast connections</h2><span>From ${esc(perfTitle(latest))}</span></div>${links.join('')}</section>`:'';
+  if (image.complete) sample();
+  else image.addEventListener('load',sample,{once:true});
 }
 
-function wireArchivePick(today){
-  const panel=document.querySelector('.homeArchivePick');
-  const visits=sortedPerfs.filter(p=>atlasActive(p) && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && Number(yearOf(p))<today.getFullYear());
-  if(!visits.length)return;
-  const saved=history.state?.cueHome?.archiveId;
-  let index=visits.findIndex(p=>p.id===saved);
-  if(index<0)index=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%visits.length;
-  const output=panel.querySelector('.homeArchiveResult');
-  function paint(){
-    const p=visits[index];
-    output.innerHTML=`<a class="homeArchiveVisit" href="#perf-${p.id}">${artworkHtml(p.showId,perfTitle(p))}<span><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><strong>${esc(perfTitle(p))}</strong><small>${esc(venueName(p.venueId))}</small></span></a>`;
+function markFeaturedRow() {
+  const link = app.querySelector('.featureLink');
+  if (!link) return;
+  app.querySelector('.homeRecentRow[aria-current]')?.removeAttribute('aria-current');
+  app.querySelector(`.homeRecentRow[href="${link.hash}"]`)?.setAttribute('aria-current','true');
+}
+
+function wireFeature(index) {
+  const stage = app.querySelector('.homeFeature');
+  if (!stage) return;
+  lightFeaturedVisit();
+  markFeaturedRow();
+  const controls = app.querySelector('.featureControls');
+  if (!controls) return;
+  const [older,newer,first,latest] = controls.querySelectorAll('button');
+  const output = document.getElementById('featuredVisit');
+  const returnId = history.state?.cueHome?.returnId;
+  let returnVisit = returnId ? performanceById(returnId) : null;
+  if (returnVisit && returnVisit.showId !== sortedPerfs[index].showId) returnVisit = null;
+  function updateControls() {
+    older.disabled = index === sortedPerfs.length-1;
+    newer.disabled = index === 0;
+    latest.hidden = index === 0 || returnVisit?.id === sortedPerfs[0].id;
+    const visit = sortedPerfs[index];
+    const visits = (showPerfs.get(idNum(visit.showId)) || []).filter(atlasActive);
+    // Use the diary sequence so that same-day matinees and evenings stay in order.
+    const earliest = visits.reduce((a,b) => performanceNumber(a)<performanceNumber(b) ? a : b,visit);
+    const target = returnVisit || earliest;
+    first.hidden = visits.length<2 || target.id===visit.id;
+    if (!first.hidden) {
+      const label = returnVisit ? 'Back to '+fmtDate(target.date) : `First of ${num(visits.length)} visits`;
+      first.querySelector('span').textContent = label;
+      first.classList.toggle('returnVisit',!!returnVisit);
+      first.title = [fmtDate(target.date),venueName(target.venueId)].filter(Boolean).join(' · ');
+      first.setAttribute('aria-label',`${label} · ${perfTitle(visit)} · ${venueName(target.venueId)}`);
+      first.onclick = () => select(sortedPerfs.length-performanceNumber(target),returnVisit ? null : visit);
+    }
   }
-  panel.hidden=false;
-  paint();
-  const button=panel.querySelector('button');
-  button.hidden=visits.length<2;
-  button.onclick=()=>{
-    index=(index+1+Math.floor(Math.random()*(visits.length-1)))%visits.length;
+  function select(next,origin=null) {
+    if (next===index || !sortedPerfs[next]) return;
+    const focusLink = document.activeElement===output.querySelector('a');
+    const control = controls.contains(document.activeElement) ? document.activeElement : null;
+    index = next;
+    returnVisit = origin;
+    const visit = sortedPerfs[index];
+    output.innerHTML = featureTicket(visit,index===0);
+    mountHomeArt(output);
+    lightFeaturedVisit();
+    markFeaturedRow();
+    rememberHome({featureId:visit.id,returnId:origin?.id});
+    updateControls();
+    if (focusLink) output.querySelector('a').focus({preventScroll:true});
+    else if (control?.hidden || control?.disabled) {
+      const target = older.disabled ? newer : older;
+      target.focus({preventScroll:true});
+    }
+  }
+  updateControls();
+  older.onclick = () => select(index+1);
+  newer.onclick = () => select(index-1);
+  latest.onclick = () => select(0);
+  stage.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(index + (event.key==='ArrowLeft' ? 1 : -1));
+  });
+}
+
+function archiveVisit(p) {
+  return `<a class="homeArchiveVisit" href="#perf-${p.id}">
+    ${artworkHtml(p.showId,perfTitle(p))}
+    <span><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>
+    <strong>${esc(perfTitle(p))}</strong><small>${esc(venueName(p.venueId))}</small></span>
+  </a>`;
+}
+
+function archivePick(visits,index) {
+  if (!visits.length) return '';
+  return `<section class="homeArchivePick">
+    <div class="homePanelHead"><h2>From the archive</h2>
+    ${visits.length>1 ? `<button type="button" aria-controls="home-archive-result">${homeIcon('shuffle')} Shuffle visit</button>` : ''}</div>
+    <div id="home-archive-result" aria-live="polite">${archiveVisit(visits[index])}</div>
+  </section>`;
+}
+
+function wireArchivePick(visits,index) {
+  const button = app.querySelector('.homeArchivePick button');
+  if (!button) return;
+  const output = document.getElementById('home-archive-result');
+  button.onclick = () => {
+    index = (index+1+Math.floor(Math.random()*(visits.length-1)))%visits.length;
     rememberHome({archiveId:visits[index].id});
-    paint();
+    output.innerHTML = archiveVisit(visits[index]);
+    mountHomeArt(output);
   };
 }
 
-// Use the featured artwork for the ticket's accent, keeping text on a dark ground.
-function tintHomeTicket(){
-  const image=document.querySelector('.homeFeaturedShow img');
-  if(!image)return;
-  function sample(){
-    if(!image.isConnected || !image.naturalWidth)return;
-    try{
-      const canvas=document.createElement('canvas');
-      canvas.width=canvas.height=24;
-      const ctx=canvas.getContext('2d');
-      ctx.drawImage(image,0,0,24,24);
-      const {data}=ctx.getImageData(0,0,24,24);
-      const bins=new Map();
-      for(let i=0;i<data.length;i+=4){
-        const [r,g,b]=[data[i],data[i+1],data[i+2]];
-        const chroma=Math.max(r,g,b)-Math.min(r,g,b);
-        if(data[i+3]<200 || chroma<55 || Math.max(r,g,b)<110)continue;
-        const key=(r>>6)*16+(g>>6)*4+(b>>6),bin=bins.get(key)||{weight:0,r:0,g:0,b:0};
-        bin.weight+=chroma;bin.r+=r*chroma;bin.g+=g*chroma;bin.b+=b*chroma;
-        bins.set(key,bin);
-      }
-      const color=[...bins.values()].sort((a,b)=>b.weight-a.weight)[0];
-      if(color){
-        const rgb=[color.r,color.g,color.b].map(v=>Math.round(v/color.weight));
-        image.closest('.editionTicket').style.setProperty('--ticket-accent',`rgb(${rgb.join(',')})`);
-      }
-    }catch{/* Missing or unreadable artwork uses the standard ticket accent. */}
-  }
-  if(image.complete)sample();else image.addEventListener('load',sample,{once:true});
-}
-function homeMetrics(today){
- const currentYear=String(today.getFullYear()),yr=perfs.filter(p=>yearOf(p)===currentYear);
- const visitedVenues=new Set(perfs.map(p=>Number(p.venueId))),cities=new Set(venues.filter(v=>visitedVenues.has(Number(v.id))).map(v=>atlasCity(v)));
- return `<div class="editionMetrics">${[[perfs.length,'All-time visits'],[yr.length,currentYear+' visits'],[new Set(perfs.map(p=>p.showId)).size,'Different shows'],[cities.size,'Cities explored']].map(([v,l])=>`<div class="editionMetric"><b>${esc(num(v))}</b><span>${l}</span></div>`).join('')}</div>`;
+function homeMetrics(today) {
+  const currentYear = String(today.getFullYear());
+  const yr = perfs.filter(p=>yearOf(p)===currentYear);
+  const visitedVenues = new Set(perfs.map(p=>Number(p.venueId)));
+  const cities = new Set(venues.filter(v=>visitedVenues.has(Number(v.id))).map(atlasCity));
+  const metrics = [
+    ['ticket',perfs.length,'All-time visits','#diary?year=all'],
+    ['calendar',yr.length,currentYear+' visits','#diary?year='+currentYear],
+    ['shows',new Set(perfs.map(p=>p.showId)).size,'Different shows','#shows'],
+    ['city',cities.size,'Cities explored','#venues']
+  ];
+  const wide = desktopHome.matches;
+  const items = metrics.map(([icon,value,label,href]) => {
+    const text = `<b>${num(value)}</b><span>${label}</span>`;
+    return wide ? `<a href="${href}">${homeIcon(icon)}${text}</a>` : `<div class="editionMetric">${text}</div>`;
+  });
+  return `<div class="${wide?'homeWidth':'editionMetrics'}">${items.join('')}</div>`;
 }
 function diaryArchivePanel(years){let labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let allYears=years.slice().filter(y=>/^\d{4}$/.test(String(y))).sort((a,b)=>String(b).localeCompare(String(a))),desc=allYears.slice(0,6);let yearCounts=new Map(),monthCounts=new Map();perfs.forEach(p=>{let y=yearOf(p),m=String(p.date||'').slice(5,7);if(!/^\d{4}$/.test(String(y))||!/^[0-9]{2}$/.test(m))return;yearCounts.set(y,(yearCounts.get(y)||0)+1);let key=y+'-'+m;monthCounts.set(key,(monthCounts.get(key)||0)+1);});let latest=allYears[0];let yearBlocks=desc.map(y=>{let months=labels.map((lab,i)=>{let m=String(i+1).padStart(2,'0'),n=monthCounts.get(y+'-'+m)||0;return `<a class="archiveMonthTile ${n?'':'emptyMonth'}" href="#diary?year=${encodeURIComponent(y)}&month=${m}&type=all&q="><b>${esc(lab)}</b><span>${esc(num(n))}</span></a>`}).join('');return `<details class="archiveYear" ${y===latest?'open':''}><summary><span>${esc(y)}</span><strong>${esc(num(yearCounts.get(y)||0))} views</strong></summary><div class="archiveMonthGrid"><a class="archiveMonthTile allMonths" href="#diary?year=${encodeURIComponent(y)}&month=all&type=all&q="><b>All</b><span>${esc(num(yearCounts.get(y)||0))}</span></a>${months}</div></details>`}).join('');return `<section class="card homeArchiveCard"><div class="sliderHead"><h2>Browse the Archive</h2></div><div class="archiveActions"><a class="btn secondary" href="#diary?year=all&month=all&type=all&q=">All years</a><a class="btn secondary" href="#diary?year=${encodeURIComponent(latest||'all')}&month=all&type=all&q=">Latest year</a></div><div class="archiveYearGrid">${yearBlocks||'<div class="empty">No dated performances.</div>'}</div></section>`;}
 function anniversaryTable(title,subtitle,items,empty){const bodyId='anniversary-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-');return `<section class="card homeTableCard anniversaryCard"><div class="sliderHead"><h2>${esc(title)}</h2><span class="sliderHint">${esc(subtitle)}</span></div>${items.length?`<div class="tableWrap homeTableWrap"><table class="compactTable homeDashboardTable anniversaryTable"><thead><tr><th>When</th><th>Show</th><th>Venue</th><th>Details</th><th></th></tr></thead><tbody id="${bodyId}">${items.map((p,i)=>{let details=[copyDaypart(p),p.type,seatDisplay(p)].filter(Boolean).join(' · ');return `<tr${i>=6?' hidden data-anniversary-extra':''}><td><a href="#perf-${p.id}"><b>${esc(fmtDate(p.date,true))}</b></a><div class="tiny">${esc(String(p.date||'').slice(0,4))}</div></td><td><a class="link" href="#perf-${p.id}">${esc(perfTitle(p))}</a></td><td>${esc(venueName(p.venueId))}</td><td>${esc(details)}</td><td><a class="btn secondary tableBtn" href="#perf-${p.id}">Open</a></td></tr>`}).join('')}</tbody></table>${items.length>6?`<button type="button" class="btn secondary anniversaryMore" aria-expanded="false" aria-controls="${bodyId}" data-total="${items.length}" onclick="toggleAnniversary(this)">Show all ${esc(num(items.length))}</button>`:''}</div>`:`<div class="empty">${esc(empty)}</div>`}</section>`;}
@@ -2187,6 +2339,7 @@ function toggleAnniversary(button){
   body.querySelectorAll('[data-anniversary-extra]').forEach(row=>{row.hidden=!expanded;});
   button.setAttribute('aria-expanded',String(expanded));
   button.textContent=expanded?'Show less':'Show all '+num(Number(button.dataset.total));
+  if (desktopHome.matches) rememberHome({[body.id]:expanded});
 }
 window.toggleAnniversary=toggleAnniversary;
 
@@ -2245,7 +2398,7 @@ function homeAttendanceChart(today) {
       <template>${links}</template></div>`;
   }).join('');
   return `<section class="card attendanceChart" aria-labelledby="attendance-chart-title">
-    <div class="attendanceChartHead"><h2 id="attendance-chart-title">Shows seen</h2><span>${esc(diaryMonthTitle(months[0].key))} – ${esc(diaryMonthTitle(months[11].key))}</span></div>
+    <div class="attendanceChartHead"><h2 id="attendance-chart-title">${desktopHome.matches?'Attendance':'Shows seen'}</h2><span>${esc(diaryMonthTitle(months[0].key))} – ${esc(diaryMonthTitle(months[11].key))}</span></div>
     <div class="attendanceChartKey"><span>Month</span><span>Weeks</span></div>
     <div class="attendanceMonths">${columns}</div>
     <div id="attendance-weeks" class="attendanceWeeksPanel" hidden></div></section>`;
@@ -2308,6 +2461,111 @@ function broadwayView(){
 }
 window.bwSelect=bwSelect;
 
+function homeMemories(day,week,today) {
+  const date = today.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+  const saved = history.state?.cueHome;
+  const selected = saved?.memories || (day.length ? 'day' : 'week');
+  function panel(key,items) {
+    const expanded = saved?.['memories-'+key] || false;
+    const list = items.map((p,i) => {
+      const notes = [copyDaypart(p),p.type,seatDisplay(p)].filter(Boolean).join(' · ');
+      return `<a class="memoryVisit" id="memory-${key}-${p.id}" href="#perf-${p.id}" ${i>=4?'data-anniversary-extra':''} ${i>=4&&!expanded?'hidden':''}>
+        <time datetime="${esc(p.date)}">${esc(yearOf(p))}<small>${esc(fmtDate(p.date,true))}</small></time>
+        <span><strong>${esc(perfTitle(p))}</strong><small>${esc(venueName(p.venueId))}</small>
+        ${notes?`<small>${esc(notes)}</small>`:''}</span>${homeIcon('right')}</a>`;
+    }).join('');
+    const more = items.length > 4 ? `<button type="button" aria-expanded="${expanded}" aria-controls="memories-${key}" data-total="${items.length}" onclick="toggleAnniversary(this)">${expanded?'Show less':'Show all '+num(items.length)}</button>` : '';
+    return `<div id="history-${key}" ${key!==selected?'hidden':''}>
+      <div id="memories-${key}">${list || '<p>No visits recorded for this period.</p>'}</div>${more}</div>`;
+  }
+  return `<section class="homeMemories">
+    <div class="homePanelHead"><h2>On this day</h2>
+      <div role="group" aria-label="Anniversary range">
+      <button type="button" aria-controls="history-day" aria-pressed="${selected==='day'}">${esc(date)}</button>
+      <button type="button" aria-controls="history-week" aria-pressed="${selected==='week'}">This week</button></div></div>
+    ${panel('day',day)}${panel('week',week)}
+  </section>`;
+}
+
+function wireHomeMemories() {
+  const section = app.querySelector('.homeMemories');
+  const buttons = section.querySelectorAll('[aria-pressed]');
+  const heading = section.querySelector('h2');
+  function switchPeriod(selected) {
+    const weekly = selected === buttons[1];
+    heading.textContent = weekly ? 'This week in past years' : 'On this day';
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', button===selected);
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button!==selected;
+    }
+  }
+  for (const button of buttons) {
+    if (button.getAttribute('aria-pressed')==='true') switchPeriod(button);
+    button.onclick = () => {
+      switchPeriod(button);
+      rememberHome({memories:button===buttons[1]?'week':'day'});
+    };
+  }
+}
+
+function homeYearBrowser(years) {
+  if (!years.length) return '';
+  const saved = history.state?.cueHome?.year;
+  const selected = years.includes(saved) ? saved : years.at(-1);
+  const options = years.slice().reverse().map(year =>
+    `<option ${year===selected?'selected':''}>${esc(year)}</option>`).join('');
+  return `<section class="homeYearBrowser">
+    <div class="homePanelHead"><h2>Browse the archive</h2>
+    <select aria-label="Archive year">${options}</select></div>
+    <div class="homeMonths">${homeYearLinks(selected)}</div>
+  </section>`;
+}
+
+function homeYearLinks(year) {
+  const counts = Array(13).fill(0);
+  for (const p of perfs) {
+    if (yearOf(p)!==year) continue;
+    const month = Number(String(p.date).slice(5,7));
+    counts[0]++;
+    if (month>=1 && month<=12) counts[month]++;
+  }
+  return ['All','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((label,i) => {
+    const month = i ? String(i).padStart(2,'0') : 'all';
+    return `<a href="#diary?year=${year}&month=${month}&type=all&q=">${label}<b>${num(counts[i])}</b></a>`;
+  }).join('');
+}
+
+function desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking}) {
+  const saved = history.state?.cueHome;
+  const featureIndex = Math.max(0,latestRows.findIndex(p=>p.id===saved?.featureId));
+  const archive = latestRows.filter(p=>atlasActive(p) && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && Number(yearOf(p))<today.getFullYear());
+  let pick = archive.findIndex(p=>p.id===saved?.archiveId);
+  if (pick<0 && archive.length) pick = Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%archive.length;
+  shell(`<h1 class="sr">Home</h1>
+    ${homeFeature(featureIndex)}
+    <div class="homeTotals">${homeMetrics(today)}</div>
+    <div class="homeWidth">
+      <div class="homeHistory">
+        ${recentSeenTable(latestRows,saved?.recentCount)}
+        <div class="homeRight">
+          ${homeAttendanceChart(today)}
+          ${archivePick(archive,pick)}
+          ${homeMemories(onThis,onThisWeek,today)}
+        </div>
+      </div>
+      ${homeYearBrowser(years)}${ranking}
+    </div>`);
+  mountHomeArt(app);
+  wireFeature(featureIndex);
+  wireArchivePick(archive,pick);
+  wireHomeMemories();
+  const year = app.querySelector('.homeYearBrowser select');
+  if (year) year.onchange = () => {
+    rememberHome({year:year.value});
+    app.querySelector('.homeMonths').innerHTML = homeYearLinks(year.value);
+  };
+}
+
 function home(){
   const latestRows=sortedPerfs,latest=latestRows[0];const years=[...new Set(perfs.map(yearOf))].filter(y=>/^\d{4}$/.test(y)).sort();
   const showTop=showCountRows(perfs);
@@ -2315,23 +2573,17 @@ function home(){
   const dayLabel=today.toLocaleDateString(undefined,{month:'long',day:'numeric'}),iso=isoWeekInfo(today);
   const onThisWeek=sortedPerfs.filter(p=>{let w=performanceIsoWeek(p);return w.week===iso.week&&w.year<iso.year;});
   const cutoff=new Date(today.getFullYear()-1,today.getMonth(),today.getDate());cutoff.setHours(0,0,0,0);const recent12=perfs.filter(p=>{let d=dateObj(p.date);return d>=cutoff&&d<=today;});const recentShowTop=showCountRows(recent12);
+  const ranking=`<section class="grid twoCol homeShowRanks"><div class="card"><h2>${desktopHome.matches?'Most seen':'Top Shows'}</h2>${rankedRows(showTop,8,true)}</div><div class="card recentTopShows"><h2>${desktopHome.matches?'Most seen · Last 12 months':'Top Shows · Last 12 Months'}</h2>${rankedRows(recentShowTop,8,true)}</div></section>`;
+  if (desktopHome.matches) return desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking});
   const onThisSection=anniversaryTable('On This Day',dayLabel,onThis,'No shows on this calendar day yet.');
   const onThisWeekSection=anniversaryTable('This Week in Past Years','Past years',onThisWeek,'No performances from this week in prior years yet.');
-  const ranking=`<section class="grid twoCol homeShowRanks"><div class="card"><h2>Top Shows</h2>${rankedRows(showTop,8,true)}</div><div class="card recentTopShows"><h2>Top Shows · Last 12 Months</h2>${rankedRows(recentShowTop,8,true)}</div></section>`;
   shell(`<header class="editionHead"><h1>Home</h1></header>
     <div class="homeHistory">
       ${homeSpotlight(latest)}
-      <div class="homeActivity homeRight">${homeMetrics(today)}${homeAttendanceChart(today)}
-        <div class="homeDesktopExtras">
-          <section class="card homeArchivePick" hidden><div class="homePanelHead"><h2>From the archive</h2><button type="button" aria-controls="home-archive-result">Shuffle visit <span aria-hidden="true">⤨</span></button></div><div id="home-archive-result" class="homeArchiveResult" aria-live="polite"></div></section>
-          ${homeCastConnections(latest)}
-        </div>
-      </div>
+      <div class="homeActivity">${homeMetrics(today)}${homeAttendanceChart(today)}</div>
       ${recentSeenTable(latestRows,history.state?.cueHome?.recentCount)}
       <div class="homeActivity homeAnniversaries">${onThisSection}${onThisWeekSection}</div>
     </div>${diaryArchivePanel(years)}${ranking}`);
-  wireArchivePick(today);
-  tintHomeTicket();
 }
 function diaryHref(changes={}){const params=new URLSearchParams({q:state.q||'',year:state.year||'all',month:state.month||'all',type:state.type||'all',layout:state.layout||'list',companion:state.companion||'all',date:state.date||'',limit:state.limit||'240',...(state.weekStart?{weekStart:state.weekStart}:{}),...changes});
  if(params.get('layout')==='calendar'&&state.calendarMonth){
@@ -4818,4 +5070,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=501fd549"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=87ddba03"></body></html>
