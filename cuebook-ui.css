@@ -865,38 +865,38 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   }
 
   /* Masthead */
-  html.cueFrame body[data-view="home"] > .cueMast {
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) > .cueMast {
     background:var(--night)!important; border-color:#ffffff1f;
   }
-  body[data-view="home"] .cueMastInner {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMastInner {
     display:flex; align-items:center; gap:clamp(22px,3.1vw,52px); min-height:66px; font-family:var(--cue-font); padding:0;
   }
-  body[data-view="home"] .cueMastBrand b { font:400 30px/1 var(--display); letter-spacing:-1px; }
-  body[data-view="home"] .cueMastBrand img { width:38px; height:38px; }
-  body[data-view="home"] .cueHomeLinks { display:flex; gap:clamp(18px,2.1vw,34px); align-self:stretch; }
-  body[data-view="home"] .cueHomeLinks a {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMastBrand b { font:400 30px/1 var(--display); letter-spacing:-1px; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMastBrand img { width:38px; height:38px; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks { display:flex; gap:clamp(18px,2.1vw,34px); align-self:stretch; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks a {
     position:relative; display:flex; align-items:center; color:#e1e1ec!important;
     font-size:14px; font-weight:550; text-decoration:none;
   }
-  body[data-view="home"] .cueHomeLinks a:is([aria-current],:hover) { color:var(--gold)!important; }
-  body[data-view="home"] .cueHomeLinks a[aria-current]::after {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks a:is([aria-current],:hover) { color:var(--gold)!important; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueHomeLinks a[aria-current]::after {
     content:''; position:absolute; height:3px; bottom:0; inset-inline:0; background:var(--gold);
   }
-  html.cueFrame body[data-view="home"] .cueMast #globalSearch {
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #globalSearch {
     margin-left:auto; width:min(25vw,325px); background:#ffffff0c!important;
     border:1px solid #ffffff36; border-radius:30px; flex-direction:row-reverse;
   }
-  html.cueFrame body[data-view="home"] .cueMast #topQ {
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #topQ {
     font:450 14px/1.2 var(--cue-font); background:none!important; height:38px; min-height:38px;
     color:white!important; padding:0 15px 0 0; color-scheme:dark;
   }
-  body[data-view="home"] .cueMast #topQ::placeholder { color:#cecdda; }
-  html.cueFrame body[data-view="home"] .cueMast button {
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #topQ::placeholder { color:#cecdda; }
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast button {
     background:none!important; color:white!important; font:550 14px/1 var(--cue-font);
     min-height:38px; min-width:40px; border:0; padding:0;
   }
-  html.cueFrame body[data-view="home"] .cueMast :focus-visible { outline-color:var(--gold)!important; }
-  body[data-view="home"] .cueMast #globalSearch svg { width:17px; color:#dedde7; }
+  html.cueFrame body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast :focus-visible { outline-color:var(--gold)!important; }
+  body:is([data-view="home"],[data-view="show"],[data-view="shows"]) .cueMast #globalSearch svg { width:17px; color:#dedde7; }
 
   /* The featured visit */
   #app .homeFeature {
@@ -1128,31 +1128,18 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   #app .homeRight .attendanceWeeksPanel { border-top-color:var(--rule); }
   #app .homeRight .attendanceWeeksPanel a { color:var(--rose); }
 
-  /* From the archive and anniversaries */
-  #app .homeArchivePick {
-    margin:26px 0; border-radius:14px; background:linear-gradient(105deg,#f5e0df,#faede3);
-    padding:17px 22px 21px;
-  }
-  body #app .homeArchivePick .homePanelHead h2 { font-size:24px!important; }
+  /* Anniversaries */
+  #app .homeRight .homeMemories { margin-top:30px; }
   #app .homePanelHead button { display:flex; gap:6px; align-items:center; }
-  #app .homeArchiveVisit, #app .memoryVisit {
-    display:grid; grid-template-columns:30% minmax(0,1fr); gap:18px; align-items:center;
-    color:var(--ink); text-decoration:none;
-  }
-  body #app .homeArchiveVisit>.showArtwork {
-    width:100%!important; aspect-ratio:1.57; height:auto!important; border-radius:6px!important;
-    box-shadow:0 3px 8px #44111c22!important;
-  }
-  #app .homeArchiveVisit :is(strong,small,time), #app .memoryVisit :is(strong,small,time) {
+  #app .memoryVisit :is(strong,small,time) {
     display:block; text-wrap:pretty; overflow-wrap:anywhere; line-height:1.32;
   }
-  #app .homeArchiveVisit time { font-size:12px; font-weight:650; color:#8e314e; }
-  #app .homeArchiveVisit strong { font-size:18px; font-weight:750; letter-spacing:-.02em!important; margin:3px 0; }
-  #app .homeArchiveVisit small, #app .memoryVisit small { color:#615d6c; font-size:13px; }
+  #app .memoryVisit small { color:#615d6c; font-size:13px; }
   #app .homeMemories [role="group"] { display:flex; gap:4px; }
   #app .homeMemories .homePanelHead button { padding:5px 10px!important; border-radius:22px; font-size:12px!important; }
   #app .homeMemories .homePanelHead [aria-pressed="true"] { background:#ebe7df!important; color:var(--ink)!important; }
   #app .memoryVisit {
+    display:grid; align-items:center; color:var(--ink); text-decoration:none;
     grid-template-columns:60px 1fr 20px; gap:14px; border-top:1px solid var(--rule); padding:10px 0;
   }
   #app .memoryVisit[hidden] { display:none; }
@@ -1199,3 +1186,437 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     #app .homeRight .attendanceMonths { gap:3px; }
   }
 }
+
+/* Shows and production profiles */
+html.cueFrame body:is([data-view="shows"],[data-view="show"]) {
+  --ink:#161d33; --muted:#626576; --rose:#a22e51; --gold:#ffcd94; --rule:#e2dfdb;
+  --paper:#fcfbf8; --night:#111629; --width:min(1180px,92vw);
+  --display:'Cuebook Serif',Georgia,serif; --cue-font:'Cuebook Sans',Arial,sans-serif;
+  background:var(--paper)!important;
+}
+html.cueFrame body:is([data-view="shows"],[data-view="show"]) #app.wrap {
+  margin:0!important; max-width:none!important; width:100%!important; padding:0 0 44px!important;
+  background:none!important; color:var(--ink); font:14px/1.4 var(--cue-font)!important;
+}
+body:is([data-view="shows"],[data-view="show"]) .cueMastInner,
+#app .billWidth {width:var(--width); max-width:none; margin:auto;}
+#app .billWidth .homeIcon, #app .billFind svg, #app .billLayouts svg {
+  width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; flex:none;
+}
+#app .billWidth :focus-visible {outline:2px solid var(--rose)!important;outline-offset:2px}
+#app .playbillBanner .billWidth :focus-visible {outline-color:var(--gold)!important}
+#app .billWidth [hidden]{display:none!important}
+#app .playbillBanner {
+  --accent:var(--spot,#c45684);
+  background:radial-gradient(ellipse 37% 175% at 76% 77%,color-mix(in srgb,var(--accent) 55%,#211a3900),transparent 92%),
+    linear-gradient(110deg,var(--night) 4%,#1d1e38 52%,color-mix(in srgb,var(--accent) 14%,#201b35));
+  position:relative; isolation:isolate; overflow:hidden;
+}
+#app .playbillBanner:before {
+  position:absolute; inset:0; content:''; pointer-events:none; z-index:-1;
+  background:linear-gradient(119deg,transparent 50%,#fff2ea08 50.1%,transparent 62%),
+  linear-gradient(65deg,transparent 66%,#fff1b509 72%,transparent 72.1%),
+  linear-gradient(108deg,transparent 85%,#f9bfde0c 89%,transparent 89.15%);
+}
+#app .billInner {display:grid; grid-template-columns:minmax(0,1fr) 36%;align-items:center;gap:2%;padding-block:24px}
+#app .billInfo {min-width:0}
+#app .billInfo .allTitles {display:inline-flex;gap:5px;align-items:center;text-decoration:none;color:var(--gold);font:700 12px/1.4 var(--cue-font);text-transform:uppercase;letter-spacing:.12em!important}
+#app .billInfo .allTitles svg{height:14px;width:14px;margin-left:-2px;stroke-width:2.3}
+#app .billInfo .allTitles:hover {text-decoration:underline;text-underline-offset:4px}
+html.cueFrame body #app .playbillBanner h1 {
+  color:#fff9ef!important;font:400 clamp(52px,5.2vw,76px)/1.03 var(--display)!important;
+  text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.035em!important;margin:9px 0 17px!important;
+}
+html.cueFrame body #app .playbillBanner h1.medium {font-size:clamp(40px,4.2vw,60px)!important}
+html.cueFrame body #app .playbillBanner h1.wide {font-size:clamp(32px,3.3vw,47px)!important}
+#app .billFacts {display:flex;align-items:center;flex-wrap:wrap;gap:8px 0;color:#e4e3ee;font-size:15px}
+#app .billFacts span {display:flex;align-items:baseline;gap:5px;line-height:1.1}
+#app .billFacts span+span {margin-left:17px;padding-left:17px;border-left:1px solid #ffffff4a}
+#app .billFacts b {color:var(--gold);font-size:18px;font-weight:700}
+#app .billArt {margin:auto;display:grid;grid-template-columns:minmax(12px,1fr) 75% minmax(12px,1fr);align-items:center;gap:14px;width:100%;max-width:408px}
+#app .billArt i {position:relative;height:1px;background:#ffda9e99;margin:0 3px}
+#app .billArt i::after {content:'';width:13px;height:18px;position:absolute;left:-5px;top:-9px;background:#ffd19a;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%)}
+#app .billArt i:last-child {transform:rotate(180deg)}
+body #app .billWidth .showArtwork {
+  position:relative;isolation:isolate;overflow:hidden;display:grid!important;place-items:center;
+  width:100%!important;height:auto!important;aspect-ratio:1.9;border-radius:6px!important;border:0!important;
+}
+body #app .billArt .showArtwork,#app .billMonogram {box-shadow:0 12px 32px #07081859,0 0 0 1px #ffd49899!important;border-radius:6px!important;}
+#app .billWidth .hasArtwork::before {content:'';position:absolute;inset:-14%;background:center / cover var(--art-image);filter:blur(13px) brightness(.7);z-index:0}
+body #app .billWidth .showArtwork img {height:100%!important;width:100%!important;object-fit:contain!important;background:none!important}
+#app .billMonogram {aspect-ratio:1.9;display:grid;place-items:center;background:repeating-linear-gradient(125deg,#18182f,#362043 15%,#211930 29%);outline:1px solid #fddbaa8a;outline-offset:-7px}
+#app .billMonogram span {font:400 clamp(44px,5.3vw,75px)/1 var(--display);color:var(--gold);letter-spacing:-.075em!important}
+#app .billBar {border-bottom:1px solid var(--rule);background:#f5f1ea}
+#app .billBar .billWidth {display:flex;align-items:center;justify-content:space-between;gap:20px}
+html.cueFrame body #app .billBar .showTabs {margin:0!important;gap:30px!important;border:0!important;flex-wrap:nowrap}
+html.cueFrame body #app .billBar .showTabs>a {
+  padding:0 2px!important;min-height:58px!important;font:650 15px/1 var(--cue-font)!important;
+  color:#53556a!important;letter-spacing:0!important;text-transform:none!important;border:0!important;
+  text-decoration:none;background:transparent!important;
+}
+html.cueFrame body #app .billBar .showTabs>a:is(:hover,[aria-current]) {color:var(--rose)!important}
+html.cueFrame #app .billBar .showProductionSelect {margin:0;min-width:0;max-width:46%;color:var(--muted);font:550 14px/1.3 var(--cue-font)}
+html.cueFrame #app .billWidth select,html.cueFrame #app .billWidth .billFind input {
+  font:550 14px/1.35 var(--cue-font)!important;min-height:38px!important;
+  background-color:#fff!important; border:1px solid #cfcbd0!important;border-radius:8px!important;
+  padding:7px 10px!important;max-width:100%; min-width:0; color:var(--ink)!important;
+}
+#app .billWidth select {cursor:pointer}
+#app .billBody {padding-top:30px;min-width:0}
+#app .billOverview,#app .oneNight {
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(32px,4vw,64px);align-items:start;
+}
+#app .billOverview>div {display:grid;gap:27px;min-width:0}
+#app .billOverview section {min-width:0}
+#app .billHead {display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 13px;min-height:34px}
+html.cueFrame body #app .billBody :is(.billHead,.sliderHead,.companyVisitHeading,.companySnapshot) h2 {
+  margin:0!important;font:400 27px/1.15 var(--display)!important;
+  letter-spacing:-.025em!important;text-transform:none!important;color:var(--ink)!important;
+}
+#app .billHead>a,#app .billBar .playbillLast,#app .ribbonKey a,#app .billStub>a,body #app .billWidth .inkAction {
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--rose)!important;font:650 14px/1.3 var(--cue-font)!important;
+}
+body #app .billWidth .inkAction {min-height:32px!important;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;padding:0!important}
+#app .billHead>a:hover,#app .billWidth :is(.inkAction,.playbillLast):hover,#app .billStub>a:hover,#app .ribbonKey a:hover {text-decoration:underline;text-underline-offset:3px}
+#app .billHead>span,#app .billResults {color:var(--muted);font-size:13px}
+#app .billYears {display:flex;gap:3px;border-bottom:1px solid var(--rule);padding:3px 0 12px;margin-bottom:14px}
+#app .billYears>* {flex:1 1 0;min-width:0;position:relative;height:96px;display:flex;align-items:center;flex-direction:column;justify-content:end;text-decoration:none;color:var(--ink);border-radius:5px}
+#app .billYears b {font-size:13px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+#app .billYears small {font-size:12px;color:#55576a;margin-top:5px;}
+#app .billYears i {min-height:2px;height:calc(var(--size)*.55);width:min(60%,35px);background:#394a6e;border-radius:4px 4px 1px 1px}
+#app .billYears span i {background:#dcd8d3}
+#app .billYears :last-child i,#app .billYears a:hover i {background:#b64765}
+#app .billYears a:is(:hover,:focus-visible) {background:#f1ede8}
+#app .billEnds {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#app .billEnds a {display:grid;gap:3px;align-content:start;text-decoration:none;color:var(--ink)}
+#app .billEnds a+a {border-left:1px solid var(--rule);padding-left:clamp(14px,2.2vw,38px)}
+#app .billEnds a span {display:flex;align-items:center;gap:5px;color:var(--rose);font:700 11px/1.3 var(--cue-font);text-transform:uppercase;letter-spacing:.1em!important}
+#app .billEnds .homeIcon {width:15px;height:15px}
+#app .billEnds time {font-size:17px;font-weight:700;letter-spacing:-.02em!important}
+#app .billEnds small,#app .billVisits small {font-size:13px;color:var(--muted);line-height:1.35}
+#app .billEnds a:hover time,#app .billVisits a:hover time,#app .billRanks a:hover span,#app .billCast a:hover {color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+#app :is(.billVisits,#billPeople,.billCast ul) {list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+#app :is(.billVisits,#billPeople,.billCast ul) li {margin:0;padding:0;border-top:1px solid var(--rule)}
+#app .billVisits a {
+  display:grid;grid-template-columns: minmax(104px,1.1fr) minmax(0,2.7fr) minmax(0,1.7fr) auto;
+  align-items:center;gap:10px 15px;min-height:67px;padding:11px 0;text-decoration:none;color:var(--ink);
+}
+#app .billVisits a div {display:grid;gap:3px;overflow-wrap:anywhere}
+#app .billVisits :is(time,strong) {font-size:15px;font-weight:650;line-height:1.25;letter-spacing:-.012em!important}
+#app .bvDate small {text-transform:capitalize}
+#app .bvNo {font-size:12px;color:#757381;font-variant-numeric:tabular-nums}
+#app .bvPrice {text-align:right}
+#app .billVisits small:empty,#app .billVisits strong:empty{display:none}
+#app .billVisits a:is(:hover,:focus-visible),#app .billRanks a:is(:hover,:focus-visible) {background:#f7f3ee}
+#app #billPeople a {display:grid;grid-template-columns:1fr 28% 32px;gap:12px;align-items:center;min-height:42px;padding:7px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+#app #billPeople a>i {height:5px;background:#efe7e7;border-radius:4px;overflow:hidden}
+#app #billPeople a i i {display:block;height:100%;background:#b64765;border-radius:4px}
+#app #billPeople b {font-variant-numeric:tabular-nums;text-align:right}
+/* One mark per recorded visit, scrub with a pointer or the arrow keys. */
+#app .billRibbon,#app .billStub {background:linear-gradient(115deg,#f6e4e3,#fbefe2);border-radius:15px;padding:19px 22px}
+#app .billRibbon .billHead {flex-wrap:nowrap;margin:0}
+html.cueFrame #app .billRibbon #billRole {max-width:48%;background-color:#fffcfaad!important;border-color:#d7bfc1!important}
+#app .ribbonCurrent {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:15px 0 9px;min-height:62px}
+body #app .ribbonCurrent button {display:grid;place-items:center;width:35px;height:35px;padding:0!important;color:var(--rose)!important;border:1px solid #c79da8!important;background:#fffaf855!important;border-radius:50%!important;cursor:pointer;box-shadow:none!important}
+body #app .ribbonCurrent button:is(:hover,:focus-visible):enabled {background:#fffaf8!important}
+body #app .ribbonCurrent button:disabled {opacity:.35;cursor:default}
+#app #ribbonNow {text-align:center;overflow-wrap:anywhere}
+#app #ribbonNow strong {display:block;font:400 24px/1.15 var(--display);letter-spacing:-.015em!important}
+#app #ribbonNow a {text-decoration:none;color:var(--ink)}
+#app #ribbonNow>a {color:#695360;font-size:13px;margin-top:4px;display:inline-block}
+#app #ribbonNow a:hover {text-decoration:underline;text-underline-offset:3px}
+#app #ribbonNow .homeIcon {width:14px;margin-left:2px}
+#app .billBadge {display:inline-block;vertical-align:middle;background:var(--cover-tint,#fff);color:var(--cover-ink,#553e4d);border-radius:5px;padding:3px 5px;white-space:nowrap;letter-spacing:0!important;font:700 12px/1 var(--cue-font);margin-left:6px}
+#app .ribbonTrack {position:relative;height:43px;display:flex;align-items:center}
+#app .ribbonTrack div {display:flex;width:100%;align-items:center;gap:min(.65%,3px);height:100%}
+#app .ribbonTrack div:has(i:nth-child(45)){gap:1px}
+#app .ribbonTrack i {position:relative;flex:1;height:20px;border-radius:2px;background:#45577a}
+#app .ribbonTrack .covered {background:#b0395a;height:27px}
+#app .ribbonTrack .unknown {background:#cfc4c3;height:10px}
+#app .ribbonTrack .isHere {height:34px}
+#app .ribbonTrack .isHere::after {position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);content:'';width:8px;height:5px;background:var(--ink);clip-path:polygon(0 100%,50% 0,100% 100%)}
+html.cueFrame body #app .ribbonTrack input {position:absolute;display:block;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0;padding:0!important;appearance:none;touch-action:pan-y}
+#app .ribbonTrack input::-webkit-slider-thumb {appearance:none;width:var(--step,1px);height:100%}
+#app .ribbonTrack input::-moz-range-thumb {width:var(--step,1px);height:100%}
+#app .ribbonTrack:focus-within {outline:2px solid var(--rose);outline-offset:2px}
+#app .ribbonKey {margin-top:10px;display:flex;gap:8px;justify-content:space-between;align-items:center;color:#584651}
+#app .ribbonKey a {white-space:nowrap;font-size:13px!important;gap:3px}
+#app #ribbonCount {display:flex;gap:3px 10px;flex-wrap:wrap;font-size:12px;font-weight:550}
+#app #ribbonCount :is(span,em)::before {content:'';display:inline-block;width:8px;height:8px;background:#b0395a;border-radius:2px;margin-right:5px}
+#app #ribbonCount em {font-style:normal}
+#app #ribbonCount em::before{background:#cfc4c3}
+#app .oneNight {grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+#app .billStub {padding:24px 26px;overflow-wrap:anywhere}
+#app .billStub .billHead {padding-bottom:15px;border-bottom:1px solid #dabfbc;margin-bottom:20px}
+#app .stubDate {font-size:15px;color:var(--rose);font-weight:650;text-transform:capitalize}
+#app .billStub>strong {font:400 27px/1.17 var(--display);display:block;margin:5px 0}
+#app .billStub>span {display:block;padding-bottom:18px;color:#584651}
+#app .stubLine {padding:10px 0;border-top:1px solid #dac7c3;display:flex;justify-content:space-between;gap:12px}
+#app .stubLine b {text-align:right}
+#app .billStub>a {margin-top:16px;font-size:15px!important}
+#app .billCast ul li {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:center;padding:10px 0;color:#5c5a6b;overflow-wrap:anywhere}
+#app .billCast strong {font-weight:650}
+#app .billCast a {color:var(--ink);text-decoration:none}
+#app .billFilters {display:flex;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap}
+#app .billFind {flex:1;position:relative;display:flex;align-items:center;min-width:170px}
+#app .billFind svg {position:absolute;left:12px;width:19px;height:19px;color:var(--muted)}
+html.cueFrame body #app .billWidth .billFind input {padding-left:38px!important;width:100%;box-shadow:none!important}
+#app .billBody .billHead .billFind {max-width:340px}
+#app .billFind input::placeholder {color:var(--muted)}
+#app .billResults {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+#app .billLayouts {display:flex;gap:3px}
+body #app .billLayouts button {display:grid;place-items:center;width:39px;height:38px;box-shadow:none!important;cursor:pointer;border:0!important;border-radius:7px!important;color:#514d61!important;background:#f2eee9!important;padding:0!important}
+body #app .billLayouts button[aria-pressed="true"] {background:#263452!important;color:white!important}
+#app .billLayouts svg {width:20px;height:20px}
+#app .libraryBody>.billFilters {margin-bottom:10px}
+#app .billFan {position:relative;height:132px;isolation:isolate;margin-right:20px}
+body #app .billFan a {display:block;position:absolute;right:0;top:23%;width:49%;transform:rotate(10deg);z-index:1;border-radius:6px;box-shadow:0 6px 20px #01031d66,0 0 0 1px #ffe8c7ad}
+body #app .billFan a:first-child {right:51%;transform:rotate(-10deg)}
+body #app .billFan a:nth-child(2) {right:25.5%;width:52%;top:9%;transform:none;z-index:2}
+body #app .billFan a:is(:hover,:focus-visible) {z-index:3;translate:0 -5px}
+#app .billLibrary.list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4vw}
+#app .billTitle {display:grid;align-items:center;text-decoration:none;color:var(--ink);min-width:0}
+#app .list .billTitle {grid-template-columns:106px minmax(0,1fr) auto;border-top:1px solid var(--rule);padding:11px 0;gap:17px}
+#app .billTitle strong {display:block;overflow-wrap:anywhere;font:650 17px/1.24 var(--cue-font);letter-spacing:-.015em!important}
+#app .billTitle small {display:block;margin-top:4px;color:var(--muted);font-size:13px}
+#app .billTitleCount {min-width:43px;color:var(--muted);font-size:12px;text-align:right}
+#app .billTitleCount b {display:block;font:400 24px/1.05 var(--display);color:var(--rose)}
+#app .billTitle:hover strong {color:var(--rose);text-decoration:underline;text-underline-offset:4px}
+#app .billLibrary.shelf {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:24px 20px}
+#app .shelf .billTitle {grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;align-content:start}
+#app .shelf .showArtwork {grid-column:1/-1}
+#app .shelf .billTitle strong {font-size:15px}
+#app .shelf .billTitle small {font-size:12px}
+body #app .billLibrary .textArtwork .artworkFallback {font:400 16px/1 var(--display)!important;overflow-wrap:anywhere;text-align:center}
+body #app .billLibrary.shelf .textArtwork .artworkFallback {font-size:23px!important}
+body #app .libraryBody #moreShows {margin:20px auto;display:flex;padding:10px 20px!important}
+body #app .billWidth .hasArtwork>img {position:absolute!important;inset:0;margin:0!important}
+body #app #ribbonNow strong a {font:inherit!important;letter-spacing:inherit!important}
+body #app .billWidth .billTitleCount b {font:400 23px/1 var(--display)!important}
+body #app .billWidth .billTitleCount {min-width:48px}
+#app .billFan {translate:0 -5px}
+#app .billTitle small {font-variant-numeric:tabular-nums}
+html.cueFrame body #app .billBody>:is(.showGridCard,.showRolesCard) {
+  border:0!important;box-shadow:none!important;background:transparent!important;margin:0 0 24px!important;padding:0!important;border-radius:0!important;
+}
+html.cueFrame body #app .billBody .showRolesCard {overflow:visible!important}
+html.cueFrame body #app .billBody .showGridCard>.sliderHead {margin:0 0 10px!important;display:flex;align-items:center;flex-wrap:wrap}
+html.cueFrame body #app .billBody :is(.gridExports summary,.companySnapshot>.link,.allShowRoles,.roleVisitLinks a,.rolePageLink,.companyVisitHeading a) {color:var(--rose)!important;font:650 14px/1.35 var(--cue-font)!important;text-underline-offset:4px;cursor:pointer}
+body #app .billBody .showRoleTable {font:15px/1.25 var(--cue-font);color:var(--ink);table-layout:auto}
+body #app .billBody .showRoleTable :is(th,td) {border-color:var(--rule)!important;padding:6px clamp(6px,1.3vw,19px);overflow-wrap:anywhere}
+body #app .billBody .showRoleTable thead th {font:650 13px/1.25 var(--cue-font)!important;color:#5f5a69;background:#f3efe9;padding-block:11px}
+body #app .billBody .showRoleTable .roleNumber {width:13%}
+body #app .billBody .showRoleTable .roleLeader {width:39%}
+body #app .billBody .showRoleTable :is(.roleToggle,a){color:var(--ink);font-weight:650;text-decoration:none}
+body #app .billBody .showRoleTable :is(.roleToggle:before,a:hover,.roleNumber .roleToggle,.roleToggle[aria-expanded=true]){color:var(--rose)}
+body #app .billBody .showRoleTable .roleSummaryRow:is(:hover,:focus-within,:has(>.roleNumber>.roleToggle[aria-expanded=true])){background:#f6efe9}
+body #app .billBody .showRoleTable .rolePanel {padding:6px 12px 8px 22px;background:#f8f5f0;border-left:3px solid #a33758}
+body #app .billBody .showRoleTable .roleRange {color:var(--muted)}
+body #app .billBody .showRoleTable .rolePanel .roleSummaryRow:hover {background:#f0e9e0}
+body #app .billBody .castGridWrap {border-color:#d9d7d5;border-radius:8px!important;max-height:72vh;scroll-padding:50px 0 0 172px}
+body #app .billBody .castGrid thead tr th {background:#252f4a!important;color:#fffdf8!important;font:650 13px/1.25 var(--cue-font)!important;text-transform:none!important;border-color:#444d63!important}
+body #app .billBody .castGrid thead tr th a {color:white!important;text-decoration:none;text-transform:none!important;font:inherit!important;letter-spacing:0!important}
+body #app .billBody .castGrid thead tr th a:hover {text-decoration:underline;text-underline-offset:3px;color:var(--gold)!important}
+body #app .billBody .castGrid tbody td {border-color:#e0deda!important}
+body #app .billBody .castGrid .castGridPerformance {background:#f6f2eb!important;text-align:left!important}
+body #app .billBody .castGrid .castGridPerformance a.link {font:650 12px/1.3 var(--cue-font)!important;color:var(--rose)!important;text-decoration:none}
+body #app .billBody .castGrid .castGridPerformance a.link:hover {text-decoration:underline}
+body #app .billBody .castGrid .castGridPerformance .note {font:450 12px/1.3 var(--cue-font)!important;color:#625d69!important}
+body #app .billBody .castGrid tbody tr:hover td:not(.castGridPerformance){background:#f9f6f2!important}
+body #app .billBody .showGridCard .tableControls {display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;font:550 14px/1.2 var(--cue-font);color:var(--muted)}
+body #app .billBody .tableControls .btn {color:var(--ink)!important;background:#f2eee9!important;font:650 14px/1 var(--cue-font)!important;border-color:#ded9d5!important;min-height:38px}
+body #app .billBody .tableControls .columnPicker {max-width:100%;flex-basis:100%}
+body #app .billBody .tableControls input {accent-color:var(--rose)}
+#app .billBody .tableControls #castHits:empty {display:none}
+body #app .billBody .statusLegend {border-color:var(--rule)!important;margin-block:6px 12px!important}
+body #app .billBody .statusLegend summary {font:600 13px/1.4 var(--cue-font)!important;color:var(--rose)!important}
+body #app .billBody>.card:not(.showGridCard,.showRolesCard){box-shadow:none!important;background:white!important;border:1px solid var(--rule)!important;border-radius:9px!important}
+body #app .billBody .companySnapshot #companySnapshot {width:min(100%,600px);max-width:100%!important;text-overflow:ellipsis}
+#app .billBody .companySnapshot>h2 {padding-bottom:14px}
+body #app .billBody .companySnapshot label {display:block}
+body #app .billBody .companySnapshot>.link {margin-left:10px}
+#app .billBody .companyViewSwitch a[aria-current] {background:var(--night)!important}
+#app .billBody #show-role-history .roleSummaryRow button {white-space:normal}
+@media(max-width:1119px) {
+  #app .billOverview {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:28px}
+  #app .billRibbon {padding:16px}
+  #app .billVisits a {gap:10px}
+  #app .billVisits :is(time,strong) {font-size:14px}
+  #app .billVisits small {font-size:12px}
+  #app .billArt {grid-template-columns:minmax(5px,1fr) 77% minmax(5px,1fr);gap:10px}
+  #app .billFacts span+span {margin-left:12px;padding-left:12px}
+  html.cueFrame body #app .billBody :is(.billHead,.sliderHead,.companyVisitHeading,.companySnapshot) h2 {font-size:24px!important}
+  #app .billFan {height:104px}
+  #app .ribbonKey {flex-wrap:wrap}
+}
+@media(max-width:959px) {
+  html.cueFrame body:is([data-view="shows"],[data-view="show"]) > .cueMast {background:var(--night)!important;border-bottom:1px solid #ffffff24}
+  html.cueFrame body:is([data-view="shows"],[data-view="show"]) .cueMastInner {padding-inline:0;width:94vw}
+  html.cueFrame body:is([data-view="shows"],[data-view="show"]) .cueMenuOpener {background:transparent!important;border-color:#ffffff50}
+  #app .billInner {grid-template-columns:minmax(0,1fr) 31%}
+  #app .billArt {display:block}
+  #app .billArt i {display:none}
+  #app .billFacts {font-size:13px}
+  #app .billFacts b {font-size:16px}
+  #app .billFacts span+span {margin-left:9px;padding-left:9px}
+  html.cueFrame body #app .billBar .showTabs {gap:19px!important}
+  #app .billOverview {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+  #app .billRibbon .billHead {gap:5px}
+  html.cueFrame body #app .billBody .billRibbon h2 {font-size:21px!important}
+  #app .billBody .ribbonKey {gap:5px}
+  #app .billOverview .billVisits a {grid-template-columns:110px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:start}
+  #app .billOverview .bvNo {grid-column:1;grid-row:2}
+  #app .billOverview .bvPrice {text-align:left}
+  #app .billYears.manyYears small {font-size:10px}
+  #app .billYears.manyYears b {font-size:11px}
+  #app .list .billTitle {grid-template-columns:79px minmax(0,1fr) auto;gap:10px}
+  #app .billTitle strong {font-size:15px}
+  #app .billTitle small {font-size:12px}
+  #app .billFan {height:76px}
+}
+@media(max-width:760px) {
+  html.cueFrame body:is([data-view="shows"],[data-view="show"]) {--width:93vw}
+  #app .billBody {padding-top:20px}
+  #app .billInner {grid-template-columns:minmax(0,1fr) 30%;gap:12px;padding:18px 0}
+  #app .billInfo {display:contents}
+  #app .billInfo .allTitles {grid-column:1;grid-row:1;font-size:11px}
+  #app .billArt {grid-row:1/3;grid-column:2}
+  #app .billFacts {grid-column:1/-1;grid-row:3;gap:5px 0;font-size:12px}
+  #app .billFacts span {gap:4px}
+  #app .billFacts b {font-size:14px}
+  #app .billFacts span+span {padding-left:8px;margin-left:8px}
+  #app .billMonogram span {font-size:30px}
+  html.cueFrame body #app .playbillBanner h1 {grid-column:1;grid-row:2;letter-spacing:-.03em!important;font-size:clamp(34px,9.6vw,45px)!important;margin:0!important}
+  html.cueFrame body #app .playbillBanner h1.medium {font-size:clamp(26px,6.25vw,36px)!important}
+  html.cueFrame body #app .playbillBanner h1.wide {font-size:clamp(21px,5.4vw,29px)!important}
+  #app .libraryBanner .billInner {grid-template-columns:1fr 45%;min-height:108px}
+  #app .libraryBanner .billFacts {grid-column:1;grid-row:2}
+  html.cueFrame body #app .libraryBanner h1 {grid-row:1}
+  #app .billFan {grid-column:2;grid-row:1 / 3;margin-right:5px;height:14vw;max-height:100px}
+  #app .billBar .billWidth {flex-wrap:wrap;gap:0}
+  html.cueFrame body #app .billBar .showTabs {width:100%;display:grid!important;grid-template-columns:repeat(4,1fr);gap:3px!important}
+  html.cueFrame body #app .billBar .showTabs>a {min-height:47px!important;padding:0 1px!important;font-size:14px!important}
+  #app .billBar .playbillLast {display:none}
+  html.cueFrame #app .billBar .showProductionSelect {width:100%;max-width:none;padding-block:7px;border-top:1px solid var(--rule);font-size:13px}
+  html.cueFrame #app .billBar .showProductionSelect select {flex:1;max-width:100%}
+  html.cueFrame #app .billWidth select,html.cueFrame #app .billWidth .billFind input {font-size:16px!important;min-height:42px!important}
+  #app .billOverview,#app .oneNight {display:flex;flex-direction:column;align-items:stretch;gap:24px}
+  #app .billOverview>div {display:contents}
+  #app .billTimeline {order:1}
+  #app .billRibbon {order:2}
+  #app .billRecent {order:3}
+  #app .billRanks {order:4}
+  #app .billYears {margin-bottom:11px;padding:0 0 9px}
+  #app .billYears>* {height:78px}
+  #app .billYears i {height:calc(var(--size)*.45)}
+  #app .billEnds a {gap:4px}
+  #app .billEnds time {font-size:15px}
+  #app .billEnds small {font-size:12px}
+  #app .billEnds a span {font-size:10px}
+  #app .billHead {margin-bottom:9px;min-height:28px}
+  html.cueFrame body #app .billBody :is(.billHead,.sliderHead,.companyVisitHeading,.companySnapshot) h2 {font-size:23px!important}
+  #app .billHead>a,body #app .billWidth .inkAction {font-size:13px!important}
+  #app .ribbonCurrent {margin:12px 0 0;min-height:55px}
+  body #app .ribbonCurrent button {height:40px;width:40px}
+  #app .ribbonKey {margin-top:8px}
+  #app #ribbonNow strong {font-size:22px}
+  #app #ribbonCount {font-size:12px}
+  #app .billVisits a,#app .billOverview .billVisits a {grid-template-columns:99px minmax(0,1fr);row-gap:5px;column-gap:10px;align-items:start}
+  #app .bvNo {grid-column:1;grid-row:2}
+  #app .bvPrice {text-align:left}
+  #app .bvPrice strong {font-size:13px}
+  #app #billPeople a {min-height:44px}
+  #app .billStub {padding:17px 19px}
+  #app .billStub .billHead {margin-bottom:12px;padding-bottom:12px}
+  #app .billStub>strong {font-size:23px}
+  #app .billCast ul li {font-size:13px}
+  #app .billFilters {gap:8px}
+  #app .billFilters .billFind,#app .showRolesCard .billHead .billFind {flex-basis:100%;max-width:none}
+  #app .billFilters select {flex:1;width:0}
+  #app .billLibrary.list {grid-template-columns:1fr}
+  #app .billLibrary.shelf {grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:19px 14px}
+  #app .shelf .billTitle {gap:8px}
+  #app .billTitleCount {min-width:30px!important;font-size:11px}
+  #app .shelf .billTitleCount b {font-size:19px!important}
+  #app .shelf .billTitle strong {font-size:14px}
+  #app .shelf .billTitle small {font-size:11px}
+  #app .billLayouts button {height:42px!important}
+  body #app .billBody .showRoleTable {font-size:13px}
+  body #app .billBody .showRoleTable :is(td,th) {padding:4px 5px}
+  body #app .billBody .showRoleTable thead th {font-size:12px!important}
+  body #app .billBody .showRoleTable .rolePanel {padding:4px 0 6px 6px}
+  body #app .billBody .showRoleTable .roleToggle {min-height:36px}
+  #app .showGridCard .tableControls .billFind {flex-basis:100%}
+  body #app .billBody .showGridCard .tableControls {gap:7px}
+  #app .showGridCard .tableControls select {max-width:49%!important}
+  body #app .billBody .castGridWrap {scroll-padding-left:115px}
+  body #app .billBody .companySnapshot>.link {margin-left:0}
+}
+@media(max-width:425px) {
+  #app .billFacts {font-size:11px;justify-content:space-between}
+  #app .billFacts b {font-size:13px}
+  #app .billFacts span+span {margin-left:0;padding-left:0;border:0}
+  #app .billFacts span {gap:3px}
+  #app .billYears.manyYears {gap:1px}
+  #app .billYears.manyYears small {font-size:9px}
+  #app .billYears.manyYears b {font-size:10px}
+  #app .billBody .libraryBanner .billFacts {gap:7px}
+  #app .billLayouts {gap:2px}
+  body #app .billLayouts button {width:33px}
+  html.cueFrame body #app .libraryBody .billFilters select {padding-inline:4px!important;font-size:14px!important}
+  #app .billHead {gap:5px}
+}
+@media(max-width:359px) {
+  #app .billFacts {font-size:10.5px}
+  #app .billFacts b {font-size:12px}
+  #app .billFacts span {gap:2px}
+  #app .billWidth .billFacts span:nth-child(4) {max-width:100%}
+  #app .billRibbon {padding:12px}
+  #app .billRibbon #billRole {max-width:42%!important}
+  #app .ribbonKey {flex-wrap:wrap}
+  #app .billVisits a,#app .billOverview .billVisits a {grid-template-columns:90px minmax(0,1fr)}
+  html.cueFrame body #app .billBody .billHead h2 {font-size:21px!important}
+}
+#app .billCast h3 {
+  margin:15px 0 0!important;padding:8px 12px!important;background:#f2eee8!important;color:#5f5060!important;
+  text-transform:uppercase!important;letter-spacing:.1em!important;font:700 11px/1.35 var(--cue-font)!important;
+}
+#app .billCast .billHead+h3 {margin-top:0!important}
+#app .billBody .billCast ul li {min-height:36px;padding:6px 10px}
+#app .billBody .billCast ul li a {display:inline-block;padding-block:2px}
+#app #ribbonCount {align-items:center;gap:4px 6px}
+#app #ribbonCount span:before {content:none}
+#app #ribbonCount span {margin-right:3px}
+body #app .billRibbon #ribbonCount button {
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;
+  border-radius:5px!important;border:1px solid #67495438!important;background:#fffaf99c!important;
+  font:700 12px/1 var(--cue-font)!important;color:#34384d!important;box-shadow:none!important;
+  padding:5px 7px!important;min-height:26px;
+}
+body #app .billRibbon #ribbonCount button:is(:hover,:focus-visible) {background:#fff!important;text-decoration:underline;text-underline-offset:3px}
+#app .ribbonTrack .covered,#app #ribbonCount button::before {background:var(--mark,#a53758)}
+#app #ribbonCount button::before {content:'';width:8px;height:8px;border-radius:2px}
+#app .billRibbon .coverStatus-standby {--mark:#8956a5}
+#app .billRibbon .coverStatus-understudy {--mark:#0c7d72}
+#app .billRibbon .coverStatus-alternate {--mark:#b57412}
+#app .billRibbon .coverStatus-swing {--mark:#157ab0}
+#app .billRibbon .coverStatus-temporary {--mark:#b84d3a}
+#app .billRibbon .ribbonKey {margin-top:8px;flex-wrap:wrap}
+#app .billRibbon .ribbonCurrent {margin-top:12px}
+#app .billRibbon {padding-bottom:16px}
+#app .billRibbon .ribbonTrack i.isHere {height:34px}
+#app .billRibbon #ribbonNow .spotIndex {font-variant-numeric:tabular-nums}
+@media(max-width:760px) {
+  #app .billBody .billCast ul li {min-height:38px;padding:6px 4px}
+  #app .billRibbon #ribbonNow .spotIndex {display:none}
+  body #app .billRibbon #ribbonCount button {min-height:32px}
+}
+body #app .billBody .tableControls .columnPicker:not([hidden]) {
+  position:static!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
+  width:100%;min-width:0;box-sizing:border-box;box-shadow:none;border-color:var(--rule);background:#f6f2ed;
+}
+body #app .billBody .tableControls .columnPicker label {min-height:36px!important;font-size:13px;overflow-wrap:anywhere;cursor:pointer}
+#app .billBody .gridExports p {font:500 13px/1.3 var(--cue-font);color:var(--muted)}

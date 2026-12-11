@@ -1450,7 +1450,7 @@ body{background:radial-gradient(circle at 9% -8%,rgba(211,166,75,.18),transparen
 <style>.atlasWrap{max-width:1240px;margin:auto}.atlasHero{padding:32px 4px 26px}.atlasHero h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.06;letter-spacing:-1.6px;max-width:800px;margin:12px 0}.atlasHero p{color:#586864}.atlasFacts{display:flex;gap:35px;margin:24px 0}.atlasFacts>b{font-size:30px;font-variant-numeric:tabular-nums}.atlasFacts small{display:block;font:12px system-ui;color:#63716e;letter-spacing:.06em;text-transform:uppercase;margin-top:5px}.atlasLayout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}.atlasMap{background:#e7efec;border:1px solid #c8d6d1;border-radius:18px;padding:16px}.atlasMap svg{width:100%;height:auto}.atlasMap path{fill:#d0dfd9;stroke:#acbfb7;stroke-width:1.5}.atlasMap text{font:10px system-ui;letter-spacing:2px;fill:#5d7770}.atlasMap circle{fill:#bb923f;stroke:white;stroke-width:2;opacity:.85}.atlasMap circle:hover,.atlasMap .atlasSelected{fill:#164b43;stroke:#e9bd61;stroke-width:3;opacity:1}.atlasMap p{font-size:12px;color:#4e655e}.atlasCities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.atlasCity,.atlasVenue{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit;border-bottom:1px solid #dbe3df}.atlasCity{border:1px solid #dbe3df;border-radius:10px;background:#fff}.atlasCity.selected{background:#173f38;color:#fff;border-color:#173f38}.atlasCity small,.atlasVenue small,.atlasVenueRow small{display:block;font-size:12px;opacity:.7;margin-top:4px}.atlasCity>b{font-size:24px;font-variant-numeric:tabular-nums}.atlasDetail{position:sticky;top:15px}.atlasDetail h2{font-family:Georgia,serif;font-size:30px;margin:10px 0}.atlasDetail details{margin-top:20px}.atlasVenueTable{font-size:14px}.atlasVenueRow{display:grid;grid-template-columns:46px minmax(0,1fr) 65px 60px;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #dde4e0;text-decoration:none;color:inherit}.atlasVenueRow>span:nth-child(2){position:relative;padding-bottom:9px}.atlasVenueRow i{position:absolute;bottom:0;left:0;height:3px;background:#b9954b;border-radius:2px}.atlasTableHead{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#68766f}.atlasRank{color:#85918c}.atlasVenueRow:hover{background:#edf2ef}.atlasHero select{padding:8px;border:1px solid #bdcbc4;border-radius:8px;background:white}.card{border-radius:14px}.cueNav a{border-radius:8px}.homeLatestFeature{box-shadow:0 10px 30px #173f3810}.homeNowStats>div{border-radius:12px}.atlasVenueRow strong{font-variant-numeric:tabular-nums;font-size:19px}@media(max-width:760px){.atlasLayout{grid-template-columns:1fr}.atlasDetail{position:static}.atlasCities{grid-template-columns:1fr 1fr}.atlasHero{padding-top:20px}.atlasVenueRow{grid-template-columns:30px minmax(0,1fr) 40px 40px;gap:8px;font-size:12px}.atlasFacts{gap:25px}.atlasCity{padding:10px}.atlasCity>b{font-size:20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body>
-<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=84851cbd"></script>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=f8ab744a"></script>
 <div id="app" role="main" class="loading"><img class="loadingLogo" src="cuebook-logo.png" alt=""><b>Cuebook</b><p>Loading split Cuebook data…</p></div>
 <script id="cue-preboot">
 (function(){
@@ -1849,7 +1849,7 @@ function perfLink(id,label){return link('#perf-'+id,label,'linkBtn');}
 
 let lastRenderedHash='',lastDiaryHash='';
 const diaryScrollPositions=new Map();
-const homeReturnLinks='.editionTicket, .homeRecentRow, .attendanceMonthLink, #attendance-weeks a, .homeArchiveVisit, .featureLink, .memoryVisit, .homeMonths a';
+const homeReturnLinks='.editionTicket, .homeRecentRow, .attendanceMonthLink, #attendance-weeks a, .featureLink, .memoryVisit, .homeMonths a';
 let historyScroll=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',event=>{historyScroll=event.state?.cueY??null;});
@@ -2117,7 +2117,6 @@ function homeIcon(name) {
     ticket: 'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v14',
     shows: 'M3 21h18M5 18V9m5 9V9m4 9V9m5 9V9M2 7l10-5 10 5Z',
     city: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
-    shuffle: 'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5m4-5C16 7 17 6 19 6h2m-3-3 3 3-3 3'
   };
   return `<svg class="homeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
@@ -2180,8 +2179,7 @@ function mountHomeArt(root) {
 }
 
 // Pull the ticket's spotlight colour from the artwork, including portrait posters.
-function lightFeaturedVisit() {
-  const stage = app.querySelector('.homeFeature');
+function lightFeaturedVisit(stage=app.querySelector('.homeFeature')) {
   if (!stage) return;
   stage.style.removeProperty('--spot');
   const image = stage.querySelector('img');
@@ -2281,35 +2279,6 @@ function wireFeature(index) {
     event.preventDefault();
     select(index + (event.key==='ArrowLeft' ? 1 : -1));
   });
-}
-
-function archiveVisit(p) {
-  return `<a class="homeArchiveVisit" href="#perf-${p.id}">
-    ${artworkHtml(p.showId,perfTitle(p))}
-    <span><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>
-    <strong>${esc(perfTitle(p))}</strong><small>${esc(venueName(p.venueId))}</small></span>
-  </a>`;
-}
-
-function archivePick(visits,index) {
-  if (!visits.length) return '';
-  return `<section class="homeArchivePick">
-    <div class="homePanelHead"><h2>From the archive</h2>
-    ${visits.length>1 ? `<button type="button" aria-controls="home-archive-result">${homeIcon('shuffle')} Shuffle visit</button>` : ''}</div>
-    <div id="home-archive-result" aria-live="polite">${archiveVisit(visits[index])}</div>
-  </section>`;
-}
-
-function wireArchivePick(visits,index) {
-  const button = app.querySelector('.homeArchivePick button');
-  if (!button) return;
-  const output = document.getElementById('home-archive-result');
-  button.onclick = () => {
-    index = (index+1+Math.floor(Math.random()*(visits.length-1)))%visits.length;
-    rememberHome({archiveId:visits[index].id});
-    output.innerHTML = archiveVisit(visits[index]);
-    mountHomeArt(output);
-  };
 }
 
 function homeMetrics(today) {
@@ -2538,9 +2507,6 @@ function homeYearLinks(year) {
 function desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking}) {
   const saved = history.state?.cueHome;
   const featureIndex = Math.max(0,latestRows.findIndex(p=>p.id===saved?.featureId));
-  const archive = latestRows.filter(p=>atlasActive(p) && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && Number(yearOf(p))<today.getFullYear());
-  let pick = archive.findIndex(p=>p.id===saved?.archiveId);
-  if (pick<0 && archive.length) pick = Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%archive.length;
   shell(`<h1 class="sr">Home</h1>
     ${homeFeature(featureIndex)}
     <div class="homeTotals">${homeMetrics(today)}</div>
@@ -2549,7 +2515,6 @@ function desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking}) {
         ${recentSeenTable(latestRows,saved?.recentCount)}
         <div class="homeRight">
           ${homeAttendanceChart(today)}
-          ${archivePick(archive,pick)}
           ${homeMemories(onThis,onThisWeek,today)}
         </div>
       </div>
@@ -2557,7 +2522,6 @@ function desktopDiary({today,years,latestRows,onThis,onThisWeek,ranking}) {
     </div>`);
   mountHomeArt(app);
   wireFeature(featureIndex);
-  wireArchivePick(archive,pick);
   wireHomeMemories();
   const year = app.querySelector('.homeYearBrowser select');
   if (year) year.onchange = () => {
@@ -2669,16 +2633,6 @@ function entityGroupedCreditRows(eid){let links=(entityLinksByEntity.get(eid)||[
 function groupedCreditFamilies(eid){let groups=creditGroupsForLinks(nonCastEntityCreditLinks(eid));let by=new Map([['Creative',new Map()],['Production',new Map()]]);groups.forEach(g=>{let fam=g.family||'Production';if(!by.has(fam))by.set(fam,new Map());let m=by.get(fam),key=g.label;if(!m.has(key))m.set(key,[]);m.get(key).push(g)});return by;}
 function creditFamiliesHtml(eid){let by=groupedCreditFamilies(eid);return ['Creative','Production'].map(fam=>{let groups=[...(by.get(fam)||new Map()).entries()].sort((a,b)=>creditOrderValue(a[0])-creditOrderValue(b[0])||a[0].localeCompare(b[0]));if(!groups.length)return'';return `<div class="creditFamily"><h3>${fam}</h3>${groups.map(([label,items])=>{let prods=new Set(items.map(x=>x.productionKey)).size,perfs=new Set(items.flatMap(x=>x.rows.map(r=>idNum(r.performanceId)))).size;let rows=items.slice().sort((a,b)=>String(b.latest||'').localeCompare(String(a.latest||''))||a.production.localeCompare(b.production)).map(g=>{let latest=g.rows.slice().sort((a,b)=>String(performanceById(b.performanceId)?.date||'').localeCompare(String(performanceById(a.performanceId)?.date||'')))[0],raws=[...g.rawLabels].filter(x=>norm(x)!==norm(label)),collab=creditCollaboratorText(g.rows,eid);return `<div class="creditProductionRow"><div><a href="#perf-${latest.performanceId}">${esc(g.production)}</a><div class="entityTrailDetail">${esc(creditDateSpan(g.rows))}${collab?` · ${esc(collab)}`:''}</div>${raws.length?`<div class="creditSourceLabels">Source wording: ${esc(raws.join(' · '))}</div>`:''}</div><span class="creditPerfCount">${esc(num(new Set(g.rows.map(r=>r.performanceId)).size))} perf.</span></div>`}).join('');return `<details class="creditAccordion"><summary><span>${esc(label)}</span><span class="creditAccordionCount">${esc(num(prods))} production${prods===1?'':'s'} · ${esc(num(perfs))} performance${perfs===1?'':'s'}</span></summary><div class="creditAccordionBody">${rows}</div></details>`}).join('')}</div>`}).join('');}
 function entityView(eid){eid=String(eid||state.eid||'');let e=E.get(eid);if(!e)return notFound();if(e.entityType==='person'){let pid=personIdFromEntityId(eid);if(pid)return personView(pid);}let links=(entityLinksByEntity.get(eid)||[]).filter(l=>l.performanceId&&performanceById(l.performanceId));let perfIds=new Set(links.map(l=>idNum(l.performanceId)).filter(Boolean));let showIds=new Set([...perfIds].map(pid=>performanceById(pid)?.showId).filter(Boolean).map(idNum));let families=groupedCreditFamilies(eid),creditGroups=[...families.values()].reduce((n,m)=>n+m.size,0);let facts=`<section class="card compactTop entityPageMeta"><div class="dbMicro"><span>ID ${esc(eid)}</span><span>${esc(e.status||'active')}</span></div><div class="factsPanel"><div class="fact"><b>Entity Type</b><span>${esc(e.entityType||'')}</span></div><div class="fact"><b>Credit Groups</b><span>${esc(num(creditGroups))}</span></div><div class="fact"><b>Source Rows</b><span>${esc(num(links.length))}</span></div><div class="fact"><b>Shows</b><span>${esc(num(showIds.size))}</span></div></div></section>`;shell(`${hero(entityName(eid),`${esc(e.entityType||'entity')} · normalized credit trail.`,true)}${facts}<div class="programActions"><a class="btn secondary" href="#entities">All Entities</a></div><section class="grid twoCol"><div class="card"><h2>Creative / Production Credits</h2>${creditFamiliesHtml(eid)||'<div class="empty">No linked credits.</div>'}</div><div class="card"><h2>Official Entity Data</h2><div class="kv"><b>Entity ID</b><span class="mono">${esc(eid)}</span><b>Type</b><span>${esc(e.entityType||'')}</span><b>Status</b><span>${esc(e.status||'')}</span></div>${e.aliases?.length?`<div class="divider"></div><div class="chips">${e.aliases.map(a=>`<span class="pill">${esc(a)}</span>`).join('')}</div>`:''}</div></section>`)}
-function showsView(){
-  let q=norm(state.q);
-  let list=shows.slice().filter(s=>!q||norm(s.title||s.name).includes(q)).sort((a,b)=>{
-    let ca=(showPerfs.get(idNum(a.id))||[]).length,cb=(showPerfs.get(idNum(b.id))||[]).length;
-    return cb-ca||String(a.title||a.name||'').localeCompare(String(b.title||b.name||''));
-  });
-  shell(`${hero('Shows',`${num(list.length)} shows · sorted by times seen.`,'small')}<section class="card"><form class="toolbar" id="listFilter"><input name="q" placeholder="Filter shows" value="${esc(state.q||'')}"><button class="btn">Filter</button><a class="btn secondary" href="#shows">Reset</a></form>${simpleRows(list,s=>s.title||s.name,s=>`${(showPerfs.get(idNum(s.id))||[]).length} performances`,'show')}</section>`);
-  $('#listFilter').onsubmit=e=>{e.preventDefault();go('#shows?'+new URLSearchParams({q:new FormData(e.target).get('q')||''}).toString())};
-}
-
 function roleView(id){id=raw.meta?.roleRedirects?.[String(id)]||id;let role=R.get(idNum(id));if(!role)return notFound();let rows=(roleApps.get(idNum(id))||[]).map(a=>({a,perf:performanceById(a.performanceId)})).filter(x=>x.perf).sort((a,b)=>comparePerformancesChronological(b.perf,a.perf));let byPerson=new Map();rows.forEach(x=>{let pid=idNum(x.a.personId);if(!byPerson.has(pid))byPerson.set(pid,{pid,count:0,latest:x.perf});let g=byPerson.get(pid);g.count++;if(String(x.perf.date)>String(g.latest.date))g.latest=x.perf;});let peopleRows=[...byPerson.values()].sort((a,b)=>b.count-a.count||personName(a.pid).localeCompare(personName(b.pid)));let show=role.showId?S.get(idNum(role.showId)):null;let sub=[show?show.title||show.name:'',`${num(rows.length)} recorded appearance${rows.length===1?'':'s'}`,`${num(peopleRows.length)} performer${peopleRows.length===1?'':'s'}`].filter(Boolean).join(' · ');shell(`${hero(role.name||'Role',sub,'small')}<div class="programActions">${show?`<a class="btn secondary" href="#show-${show.id}">${esc(show.title||show.name)}</a>`:''}<a class="btn secondary" href="#roles">All Roles</a></div><div class="twoPane"><main><section class="card"><h2>Performers</h2>${peopleRows.length?peopleRows.map(r=>`<a class="row" href="#person-${r.pid}"><div><div class="rowTitle">${esc(personName(r.pid))}</div><div class="rowMeta">${esc(num(r.count))} appearance${r.count===1?'':'s'} · latest ${esc(fmtDate(r.latest.date))}</div></div><span class="btn secondary">Open</span></a>`).join(''):'<div class="empty">No linked performers.</div>'}</section></main><aside><section class="card"><h2>Performance History</h2>${rows.length?rows.map(x=>perfRow(x.perf)).join(''):'<div class="empty">No linked performances.</div>'}</section></aside></div>`)}
 function venueView(id){
   let venue=V.get(idNum(id));
@@ -3044,7 +2998,7 @@ function castGrid(showId,ps){
 }
 
 function castGridRows(showId,ps){let model=castGridExportModel(showId,ps);let rows=[['Performance','Date','Time','Venue',...model.roles]];model.rows.forEach(r=>{let p=r.performance,vals=r.cells.map(c=>c.items.map(it=>{let t=personName(it.app.personId)+(it.app.coverType?` (${labelCover(it.app.coverType)})`:'');if(it.qualifier)t+=` — ${it.qualifier}`;return t;}).join(' / '));rows.push([perfTitle(p),p.date||'',p.time||'',venueName(p.venueId)||'',...vals]);});return rows;}
-function downloadCastGridCSV(showId){let ps=(showPerfs.get(idNum(showId))||[]).slice();let s=S.get(idNum(showId));let rows=castGridRows(showId,ps);let csv=rows.map(r=>r.map(csvCell).join(',')).join('\n');downloadTextFile(safeFileName(`${s?.title||s?.name||'show'}-cast-grid`)+'.csv',csv,'text/csv');}
+window.downloadCastGridCSV=function(showId){let ps=(showPerfs.get(idNum(showId))||[]).slice();let s=S.get(idNum(showId));let rows=castGridRows(showId,ps);let csv=rows.map(r=>r.map(csvCell).join(',')).join('\n');downloadTextFile(safeFileName(`${s?.title||s?.name||'show'}-cast-grid`)+'.csv',csv,'text/csv');};
 
 function specialAppearancesSection(id){let pid=idNum(id);let rows=specialAppearances.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||999)-(b.displayOrder||999));if(!rows.length)return'';let virtual=rows.filter(r=>r.appearanceType==='Virtual Ensemble (non-appearing)'),voice=rows.filter(r=>r.voiceOnly===true),other=rows.filter(r=>r.appearanceType!=='Virtual Ensemble (non-appearing)'&&r.voiceOnly!==true);let out='';if(virtual.length)out+=`<section class="card" id="virtual-ensemble"><h2>Virtual Ensemble (non-appearing)</h2><p class="sectionIntro">Program-listed additional voices. These are archival listings only and never count as cast appearances or performance statistics.</p><div class="chips">${virtual.map(r=>`<a class="pill" href="#person-${r.personId}">${esc(personName(r.personId))}</a>`).join('')}</div></section>`;if(voice.length)out+=`<section class="card" id="recorded-voices"><h2>Recorded voice appearances</h2><div class="chips">${voice.map(r=>`<a class="pill" href="#person-${r.personId}">${esc(personName(r.personId))} · ${esc(r.context||'Recorded voice')}</a>`).join('')}</div></section>`;if(other.length)out+=`<section class="card" id="special-appearances"><h2>Special Appearances</h2><p class="sectionIntro">Guest appearances at this performance. These are not role credits and do not count as cast appearances.</p><div class="chips">${other.map(r=>`<a class="pill" href="#person-${r.personId}">${esc(personName(r.personId))}</a>`).join('')}</div></section>`;return out;}
 
@@ -3188,13 +3142,270 @@ function buildCastGridXLSXBlob(showId){
   return zipStore([{name:'[Content_Types].xml',data:contentTypes},{name:'_rels/.rels',data:rootRels},{name:'xl/workbook.xml',data:workbook},{name:'xl/_rels/workbook.xml.rels',data:wbRels},{name:'xl/styles.xml',data:styles},{name:'xl/worksheets/sheet1.xml',data:sheet}]);
 }
 window.downloadCastGridXLSX=function(showId){const blob=buildCastGridXLSXBlob(showId),show=S.get(idNum(showId));if(!blob){alert('No cast-grid data found for this show.');return;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=safeFileName(`${show?.title||show?.name||'show'}-cast-grid`)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);};
-function showVisitList(visits){
-  if(!visits.length)return '<p class="empty">No visits recorded.</p>';
-  return `<ol class="showVisitList">${visits.slice().reverse().map(p=>{
-    const day=copyDaypart(p),ticket=ticketDisplay(p),companions=attended(p).join(', '),n=performanceNumber(p);
-    return `<li><a href="#perf-${p.id}"><div class="showVisitWhen"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${day?`<span>${esc(day)}</span>`:''}</div><div class="showVisitPlace"><strong>${esc(venueName(p.venueId))}</strong><span>${esc(productionGroupLabel(p))}</span></div><div class="showVisitDetails">${ticket?`<b>${esc(ticket)}</b>`:''}${companions?`<span>With ${esc(companions)}</span>`:''}</div>${n?`<small class="showVisitNumber" aria-label="Diary entry ${n}">#${esc(num(n))}</small>`:''}</a></li>`;
+// Each profile uses the same production-scoped visits for its masthead, cast and charts.
+function showCounts(visits) {
+  const people=new Map(), venues=new Set();
+  for (const p of visits) {
+    if (p.venueId) venues.add(idNum(p.venueId));
+    const seen=new Set((perfApps.get(idNum(p.id))||[]).map(a=>idNum(a.personId)).filter(Boolean));
+    for(const pid of seen) people.set(pid,(people.get(pid)||0)+1);
+  }
+  return {people,venues};
+}
+function playbillHead(id,visits,groups,active,tab,counts) {
+  const title=showTitle(id);
+  const metric=(n,s)=>`<span><b>${num(n)}</b> ${s}${n===1?'':'s'}</span>`;
+  const facts=[metric(visits.length,'visit'),metric(active?1:groups.length,'production'),
+    metric(counts.venues.size,'venue'),metric(counts.people.size,'performer')];
+  const art=artworkHtml(id,title);
+  const size=title.length>38?'wide':title.length>19?'medium':'';
+  const last=visits.at(-1);
+  const stamp=last?`<a href="#perf-${last.id}" class="playbillLast">${visits.length>1?'Latest visit':'View visit'} ${homeIcon('arrow')}</a>`:'';
+  return `<header class="playbillBanner">
+    <div class="billWidth billInner">
+      <div class="billInfo">
+        <a href="#shows" class="allTitles">${homeIcon('left')} All shows</a>
+        <h1 class="${size}">${esc(title)}</h1>
+        <div class="billFacts">${facts.join('')}</div>
+      </div>
+      <div class="billArt" aria-hidden="true"><i></i>${art.includes('hasArtwork')?art:playbillMonogram(title)}<i></i></div>
+    </div>
+  </header>
+  <div class="billBar"><div class="billWidth">${showSectionNav(id,tab)}${showProductionNav(id,groups,active?.key||'')||stamp}</div></div>`;
+}
+function playbillMonogram(title) {
+  const letters=cueInitials(title).slice(0,3);
+  return `<div class="billMonogram"><span>${esc(letters)}</span></div>`;
+}
+function visitSummary(p) {
+  const seat=seatDisplay(p);
+  const place=V.get(idNum(p.venueId));
+  const venue=place?.name||venueName(p.venueId);
+  const prod=productionGroupLabel(p);
+  const companions=companionNames(p).join(', ');
+  const company=companions ? (/^(alone|solo)$/i.test(companions)?'Solo':'With '+companions) : '';
+  const redundant=p.ticketSource && norm(p.ticketType).includes(norm(p.ticketSource));
+  const price=ticketDisplay(redundant?{...p,ticketSource:''}:p).replace(/(comp|free reservation) · \$0\.00$/i,'$1').replace(/\.00(?= · |$)/g,'');
+  const where=[place?.city,prod.includes(venue)?p.type:prod].filter(Boolean).join(' · ');
+  return {seat,venue,where,company,price};
+}
+function showVisitList(visits) {
+  if(!visits.length) return '<p class="empty">No visits recorded.</p>';
+  return `<ol class="billVisits">${visits.slice().reverse().map(p=>{
+    const {seat,venue,where,company,price}=visitSummary(p);
+    const meta=[where,seat].filter(Boolean).join(' · ');
+    const n=performanceNumber(p);
+    return `<li data-visit="${p.id}"><a href="#perf-${p.id}">
+      <div class="bvDate"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><small>${esc(copyDaypart(p))}</small></div>
+      <div class="bvVenue"><strong>${esc(venue)}</strong><small>${esc(meta)}</small></div>
+      <div class="bvPrice"><strong>${esc(price)}</strong><small>${esc(company)}</small></div>
+      <span class="bvNo">${n?'#'+num(n):''}</span>
+    </a></li>`;
   }).join('')}</ol>`;
 }
+function showFind(id,placeholder) {
+  return `<label class="billFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 5 5"/></svg><input type="search" id="${id}" aria-label="${placeholder}" placeholder="${placeholder}"></label>`;
+}
+function visitLedger(ps) {
+  const years=Array.from(new Set(ps.map(yearOf))).reverse();
+  const filters=ps.length>1?`<div class="billFilters">${showFind('findVisit','Performer, venue, seat or guest')}
+    ${years.length>1?`<select id="visitYear" aria-label="Visit year"><option value="all">All years</option>${years.map(y=>`<option ${y===state.year?'selected':''}>${esc(y)}</option>`).join('')}</select>`:''}
+    <button class="inkAction" type="button" id="resetVisit">Reset</button></div>`:'';
+  return `<section class="billLedger"><div class="billHead"><h2>My visits</h2><span role="status" id="foundVisits"></span></div>${filters}${showVisitList(ps)}</section>`;
+}
+function bindLedger(ps) {
+  const search=$('#findVisit'),year=$('#visitYear');
+  if(!search)return;
+  const rows=[...app.querySelectorAll('.billVisits li')].map(li=>{
+    const p=performanceById(li.dataset.visit);
+    const names=(perfApps.get(idNum(p.id))||[]).map(a=>personName(a.personId));
+    return {li,y:yearOf(p),key:norm([li.textContent,p.date,...names].join(' '))};
+  });
+  search.value=state.q||'';
+  function filter() {
+    let count=0;
+    const q=norm(search.value);
+    for(const row of rows){
+      row.li.hidden=!!((year&&year.value!=='all'&&row.y!==year.value)||(q&&!row.key.includes(q)));
+      if(!row.li.hidden)count++;
+    }
+    $('#foundVisits').textContent=count?num(count)+' of '+num(ps.length):'No matching visits';
+    const params={};
+    if(year&&year.value!=='all')params.year=year.value;
+    if(search.value)params.q=search.value;
+    replaceViewHash(showTabHref(state.id,'visits',params));
+  }
+  search.oninput=filter;
+  if(year)year.onchange=filter;
+  $('#resetVisit').onclick=()=>{if(year)year.value='all';search.value='';filter();search.focus();};
+  filter();
+}
+function billTimeline(id,visits) {
+  const first=visits[0],latest=visits.at(-1);
+  const start=Number(yearOf(first)),end=Number(yearOf(latest));
+  const counts=new Map();
+  for(const p of visits) counts.set(yearOf(p),(counts.get(yearOf(p))||0)+1);
+  const max=Math.max(...counts.values());
+  const years=Number.isInteger(start)&&end>start&&end-start<100?Array.from({length:end-start+1},(_,i)=>String(i+start)):[];
+  const labels=years.map(y=>{
+    const c=counts.get(y)||0;
+    const label=years.length>10?'’'+y.slice(-2):y;
+    const attrs=`style="--size:${c/max*100}%" aria-label="${y}, ${c} ${c===1?'visit':'visits'}" title="${y} · ${c} ${c===1?'visit':'visits'}"`;
+    const bar=`<b>${c||''}</b><i></i><small>${label}</small>`;
+    return c?`<a ${attrs} href="${esc(showTabHref(id,'visits',{year:y}))}">${bar}</a>`:`<span ${attrs}>${bar}</span>`;
+  });
+  const edge=(label,p)=>`<a href="#perf-${p.id}"><span>${label}${homeIcon('arrow')}</span>
+    <time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><small>${esc(venueName(p.venueId))}</small></a>`;
+  return `<section class="billTimeline"><div class="billHead"><h2>Visit history</h2>
+    <a href="${esc(showTabHref(id,'visits'))}">All ${num(visits.length)} visits ${homeIcon('arrow')}</a></div>
+    ${years.length?`<div class="billYears ${years.length>10?'manyYears':''}" aria-label="Visits by year">${labels.join('')}</div>`:''}
+    <div class="billEnds">${edge('First visit',first)}${edge('Latest visit',latest)}</div></section>`;
+}
+function billRanks(people) {
+  const list=[...people].sort(([a,n],[b,m])=>m-n||personName(a).localeCompare(personName(b)));
+  if(!list.length)return '';
+  return `<section class="billRanks"><div class="billHead"><h2>Most-seen performers</h2>
+    ${list.length>8?`<button type="button" class="inkAction" aria-controls="billPeople" aria-expanded="false">All ${num(list.length)}</button>`:''}</div>
+    <ol id="billPeople">${list.map(([pid,count],i)=>`<li ${i>7?'hidden':''}><a href="#person-${pid}"><span>${esc(personName(pid))}</span>
+      <i aria-hidden="true"><i style="width:${100*count/list[0][1]}%"></i></i><b>${num(count)}</b></a></li>`).join('')}</ol></section>`;
+}
+// Keep every performance, including nights without a recorded cast. One mark per visit.
+function makeSpotlight(id,visits) {
+  const roles=new Map();
+  forEachShowRole(id,visits,(label,a,p)=>{
+    if(!label||!isPrincipalGridAppearance(a)||/^(?:ensemble|remaining ensemble|other roles|swing|swings|conductor)$/i.test(label))return;
+    if(!roles.has(label))roles.set(label,{label,byDate:new Map(),people:new Set(),order:a.displayOrder||9999});
+    const r=roles.get(label);
+    r.people.add(idNum(a.personId));
+    if(!r.byDate.has(p.id))r.byDate.set(p.id,[]);
+    const entries=r.byDate.get(p.id);
+    if(!entries.some(x=>x.personId===a.personId&&x.coverType===a.coverType))entries.push(a);
+  });
+  return [...roles.values()].sort((a,b)=>showRolePriority(id,a.label)-showRolePriority(id,b.label)||a.order-b.order);
+}
+function roleRibbon(roles) {
+  if(!roles.length)return '';
+  return `<section class="billRibbon" aria-label="Role spotlight">
+    <div class="billHead"><h2>Role spotlight</h2><select aria-label="Choose a role" id="billRole">${roles.map((r,i)=>`<option value="${i}">${esc(r.label)}</option>`).join('')}</select></div>
+    <div class="ribbonCurrent">
+      <button type="button" aria-label="Previous performance">${homeIcon('left')}</button>
+      <div id="ribbonNow" aria-live="polite"></div>
+      <button type="button" aria-label="Next performance">${homeIcon('right')}</button>
+    </div>
+    <div class="ribbonTrack"><div aria-hidden="true"></div><input type="range" min="0" step="1" aria-label="Browse performances"></div>
+    <div class="ribbonKey"><span id="ribbonCount"></span><a id="ribbonFull">Role history ${homeIcon('arrow')}</a></div>
+  </section>`;
+}
+function spotStatus(a) {return a.coverType||(a.onstageSwing?'onstage_swing':'');}
+function spotLabel(code) {return code==='standby'?'s/b':labelCover(code);}
+function billBadge(a) {
+  const code=spotStatus(a);
+  if(!code)return '';
+  const short=spotLabel(code);
+  return `<span class="billBadge ${cueCoverStatusTone(code)}" title="${esc(code.replace(/_/g,' '))}">${esc(short)}</span>`;
+}
+function wireRibbon(id,visits,roles) {
+  const root=app.querySelector('.billRibbon');
+  if(!root)return;
+  const select=$('#billRole'), range=root.querySelector('input'), track=root.querySelector('.ribbonTrack div');
+  const [older,newer]=root.querySelectorAll('button');
+  const saved=history.state?.roleSpot;
+  let index=visits.findIndex(p=>p.id===saved?.visit);
+  if(index<0)index=visits.length-1;
+  const previous=roles.findIndex(r=>r.label===saved?.label);
+  const best=roles.findIndex(r=>r.byDate.has(visits[index].id));
+  select.selectedIndex=previous>=0?previous:Math.max(0,best);
+  range.max=visits.length-1;
+  range.style.setProperty("--step",(100/visits.length)+"%");
+  function choose(next) {
+    index=Math.min(visits.length-1,Math.max(0,next));
+    const p=visits[index],role=roles[select.selectedIndex],entries=role.byDate.get(p.id)||[];
+    const names=entries.map(a=>`<a href="#person-${idNum(a.personId)}">${esc(personName(a.personId))}</a>${billBadge(a)}`);
+    const when=[fmtDate(p.date),copyDaypart(p)].filter(Boolean).join(' · ');
+    $('#ribbonNow').innerHTML=`<strong>${names.join(' / ')||'No performer recorded'}</strong>
+      <a href="#perf-${p.id}"><span class="spotIndex">${index+1} / ${visits.length} · </span>${esc(when)} ${homeIcon('arrow')}</a>`;
+    range.value=index;
+    range.setAttribute('aria-valuetext',`${index+1} of ${visits.length}, ${role.label}, ${$('#ribbonNow').innerText}`);
+    older.disabled=index===0;
+    newer.disabled=index===visits.length-1;
+    track.querySelector('.isHere')?.classList.remove('isHere');
+    track.children[index].classList.add('isHere');
+  }
+  function remember() {
+    history.replaceState({...history.state,roleSpot:{visit:visits[index].id,label:roles[select.selectedIndex].label}},'');
+  }
+  function paint() {
+    const role=roles[select.selectedIndex];
+    const datesByStatus=new Map();
+    let missing=0;
+    track.innerHTML=visits.map((p,i)=>{
+      const entries=role.byDate.get(p.id);
+      const codes=[...new Set((entries||[]).map(spotStatus).filter(Boolean))];
+      for(const code of codes){
+        if(!datesByStatus.has(code))datesByStatus.set(code,[]);
+        datesByStatus.get(code).push(i);
+      }
+      if(!entries)missing++;
+      return `<i class="${codes.length?'covered '+cueCoverStatusTone(codes[0]):!entries?'unknown':''}"></i>`;
+    }).join('');
+    const n=role.people.size;
+    const keys=[...datesByStatus.entries()].sort((a,b)=>b[1].length-a[1].length);
+    const buttons=keys.map(([code,dates],k)=>{
+      const label=code.replace(/_/g,' '),hint=`Jump to a previous ${label} performance · ${dates.length} total`;
+      return `<button class="${cueCoverStatusTone(code)}" type="button" data-status="${k}" title="${esc(hint)}" aria-label="${esc(hint)}">${dates.length} ${esc(spotLabel(code))}</button>`;
+    }).join('');
+    $('#ribbonCount').innerHTML=`<span>${num(n)} performer${n===1?'':'s'}</span>${buttons}${missing?`<em>${missing} unrecorded</em>`:''}`;
+    $('#ribbonCount').querySelectorAll('button').forEach(button=>button.onclick=()=>{
+      const dates=keys[Number(button.dataset.status)][1];
+      choose(dates.filter(i=>i<index).at(-1)??dates.at(-1));
+    });
+    $('#ribbonFull').href=showRoleHref(id,role.label);
+    choose(index);
+  }
+  // Only write history when a gesture settles, not for each frame of a drag.
+  root.addEventListener('change',remember);
+  root.addEventListener('click',remember);
+  select.onchange=paint;
+  range.oninput=()=>choose(Number(range.value));
+  older.onclick=()=>choose(index-1);
+  newer.onclick=()=>choose(index+1);
+  paint();
+}
+function oneNight(id,p) {
+  const {seat,venue,where,company,price}=visitSummary(p);
+  const cast=(perfApps.get(idNum(p.id))||[]).slice().sort(compareCastImportance);
+  const row=a=>`<li><span>${esc(displayRoleName(roleNameForAppearance(a)))}</span>
+    <strong><a href="#person-${idNum(a.personId)}">${esc(personLabelFromAppearance(a))}</a>${billBadge(a)}</strong></li>`;
+  const split=p.type!=='Special Event'&&!SINGLE_CAST_LIST_SHOWS.has(showTitle(id))&&showTitle(id)!=='Message In A Bottle';
+  const groups=split ? [['principal','Principals'],['child','Children'],['orphan','Orphans'],['background','Background vocalists'],['ensemble','Ensemble'],['swing','Swings'],['other','Other roles']]
+    .map(([key,label])=>({label,rows:cast.filter(a=>displayAppearanceGroup(a)===key)})).filter(g=>g.rows.length)
+    : [{label:'Cast',rows:cast}];
+  const items=groups.map(g=>`${groups.length>1?`<h3>${g.label}</h3>`:''}<ul>${g.rows.map(row).join('')}</ul>`).join('');
+  const when=[fmtDate(p.date),copyDaypart(p)].filter(Boolean).join(' · ');
+  return `<div class="oneNight">
+    <section class="billStub">
+      <div class="billHead"><h2>My visit</h2><span>№ ${num(performanceNumber(p))}</span></div>
+      <div class="stubDate">${esc(when)}</div>
+      <strong>${esc(venue)}</strong><span>${esc(where)}</span>
+      ${[seat&&['Seat',seat],price&&['Ticket',price],company&&['Guest',company.replace(/^With /,'')]].filter(Boolean).map(([k,v])=>`<div class="stubLine"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
+      <a href="#perf-${p.id}">View performance ${homeIcon('arrow')}</a>
+    </section>
+    <section class="billCast"><div class="billHead"><h2>Cast</h2><a href="${esc(showTabHref(id,'company'))}">Company ${homeIcon('arrow')}</a></div>
+      ${cast.length?items:'<p>No cast recorded for this performance.</p>'}</section>
+  </div>`;
+}
+function showOverview(id,visits,people,roles) {
+  if(!visits.length)return '<p class="empty">No visits recorded.</p>';
+  if(visits.length===1)return oneNight(id,visits[0]);
+  return `<div class="billOverview">
+    <div>${billTimeline(id,visits)}
+    <section class="billRecent"><div class="billHead"><h2>${visits.length>5?'Recent visits':'My visits'}</h2>
+      <a href="#compare?show=${id}&a=${visits[0].id}&b=${visits.at(-1).id}">Compare visits ${homeIcon('arrow')}</a>
+    </div>${showVisitList(visits.slice(-5))}</section></div>
+    <div>${roleRibbon(roles)}${billRanks(people)}</div>
+  </div>`;
+}
+
 function showProductionGroups(ps){
   const groups=new Map();
   ps.forEach(p=>{
@@ -3204,18 +3415,7 @@ function showProductionGroups(ps){
   });
   return [...groups.values()].map(g=>({...g,venueNames:[...g.venues].map(venueName).filter(Boolean)})).sort((a,b)=>String(b.last).localeCompare(String(a.last))||a.label.localeCompare(b.label));
 }
-function showOverviewSection(ps,groups,recentVisits){
-  let venues=new Set(ps.map(p=>idNum(p.venueId)).filter(Boolean)),people=new Map();
-  ps.forEach(p=>{let seen=new Set();(perfApps.get(idNum(p.id))||[]).forEach(a=>{let pid=idNum(a.personId);if(!pid||seen.has(pid))return;seen.add(pid);if(!people.has(pid))people.set(pid,new Set());people.get(pid).add(idNum(p.id));});});
-  let top=[...people.entries()].map(([pid,seen])=>({pid,count:seen.size})).sort((a,b)=>b.count-a.count||personName(a.pid).localeCompare(personName(b.pid))).slice(0,40);
-  const metrics=[['Productions',groups.length],['Venues',venues.size],['People seen',people.size]];
-  return `<div class="showOverviewCard"><div class="showOverviewStats">${metrics.map(([label,value])=>`<div><b>${typeof value==='number'?num(value):esc(value)}</b><span>${esc(label)}</span></div>`).join('')}</div>${recentVisits}${top.length?`<div class="showMostSeen"><h2>Most-seen performers</h2><div class="showMostSeenPeople" id="showMostSeenPeople">${top.map((x,i)=>`<a href="#person-${x.pid}"${i>=8?' data-more-person hidden':''}>${esc(personName(x.pid))}<b>${esc(num(x.count))}</b></a>`).join('')}</div>${top.length>8?`<button type="button" aria-expanded="false" aria-controls="showMostSeenPeople" onclick="const box=this.closest('.showMostSeen'),expanded=this.getAttribute('aria-expanded')!=='true';box.classList.toggle('isExpanded',expanded);box.querySelectorAll('[data-more-person]').forEach(a=>a.hidden=!expanded);this.setAttribute('aria-expanded',String(expanded));this.textContent=expanded?'Less':'More';">More</button>`:''}</div>`:''}</div>`;
-}
 function showTabHref(showId,tab,extra={}){let params=new URLSearchParams({tab,...(state.production?{production:state.production}:{}),...extra});return '#show-'+showId+'?'+params.toString();}
-function showIdentity442(showId,ps,label=''){
- const dates=ps.map(p=>p.date).filter(Boolean).sort(),latest=ps.slice().sort((a,b)=>comparePerformancesChronological(b,a))[0];
- return `<header class="showIdentity442">${artworkHtml(showId,showTitle(showId))}<div class="showIdentityBody442"><h1>${esc(showTitle(showId))}</h1><div class="showIdentityMeta442"><span>${num(ps.length)} ${ps.length===1?'visit':'visits'}</span>${dates.length?`<span>${esc(dates[0].slice(0,4))}${dates[0].slice(0,4)!==dates[dates.length-1].slice(0,4)?'–'+esc(dates[dates.length-1].slice(0,4)):''}</span>`:''}${label&&label!=='All productions'?`<span>${esc(label)}</span>`:''}</div>${latest?`<a href="#perf-${latest.id}" class="showLatest442">Latest visit <time>${esc(fmtDate(latest.date,true))}</time> <span aria-hidden="true">↗</span></a>`:''}</div></header>`;
-}
 function showSectionNav(showId,active){
   const sections=[['overview','Overview'],['visits','Visits'],['roles','Roles'],['company','Company']];
   const links=sections.map(([tab,label])=>`<a href="${esc(showTabHref(showId,tab))}"${tab===active?' aria-current="page"':''}>${label}</a>`);
@@ -3313,7 +3513,7 @@ function showRolePerformers(role, roleIndex) {
     <tbody>${rows}</tbody></table>`;
 }
 
-function showRolesForShow(showId, ps, selectedRole) {
+function showRolesForShow(showId, ps, selectedRole, render) {
   const roles = showRoleHistory(showId, ps);
   let selected = roles.findIndex(role => role.label === selectedRole);
   if (selected < 0 && selectedRole) {
@@ -3321,12 +3521,9 @@ function showRolesForShow(showId, ps, selectedRole) {
       [...R.values()].find(role => idNum(role.showId) === idNum(showId) && role.aliases?.includes(selectedRole))?.name;
     if (alias) selected = roles.findIndex(role => role.label === alias);
   }
-  const groups = showProductionGroups(showPerfs.get(idNum(showId)) || []);
-  const active = groups.find(g => g.key === state.production || g.performances.some(p => p.performanceMetadata?.previousProductionKeys?.some(k => 'key:' + norm(k) === state.production)));
-  const heading = showIdentity442(showId, ps, groups.length===1 ? active?.label : '') + showSectionNav(showId, 'roles') + showProductionNav(showId, groups, active?.key || '');
   const back = selectedRole ? `<a class="allShowRoles" href="${esc(showTabHref(showId,'roles'))}">← All roles</a>` : '';
   if (selectedRole && selected < 0) {
-    shell(heading + back + '<section class="card"><h2>Role not found</h2><p>This production has no recorded onstage appearances for that role.</p></section>');
+    render(back + '<section class="card"><h2>Role not found</h2><p>This production has no recorded onstage appearances for that role.</p></section>');
     return;
   }
   let body;
@@ -3348,7 +3545,22 @@ function showRolesForShow(showId, ps, selectedRole) {
   } else {
     body = '<p>No recorded roles yet.</p>';
   }
-  shell(heading + back + `<section class="card showRolesCard" id="show-role-history"><h2>${esc(roles[selected]?.label || 'Roles seen')}</h2>${body}</section>`);
+  render(back + `<section class="card showRolesCard" id="show-role-history"><div class="billHead"><h2>${esc(roles[selected]?.label || 'Roles seen')}</h2>
+    ${roles.length && !selectedRole?showFind('roleFind','Find a role or performer'):''}</div><p id="roleResult" role="status" hidden>No matching roles.</p>${body}</section>`);
+  const find=$('#roleFind');
+  if(find) {
+    const rows=[...document.querySelectorAll('#show-role-history>table>tbody>tr.roleSummaryRow')];
+    const words=roles.map(r=>norm([r.label,...r.people.map(p=>personName(p.personId))].join(' ')));
+    find.oninput=()=>{
+      const q=norm(find.value);
+      rows.forEach((row,i)=>{
+        const toggle=row.querySelector('button');
+        row.hidden=!words[i].includes(q);
+        row.nextElementSibling.hidden=row.hidden||toggle.getAttribute('aria-expanded')!=='true';
+      });
+      $('#roleResult').hidden=rows.some(el=>!el.hidden);
+    };
+  }
 
   document.getElementById('show-role-history').addEventListener('click', event => {
     if (event.target.closest('a')) return;
@@ -3398,7 +3610,7 @@ function companyForShow(showId,visits){
   const rosterNote='<p class="companyRosterNote">Staff and orchestra credits come from this visit’s program.</p>';
   let gridCard='';
   if(!mobile||grid){
-    const actions=`<details class="gridExports"><summary>Export cast grid</summary><div class="programActions"><button class="btn secondary" onclick="downloadCastGridCSV(${showId})">CSV</button><button class="btn secondary" onclick="downloadCastGridXLSX(${showId})">Excel</button><button class="btn secondary" onclick="downloadCastGridJPG(${showId})">JPG</button></div></details>`;
+    const actions=`<details class="gridExports"><summary>Export cast grid</summary><p>Includes all visits to this show, across productions.</p><div class="programActions"><button class="btn secondary" onclick="downloadCastGridCSV(${showId})">CSV</button><button class="btn secondary" onclick="downloadCastGridXLSX(${showId})">Excel</button><button class="btn secondary" onclick="downloadCastGridJPG(${showId})">JPG</button></div></details>`;
     gridCard=`<section class="card showGridCard showTableCard"><div class="sliderHead"><h2>Cast across your visits</h2>${actions}</div>${switcher}${castGrid(showId,visits)}</section>`;
     if(mobile)return gridCard+changes;
   }
@@ -3412,26 +3624,71 @@ function companyForShow(showId,visits){
     <label for="companySnapshot">Program, staff and orchestra</label>${picker}${visitLink}<p>Credits are tied to this visit. Printed rosters do not confirm who was in the pit that day.</p></section>${credits}`;
 }
 
-function showView(id){
-  let s=S.get(idNum(id));if(!s)return notFound();
-  let ps=(showPerfs.get(idNum(id))||[]).slice().sort(comparePerformancesChronological),groups=showProductionGroups(ps),activeKey=state.production||'',activeGroup=groups.find(g=>g.key===activeKey||g.performances.some(p=>p.performanceMetadata?.previousProductionKeys?.some(k=>'key:'+norm(k)===activeKey)))||null,shown=activeGroup?activeGroup.performances:ps,label=groups.length===1?activeGroup?.label:'',tab=state.tab||'overview';
-  if(tab==='roles'||state.role){showRolesForShow(id,shown,state.role||'');return;}
-  let heading=showIdentity442(id,shown,label)+showSectionNav(id,tab)+showProductionNav(id,groups,activeGroup?.key||''),body='';
-  if(tab==='visits')body=`<section class="card showTableCard showPerfCard"><h2>Your visits</h2>${showVisitList(shown)}</section>`;
-  else if(tab==='company'){
-    body=companyForShow(idNum(id),shown);
-  }else {
-    const recent=`<section class="card showRecent442"><div class="showListHeading"><h2>Recent visits</h2>${shown.length>5?`<a href="${esc(showTabHref(id,'visits'))}">All ${num(shown.length)} visits</a>`:''}</div>${showVisitList(shown.slice(-5))}</section>`;
-    body=showOverviewSection(shown,activeGroup?[activeGroup]:groups,recent);
-  }
+function showView(id) {
+  if(!S.has(idNum(id)))return notFound();
+  const ps=(showPerfs.get(idNum(id))||[]).slice().sort(comparePerformancesChronological);
+  const groups=showProductionGroups(ps);
+  const active=groups.find(g=>g.key===state.production||g.performances.some(p=>p.performanceMetadata?.previousProductionKeys?.some(k=>'key:'+norm(k)===state.production)));
+  const visits=active?active.performances:ps;
+  const tab=state.role?'roles':(['visits','roles','company'].includes(state.tab)?state.tab:'overview');
+  const counts=showCounts(visits);
+  const heading=playbillHead(id,visits,groups,active,tab,counts);
+  const render=body=>{
+    shell(heading+`<div class="billWidth billBody">${body}</div>`);
+    mountHomeArt(app.querySelector('.playbillBanner'));
+    lightFeaturedVisit(app.querySelector('.playbillBanner'));
+  };
+  if(tab==='roles')return showRolesForShow(id,visits,state.role||'',render);
   const priorFocus=document.activeElement;
-  shell(heading+body);
-  let selector=$('#companySnapshot');if(selector)selector.onchange=()=>go(showTabHref(id,'company',{snapshot:selector.value}));
-  if(tab==='company'){
+  if(tab==='visits') {
+    render(visitLedger(visits));
+    bindLedger(visits);
+  }else if(tab==='company'){
+    render(companyForShow(idNum(id),visits));
+    const selector=$('#companySnapshot');
+    if(selector)selector.onchange=()=>go(showTabHref(id,'company',{snapshot:selector.value}));
     if(priorFocus?.id==='companySnapshot')selector?.focus({preventScroll:true});
     if(priorFocus?.closest('.companyViewSwitch'))$('.companyViewSwitch [aria-current]')?.focus({preventScroll:true});
+    bindCompanyGrid();
+  }else {
+    const roles=visits.length>1?makeSpotlight(id,visits):[];
+    render(showOverview(id,visits,counts.people,roles));
+    wireRibbon(id,visits,roles);
+    const more=app.querySelector('.billRanks button');
+    if(more)more.onclick=()=>{
+      const expand=more.getAttribute('aria-expanded')!=='true';
+      [...$('#billPeople').children].slice(8).forEach(li=>li.hidden=!expand);
+      more.setAttribute('aria-expanded',String(expand));
+      more.textContent=expand?'Show fewer':'All '+num(counts.people.size);
+    };
   }
 }
+function bindCompanyGrid() {
+  const table=app.querySelector('table.castGrid');
+  if(!table||table.tBodies[0].rows.length<2)return;
+  const wrap=table.parentElement,body=table.tBodies[0];
+  const bar=app.querySelector('.showGridCard .tableControls');
+  if(!bar)return;
+  const rows=[...body.rows].map(el=>({el,words:norm([...el.cells].map(c=>c.innerText).join(' '))}));
+  bar.insertAdjacentHTML('afterbegin',`${showFind('castFilter','Performer, venue or date')}
+    <select id="castOrder" aria-label="Performance order"><option value="first">Oldest first</option><option value="last">Newest first</option></select>
+    <span id="castHits" role="status"></span>`);
+  const search=$('#castFilter'),sort=$('#castOrder');
+  const filter=()=>{
+    const q=norm(search.value);
+    let n=0;
+    rows.forEach(({el,words})=>{el.hidden=!!q&&!words.includes(q);if(!el.hidden)n++;});
+    $('#castHits').textContent=q?(n?num(n)+' of '+num(rows.length):'No matches'):'';
+    wrap.scrollTop=0;
+  };
+  search.oninput=filter;
+  sort.onchange=()=>{
+    const ordered=sort.value==='last'?rows.slice().reverse():rows;
+    body.append(...ordered.map(r=>r.el));
+    wrap.scrollTop=0;
+  };
+}
+
 function personAppearanceKind(a){let c=String(a.coverType||'').toLowerCase();if(c==='standby')return's/b';if(c==='understudy')return'u/s';if(c==='swing')return's/w';if(c==='onstage_swing')return'O/Sw';if(c==='vacation_swing')return'V/S';if(c==='vacation_cover')return'V/C';if(c==='alternate')return'alt';if(c==='temporary_replacement')return't/r';return c?labelCover(c):'';}
 function compactDateList(rows){let dates=[...new Set(rows.map(x=>x.perf?.date||performanceById(x.performanceId)?.date).filter(Boolean))].sort();if(!dates.length)return'';if(dates.length<=8)return dates.map(d=>fmtDate(d,true)).join(', ');return `${fmtDate(dates[0],true)}–${fmtDate(dates[dates.length-1],true)} · ${num(dates.length)} dates`;}
 function personProductionGroups(id){let rows=(personApps.get(idNum(id))||[]).map(a=>({a,perf:performanceById(a.performanceId)})).filter(x=>x.perf);let groups=new Map();function ensure(perf){let k=creditProductionKey(perf),key=`${idNum(perf.showId)}|${k}`;if(!groups.has(key))groups.set(key,{key,showId:idNum(perf.showId),prod:appearanceProductionDisplay(perf),rows:[],dates:[],latest:'',representative:perf.id});return groups.get(key)}rows.forEach(x=>{let g=ensure(x.perf);g.rows.push(x);g.dates.push(x.perf.date);if(String(x.perf.date)>g.latest){g.latest=x.perf.date;g.representative=x.perf.id;}});return [...groups.values()].map(g=>{g.perfCount=new Set(g.rows.map(x=>idNum(x.perf.id))).size;g.first=[...g.dates].sort()[0]||'';g.last=[...g.dates].sort().slice(-1)[0]||'';let base=new Map();g.rows.forEach(x=>{let role=personSeenDisplayRole(x.a),kind=personAppearanceKind(x.a),key=[kind,role].join('||');if(!base.has(key))base.set(key,{role,kind,rows:[]});base.get(key).rows.push(x);});let roleGroups=[];base.forEach(bg=>{let owners=[...new Set(bg.rows.map(x=>coverOnForName(x.a)).filter(Boolean))];if(owners.length<=1){let rg={role:bg.role,kind:bg.kind,secondary:new Set(),rows:bg.rows};bg.rows.forEach(x=>personTrackBits(x.a).forEach(v=>rg.secondary.add(v)));if(owners.length===1){[...rg.secondary].filter(v=>/^on for\b/i.test(v)).forEach(v=>rg.secondary.delete(v));rg.secondary.add('on for '+owners[0]);}roleGroups.push(rg);return;}owners.forEach(owner=>{let ownRows=bg.rows.filter(x=>coverOnForName(x.a)===owner),rg={role:bg.role,kind:bg.kind,secondary:new Set(['on for '+owner]),rows:ownRows};ownRows.forEach(x=>personTrackBits(x.a).filter(v=>!/^on for\b/i.test(v)).forEach(v=>rg.secondary.add(v)));roleGroups.push(rg);});let unknown=bg.rows.filter(x=>!coverOnForName(x.a));if(unknown.length){let rg={role:bg.role,kind:bg.kind,secondary:new Set(),rows:unknown};unknown.forEach(x=>personTrackBits(x.a).forEach(v=>rg.secondary.add(v)));roleGroups.push(rg);}});g.roles=roleGroups;return g;}).sort((a,b)=>b.latest.localeCompare(a.latest)||a.prod.localeCompare(b.prod));}
@@ -3998,7 +4255,7 @@ function enhanceCueUI(root){
  root.querySelectorAll('.personTableHead,.personSectionHead,.sliderHead,.personSectionHead,.musicianHero').forEach(h=>h.querySelectorAll(':scope > div > p,:scope > p').forEach(p=>p.remove()));
  root.querySelectorAll('.card,.musicianCard').forEach(e=>{if(e.children.length===1&&/^H[23]$/.test(e.firstElementChild.tagName)&&/how.*counts/i.test(e.textContent))e.remove();});
  root.querySelectorAll('.tableWrap,.personDataTable,.statsTableWrap').forEach(w=>{w.tabIndex=0;if(!w.getAttribute('aria-label'))w.setAttribute('aria-label','Scrollable data table');});
- root.querySelectorAll('.castGridWrap').forEach((wrap,index)=>{const table=wrap.querySelector('table');if(!table)return;const bar=document.createElement('div');bar.className='tableControls';bar.innerHTML=`<button type="button" class="btn secondary" data-column-menu>Columns</button><label><input type="checkbox" data-grid-density checked> Compact</label><div class="columnPicker" hidden>${[...(table.tHead?.rows[0]?.cells||[])].slice(1).map((h,i)=>`<label><input type="checkbox" data-col="${i+2}" checked> ${esc(h.textContent)}</label>`).join('')}</div>`;wrap.before(bar);bar.querySelector('[data-column-menu]').onclick=()=>{const picker=bar.querySelector('.columnPicker');picker.hidden=!picker.hidden;};bar.querySelector('[data-grid-density]').onchange=e=>wrap.classList.toggle('gridRoomy',!e.target.checked);bar.querySelectorAll('[data-col]').forEach(box=>box.onchange=()=>{const n=box.dataset.col;[...(table.tHead?.rows||[]),...[...table.tBodies].flatMap(b=>[...b.rows])].forEach(row=>{const cell=row.cells[Number(n)-1];if(cell)cell.classList.toggle('columnHidden',!box.checked);});});});
+ root.querySelectorAll('.castGridWrap').forEach((wrap,index)=>{const table=wrap.querySelector('table');if(!table)return;const bar=document.createElement('div');bar.className='tableControls';bar.innerHTML=`<button type="button" class="btn secondary" data-column-menu aria-expanded="false">Columns</button><label><input type="checkbox" data-grid-density checked> Compact</label><div class="columnPicker" hidden>${[...(table.tHead?.rows[0]?.cells||[])].slice(1).map((h,i)=>`<label><input type="checkbox" data-col="${i+2}" checked> ${esc(h.textContent)}</label>`).join('')}</div>`;wrap.before(bar);bar.querySelector('[data-column-menu]').onclick=()=>{const picker=bar.querySelector('.columnPicker');picker.hidden=!picker.hidden;bar.querySelector('[data-column-menu]').setAttribute('aria-expanded',String(!picker.hidden));};bar.querySelector('[data-grid-density]').onchange=e=>wrap.classList.toggle('gridRoomy',!e.target.checked);bar.querySelectorAll('[data-col]').forEach(box=>box.onchange=()=>{const n=box.dataset.col;[...(table.tHead?.rows||[]),...[...table.tBodies].flatMap(b=>[...b.rows])].forEach(row=>{const cell=row.cells[Number(n)-1];if(cell)cell.classList.toggle('columnHidden',!box.checked);});});});
 }
 
 let companionNameCache;function companionNames(p){if(!companionNameCache||companionNameCache.source!==P){const names=new Map();for(const person of P.values())for(const name of [person.name||person.displayName,...(person.aliases||[])])if(name)names.set(norm(name),person.name||person.displayName);companionNameCache={source:P,names};}return [...new Set(attended(p).map(s=>String(s).trim()).filter(Boolean).map(n=>companionNameCache.names.get(norm(n))||n))];}
@@ -4099,12 +4356,62 @@ function diary(){
  form.elements.q.oninput=update;form.querySelectorAll('select').forEach(el=>el.onchange=update);form.onsubmit=e=>{e.preventDefault();update();};more.onclick=()=>{limit+=240;state.limit=String(limit);replaceViewHash(diaryHref());paint();};paint();
 }
 
-function showsView(){
- const records=shows.map(show=>{const visits=(showPerfs.get(Number(show.id))||[]).slice().sort(comparePerformancesChronological),first=visits[0],last=visits[visits.length-1];return {...show,count:visits.length,first:first?.date||'',last:last?.date||'',latestId:last?.id};});
- shell(`<header class="collectionHeading"><h1>Shows</h1><span>${num(records.filter(r=>r.count).length)} titles</span></header><section class="card collectionCard"><form id="showLibraryFilter" class="collectionFilters"><div class="collectionSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input name="q" aria-label="Find a show" placeholder="Find a show" value="${esc(state.q||'')}"></div><select name="sort" aria-label="Sort shows"><option value="most">Most seen</option><option value="recent">Recently seen</option><option value="az">A–Z</option></select><div class="viewSwitch" role="group" aria-label="Show layout"><button type="button" data-show-layout="list" aria-pressed="true" aria-label="List layout">☷</button><button type="button" data-show-layout="shelf" aria-pressed="false" aria-label="Shelf layout">▦</button></div></form><div class="collectionResultLine"><span id="showLibraryCount" role="status"></span><button class="textAction" type="button" id="clearShowLibrary">Clear</button></div><div id="showLibrary" class="showLibrary"></div><button class="btn secondary collectionMore" id="moreShows" type="button">Show more</button></section>`);
- const form=$('#showLibraryFilter'),box=$('#showLibrary'),more=$('#moreShows'),count=$('#showLibraryCount');let layout=state.layout==='shelf'?'shelf':'list',limit=60,filtered=[];form.elements.sort.value=['most','recent','az'].includes(state.sort)?state.sort:'most';
- function paint(){const q=norm(form.elements.q.value);filtered=records.filter(r=>!q||norm(r.title||r.name).includes(q));const sort=form.elements.sort.value;filtered.sort((a,b)=>sort==='az'?String(a.title||a.name).localeCompare(b.title||b.name):sort==='recent'?b.last.localeCompare(a.last)||b.count-a.count:b.count-a.count||String(a.title||a.name).localeCompare(b.title||b.name));box.className='showLibrary showLibrary-'+layout;box.innerHTML=filtered.slice(0,limit).map(r=>`<a class="showLibraryItem" href="#show-${r.id}">${artworkHtml(r.id,r.title||r.name)}<span class="libraryItemBody"><strong>${esc(r.title||r.name)}</strong><small>${r.last?`${esc(r.first.slice(0,4))}${r.first.slice(0,4)!==r.last.slice(0,4)?'–'+esc(r.last.slice(0,4)):''} <i>·</i> ${esc(fmtDate(r.last,true))}`:'No visits'}</small></span><span class="libraryVisitCount"><b>${num(r.count)}</b><small>${r.count===1?'visit':'visits'}</small></span><span class="libraryArrow" aria-hidden="true">↗</span></a>`).join('')||'<div class="collectionEmpty">No matching shows.</div>';count.textContent=filtered.length+' '+(filtered.length===1?'show':'shows');more.hidden=filtered.length<=limit;form.querySelectorAll('[data-show-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.showLayout===layout)));}
- form.elements.q.oninput=()=>{limit=60;paint();};form.elements.sort.onchange=()=>{limit=60;paint();};form.querySelectorAll('[data-show-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.showLayout;paint();});form.onsubmit=e=>{e.preventDefault();paint();};$('#clearShowLibrary').onclick=()=>{form.elements.q.value='';form.elements.sort.value='most';limit=60;paint();form.elements.q.focus();};more.onclick=()=>{limit+=60;paint();};paint();
+function showsView() {
+  const records=shows.map(s=>{
+    const visits=(showPerfs.get(Number(s.id))||[]).slice().sort(comparePerformancesChronological);
+    return {id:s.id,title:s.title||s.name,count:visits.length,first:visits[0]?.date,last:visits.at(-1)?.date};
+  }).sort((a,b)=>b.count-a.count||a.title.localeCompare(b.title));
+  const n=records.length;
+  const covers=records.slice(0,3).map(r=>`<a href="#show-${r.id}" aria-label="${esc(r.title)}">${artworkHtml(r.id,r.title)}</a>`).join('');
+  shell(`<header class="playbillBanner libraryBanner"><div class="billWidth billInner">
+    <div class="billInfo"><h1>Shows</h1><div class="billFacts"><span><b>${num(n)}</b> titles</span><span><b>${num(perfs.length)}</b> visits</span></div></div>
+    <div class="billFan">${covers}</div>
+    </div></header>
+    <section class="billWidth billBody libraryBody">
+      <form id="showLibraryFilter" class="billFilters">
+        ${showFind('titleFinder','Find a show')}
+        <select name="kind" aria-label="Filter by visits"><option value="all">All shows</option><option value="once">One visit</option><option value="repeat">Repeat visits</option></select>
+        <select name="sort" aria-label="Sort shows"><option value="most">Most seen</option><option value="recent">Recently seen</option><option value="az">A–Z</option></select>
+        <div class="billLayouts" role="group" aria-label="Show layout">
+          <button type="button" data-show-layout="list" aria-label="List layout"><svg viewBox="0 0 24 24"><path d="M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13"/></svg></button>
+          <button type="button" data-show-layout="shelf" aria-label="Shelf layout"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+        </div>
+      </form>
+      <div class="billResults"><span id="showLibraryCount" role="status"></span><button class="inkAction" type="button" id="clearShowLibrary">Clear filters</button></div>
+      <div id="showLibrary"></div><button class="inkAction" id="moreShows" type="button">Show more</button>
+    </section>`);
+  const form=$('#showLibraryFilter'),box=$('#showLibrary'),more=$('#moreShows'),count=$('#showLibraryCount');
+  const input=$('#titleFinder'),sort=form.elements.sort,kind=form.elements.kind;
+  const saved=history.state?.titleFilters||{};
+  let layout=(saved.layout||state.layout)==='shelf'?'shelf':'list',limit=saved.limit||60;
+  input.value=saved.q??state.q??'';
+  sort.value=saved.sort||(['recent','az'].includes(state.sort)?state.sort:'most');
+  kind.value=saved.kind||(['once','repeat'].includes(state.kind)?state.kind:'all');
+  function paint(reset=false) {
+    if(reset)limit=60;
+    const q=norm(input.value);
+    const filtered=records.filter(r=>(!q||norm(r.title).includes(q))&&(kind.value==='all'||(kind.value==='once'?r.count===1:r.count>1)));
+    if(sort.value==='az')filtered.sort((a,b)=>a.title.localeCompare(b.title));
+    if(sort.value==='recent')filtered.sort((a,b)=>(b.last||'').localeCompare(a.last||''));
+    box.className='billLibrary '+layout;
+    box.innerHTML=filtered.slice(0,limit).map(r=>{
+      const when=!r.last?'No visits':r.count===1?fmtDate(r.last):r.first.slice(0,4)+' – '+fmtDate(r.last);
+      return `<a class="billTitle" href="#show-${r.id}">${artworkHtml(r.id,r.title)}
+        <span class="billTitleInfo"><strong>${esc(r.title)}</strong><small>${esc(when)}</small></span>
+        <span class="billTitleCount"><b>${num(r.count)}</b> ${r.count===1?'visit':'visits'}</span></a>`;
+    }).join('')||'<p>No matching shows.</p>';
+    mountHomeArt(box);
+    count.textContent=filtered.length+' '+(filtered.length===1?'show':'shows');
+    more.hidden=filtered.length<=limit;
+    form.querySelectorAll('[data-show-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.showLayout===layout)));
+    history.replaceState({...history.state,titleFilters:{layout,limit,q:input.value,sort:sort.value,kind:kind.value}},'');
+  }
+  input.oninput=sort.onchange=kind.onchange=()=>paint(true);
+  form.querySelectorAll('[data-show-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.showLayout;paint();});
+  form.onsubmit=e=>{e.preventDefault();paint(true);};
+  $('#clearShowLibrary').onclick=()=>{form.reset();input.value='';paint(true);input.focus();};
+  more.onclick=()=>{const next=limit;limit+=60;paint();box.children[next]?.focus({preventScroll:true});};
+  paint();
 }
 
 function theatrePassport(houses,m,selected){return `<div class="theatrePassport">${houses.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(h=>`<button type="button" class="bwHouse passportTile ${h.visits?'visited':'unvisited'} ${h.key===selected?'selected':''}" data-house="${h.key}" aria-pressed="${h.key===selected}" onclick="bwSelect(${h.key})"><span class="passportName">${esc(h.name)}</span><span class="passportMetric"><b>${h[m]}</b> ${esc(bwLabel(m).toLowerCase())}</span><span class="passportFoot">${h.visits?'✓ Visited':'○ Not yet visited'}</span></button>`).join('')}</div>`;}
@@ -5070,4 +5377,4 @@ body{background:#f4f4ef!important;color:#18362f!important;font-family:var(--font
 @media(max-width:1099px){.wrap{padding:25px 20px 100px!important}.cueTopInner{padding:10px 20px!important}.cueBrand b{display:block!important;font-size:18px!important}.cueTop{padding-left:0!important}.cueNav{display:none!important}.coutureBottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:65;background:#f9fbf4f5;backdrop-filter:blur(20px);border-top:1px solid #d9e2d0;justify-content:space-around}.coutureBottom a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#86987a;min-width:46px}.coutureBottom a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}.coutureBottom a.active{color:#234e34}.coutureBottom a.active svg{stroke-width:2.4}.menuPanel{padding-bottom:80px!important}.editionHead h1{font-size:44px}.editionDate{min-width:100px}.editionTicket{padding:25px}.editionMetric{padding:22px 16px}.editionExplore{gap:8px}.editionExplore a{padding:12px}.editionExplore small{font-size:10px}}
 @media(max-width:620px){.wrap{padding:22px 16px 100px!important}.cueTopInner{padding:9px 13px!important}.cueLogo{width:30px!important;height:30px!important}.cueBrand b{display:none!important}.editionHead{margin:4px 0 23px;align-items:center}.editionHead h1{font-size:39px;letter-spacing:-1.7px;margin:9px 0}.editionHead p{font-size:11px;max-width:235px}.editionDate{min-width:68px;padding-left:12px;font-size:9px}.editionDate b{font-size:22px}.editionFeature{grid-template-columns:1fr;gap:12px}.editionTicket{min-height:245px;padding:25px}.editionTicket h2{font-size:43px}.editionMetrics{grid-template-columns:repeat(4,1fr);border-radius:12px}.editionMetric{padding:17px 9px}.editionMetric b{font-size:25px;letter-spacing:-1px}.editionMetric span{font-size:8px;line-height:1.35}.editionExplore{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:23px}.editionExplore a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 10px}.editionExplore em{display:none}.editionExplore b{font-size:11px}.editionExplore small{font-size:9px}.card{padding:17px!important;border-radius:13px!important;margin-bottom:15px!important}.hero h1{font-size:40px!important}.homeTrendGrid{gap:14px!important}.homeRecentRow{min-height:64px!important}.stats{grid-template-columns:repeat(2,1fr)!important}.personFactStrip{overflow:auto}.atlasHero h1{font-size:39px!important}.homeRecentHeader,.homeRecentRow{grid-template-columns:45px minmax(0,1fr)!important}.homeRecentNo{font-size:11px!important}.homeRecentMain strong{font-size:14px!important}.menuPanel{max-width:90vw!important}}
 @media(prefers-reduced-motion:no-preference){.editionExplore a,.btn,.bwHouse{transition:transform .18s,border-color .18s,background .18s}.editionTicket{animation:cueReveal .45s ease-out}@keyframes cueReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=87ddba03"></body></html>
+</style><style>.top.cueTop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}.cueTopInner{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}</style><script>document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll-target]");if(a){const d=document.getElementById(a.dataset.scrollTarget);if(d&&d.tagName==="DETAILS")d.open=true;}},true);</script><link rel="stylesheet" href="cuebook-ui.css?v=145c3ac0"></body></html>

@@ -36,6 +36,10 @@
     const page = location.hash.slice(1).split('?')[0].replace(/-\d+$/,'') || 'home';
     const parent = {show:'shows',person:'people',perf:'diary',edit:'diary',role:'roles',venue:'venues',entity:'entities',qa:'qa.html'};
     const active = main ? (page === 'qa' ? parent.qa : '#' + (parent[page] || page)) : file === 'companions.html' ? '#companions' : file;
+    for (const link of header.querySelectorAll('.cueHomeLinks a')) {
+      if(link.hash===active)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
     for (const link of dialog.querySelectorAll('a[data-destination]')) {
       if (link.dataset.destination === active) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
