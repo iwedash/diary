@@ -885,10 +885,6 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     display:flex; gap:12px; align-items:center; color:var(--gold); text-transform:uppercase;
     font-size:12px; font-weight:750; line-height:1.25; letter-spacing:.16em!important;
   }
-  #app .featureKicker::before, #app .ticketStage::before, #app .ticketStage::after {
-    content:''; width:17px; height:17px; background:currentColor;
-    clip-path:polygon(50% 0,61% 37%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 37%);
-  }
   #app .featureKicker span {
     border-left:1px solid #ead5bf66; padding-left:12px; font-weight:550; letter-spacing:.08em!important;
   }
@@ -937,18 +933,15 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     position:relative; width:100%; display:grid; place-items:center;
     filter:drop-shadow(2px 15px 15px #0c041b66); pointer-events:none;
   }
-  #app .ticketStage::before, #app .ticketStage::after { position:absolute; color:#ffcd93; }
-  #app .ticketStage::before { top:0; left:0; width:25px; height:25px; }
-  #app .ticketStage::after { bottom:4%; right:0; width:19px; height:19px; }
   #app .paperTicket {
-    display:grid; grid-template-columns:78% 22%; aspect-ratio:2.37; width:min(85%,480px);
-    border-radius:11px; transform:rotate(-5deg); color:var(--ink); container-type:inline-size;
+    display:grid; grid-template-columns:78% 22%; aspect-ratio:2.37; width:min(79%,448px);
+    border-radius:11px; color:var(--ink); container-type:inline-size;
     background:linear-gradient(100deg,#ffefd7,#fffaeb 75%,#fae8cc);
     mask:radial-gradient(10px at 78% 0, transparent 93%,black) top / 100% 51% no-repeat,
       radial-gradient(10px at 78% 100%, transparent 93%,black) bottom / 100% 51% no-repeat;
   }
   body #app .paperTicket>.showArtwork {
-    min-width:0; width:auto!important; height:auto!important; margin:7px;
+    min-width:0; width:auto!important; height:auto!important; margin:2.1cqw 5.23cqw;
     border:0!important; border-radius:6px!important; background:#131122!important;
   }
   #app .homeWidth .paperTicket>.showArtwork.hasArtwork::before {
@@ -977,8 +970,8 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     @property --spot { syntax:'<color>'; inherits:true; initial-value:#dc2256; }
     #app .homeFeature { transition:--spot .35s ease; }
     #app .paperTicket { transition:transform .3s ease; animation:cueTicketIn .3s ease-out; }
-    #app .featureLink:hover .paperTicket { transform:translateY(-3px) rotate(-3deg); }
-    @keyframes cueTicketIn { from { opacity:.25; transform:translateY(13px) rotate(-7deg); } }
+    #app .featureLink:hover .paperTicket { transform:translateY(-3px); }
+    @keyframes cueTicketIn { from { opacity:.25; transform:translateY(13px); } }
   }
 
   /* Four linked totals. */

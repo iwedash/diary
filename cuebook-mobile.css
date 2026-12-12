@@ -151,10 +151,8 @@
   #app .featureKicker{position:absolute;top:0;left:0;height:55px;font-size:11px;gap:9px;letter-spacing:.12em!important}
   #app .featureKicker span{padding-left:9px}
   #app .homeFeature .ticketStage{order:-1;margin:5px auto 11px;max-width:422px}
-  #app .ticketStage .paperTicket{width:82%;transform:rotate(-3deg);border-radius:9px}
-  html.cueFrame body #app .paperTicket>.showArtwork{margin:5px}
-  #app .homeWidth .featureLink .ticketStage::before{width:17px;height:17px;top:12%}
-  #app .homeWidth .featureLink .ticketStage::after{width:14px;height:14px;bottom:10%}
+  #app .ticketStage .paperTicket{width:77%;border-radius:9px}
+
   #app .homeFeature .ticketStub code{font-size:2.8cqw!important}
   html.cueFrame body #app .homeFeature h2{font-size:clamp(32px,9vw,42px)!important;padding:6px 0}
   html.cueFrame body #app .homeFeature h2.mediumTitle{font-size:clamp(25px,7vw,33px)!important}
