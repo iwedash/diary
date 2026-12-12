@@ -1,0 +1,2706 @@
+{
+  "id": 1256,
+  "sourceIndex": 1627,
+  "updatedAt": "2026-12-12T02:26:24.697868+00:00",
+  "countChanges": {
+    "appearanceCount": 8,
+    "peopleCount": 61,
+    "organizationCount": 14,
+    "performanceCount": 1,
+    "coverPoolsCount": 8,
+    "coverPoolCount": 8,
+    "productionManagementCount": 19,
+    "creativeCreditCount": 13,
+    "associateCreativeTeamCount": 6,
+    "musicStaffCount": 1,
+    "marketingAndPressCount": 6,
+    "expandedCreditsCount": 32,
+    "expandedCreditCount": 32,
+    "sourcesCount": 1,
+    "sourceCount": 1
+  },
+  "parts": {
+    "cast.json": {
+      "appearances": [
+        {
+          "id": 21116,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 6702,
+          "roleId": 3501,
+          "roleRaw": "Karl Höcker & others",
+          "roleNormalized": "Karl Höcker and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 1,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Scott Barrow (Karl Höcker & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21117,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 3584,
+          "roleId": 3502,
+          "roleRaw": "Charlotte Schünzel & others",
+          "roleNormalized": "Charlotte Schünzel and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 2,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Michelle Beck (Charlotte Schünzel & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21118,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 1091,
+          "roleId": 3508,
+          "roleRaw": "Peter Wirths & others",
+          "roleNormalized": "Peter Wirths and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 3,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Michael Cerveris (Peter Wirths & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21119,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 6704,
+          "roleId": 3503,
+          "roleRaw": "Judy Cohen & others",
+          "roleNormalized": "Judy Cohen and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 4,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Kathleen Chalfant (Judy Cohen & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21120,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 23693,
+          "roleId": 3506,
+          "roleRaw": "Rebecca Erbelding & others",
+          "roleNormalized": "Rebecca Erbelding and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 5,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Delia Cunningham (Rebecca Erbelding & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21121,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 9075,
+          "roleId": 3507,
+          "roleRaw": "Rainer Höss & others",
+          "roleNormalized": "Rainer Höss and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 6,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Brandon Flynn (Rainer Höss & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21122,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 6624,
+          "roleId": 3505,
+          "roleRaw": "Melita Maschmann & others",
+          "roleNormalized": "Melita Maschmann and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 7,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Montego Glover (Melita Maschmann & others)",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 21123,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "personId": 19360,
+          "roleId": 3504,
+          "roleRaw": "Tilman Taube & others",
+          "roleNormalized": "Tilman Taube and others",
+          "appearanceType": "principal",
+          "alsoEnsemble": false,
+          "displayOrder": 8,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Conrad Ricamora (Tilman Taube & others)",
+          "evidenceStatus": "program-listed"
+        }
+      ]
+    },
+    "core.json": {
+      "people": {
+        "23692": {
+          "id": 23692,
+          "name": "Marrick Smith",
+          "sortName": "Marrick Smith",
+          "kinds": [
+            "performer"
+          ],
+          "sourceRef": 1627
+        },
+        "23693": {
+          "id": 23693,
+          "name": "Delia Cunningham",
+          "sortName": "Delia Cunningham",
+          "kinds": [
+            "performer"
+          ],
+          "sourceRef": 1627
+        },
+        "23694": {
+          "id": 23694,
+          "name": "Frances Uku",
+          "sortName": "Frances Uku",
+          "kinds": [
+            "creative"
+          ],
+          "sourceRef": 1627
+        },
+        "23695": {
+          "id": 23695,
+          "name": "Bruce Roberts",
+          "sortName": "Bruce Roberts",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23696": {
+          "id": 23696,
+          "name": "Sue Vaccaro",
+          "sortName": "Sue Vaccaro",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23697": {
+          "id": 23697,
+          "name": "Ricky Stevens",
+          "sortName": "Ricky Stevens",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23698": {
+          "id": 23698,
+          "name": "Michael Hormel",
+          "sortName": "Michael Hormel",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23699": {
+          "id": 23699,
+          "name": "Barbara Cohen",
+          "sortName": "Barbara Cohen",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23700": {
+          "id": 23700,
+          "name": "Rodgin Cohen",
+          "sortName": "Rodgin Cohen",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23701": {
+          "id": 23701,
+          "name": "Gilbert Garcia",
+          "sortName": "Gilbert Garcia",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23702": {
+          "id": 23702,
+          "name": "Deedee Garcia",
+          "sortName": "Deedee Garcia",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23703": {
+          "id": 23703,
+          "name": "Michael Lamon",
+          "sortName": "Michael Lamon",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23704": {
+          "id": 23704,
+          "name": "Craig Haffner",
+          "sortName": "Craig Haffner",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23705": {
+          "id": 23705,
+          "name": "Sherry Wright",
+          "sortName": "Sherry Wright",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23706": {
+          "id": 23706,
+          "name": "Kathy Bernstein",
+          "sortName": "Kathy Bernstein",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23707": {
+          "id": 23707,
+          "name": "Gene Bernstein",
+          "sortName": "Gene Bernstein",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23708": {
+          "id": 23708,
+          "name": "Paul F. Burchett",
+          "sortName": "Paul F. Burchett",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23709": {
+          "id": 23709,
+          "name": "Dale M. Cendali",
+          "sortName": "Dale M. Cendali",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23710": {
+          "id": 23710,
+          "name": "Marvin Rosen",
+          "sortName": "Marvin Rosen",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23711": {
+          "id": 23711,
+          "name": "Kay Gurtin",
+          "sortName": "Kay Gurtin",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23712": {
+          "id": 23712,
+          "name": "Bill Gurtin",
+          "sortName": "Bill Gurtin",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23713": {
+          "id": 23713,
+          "name": "Doc Zorthian",
+          "sortName": "Doc Zorthian",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23714": {
+          "id": 23714,
+          "name": "Maya Post",
+          "sortName": "Maya Post",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23715": {
+          "id": 23715,
+          "name": "JJ Powell",
+          "sortName": "JJ Powell",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23716": {
+          "id": 23716,
+          "name": "Stephen Soucy",
+          "sortName": "Stephen Soucy",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23717": {
+          "id": 23717,
+          "name": "Joseph Johnson",
+          "sortName": "Joseph Johnson",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23718": {
+          "id": 23718,
+          "name": "Timothy C. Wu",
+          "sortName": "Timothy C. Wu",
+          "kinds": [
+            "producer"
+          ],
+          "sourceRef": 1627
+        },
+        "23719": {
+          "id": 23719,
+          "name": "Catie Wilkerson",
+          "sortName": "Catie Wilkerson",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23720": {
+          "id": 23720,
+          "name": "Richard Leigh-Nilsen",
+          "sortName": "Richard Leigh-Nilsen",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23721": {
+          "id": 23721,
+          "name": "Jacob Russell",
+          "sortName": "Jacob Russell",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23722": {
+          "id": 23722,
+          "name": "Zena Hinds",
+          "sortName": "Zena Hinds",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23723": {
+          "id": 23723,
+          "name": "Katie Wagner",
+          "sortName": "Katie Wagner",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23724": {
+          "id": 23724,
+          "name": "Jose Pelegri",
+          "sortName": "Jose Pelegri",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23725": {
+          "id": 23725,
+          "name": "Perseis J. Grant",
+          "sortName": "Perseis J. Grant",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23726": {
+          "id": 23726,
+          "name": "Ben Sanford",
+          "sortName": "Ben Sanford",
+          "kinds": [
+            "production"
+          ],
+          "sourceRef": 1627
+        },
+        "23727": {
+          "id": 23727,
+          "name": "Niiamar Felder",
+          "sortName": "Niiamar Felder",
+          "kinds": [
+            "creative"
+          ],
+          "sourceRef": 1627
+        },
+        "23728": {
+          "id": 23728,
+          "name": "Andrea Lodge",
+          "sortName": "Andrea Lodge",
+          "kinds": [
+            "musician"
+          ],
+          "sourceRef": 1627
+        },
+        "23729": {
+          "id": 23729,
+          "name": "Evie Freeman",
+          "sortName": "Evie Freeman",
+          "kinds": [
+            "marketing"
+          ],
+          "sourceRef": 1627
+        },
+        "23730": {
+          "id": 23730,
+          "name": "Tracee Herbert",
+          "sortName": "Tracee Herbert",
+          "kinds": [
+            "marketing"
+          ],
+          "sourceRef": 1627
+        },
+        "23731": {
+          "id": 23731,
+          "name": "Carly Van Houten",
+          "sortName": "Carly Van Houten",
+          "kinds": [
+            "marketing"
+          ],
+          "sourceRef": 1627
+        },
+        "23732": {
+          "id": 23732,
+          "name": "Vanessa Vivas",
+          "sortName": "Vanessa Vivas",
+          "kinds": [
+            "marketing"
+          ],
+          "sourceRef": 1627
+        },
+        "23733": {
+          "id": 23733,
+          "name": "Stephen Simpson",
+          "sortName": "Stephen Simpson",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23734": {
+          "id": 23734,
+          "name": "Joe Pye",
+          "sortName": "Joe Pye",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23735": {
+          "id": 23735,
+          "name": "Don Cieslik",
+          "sortName": "Don Cieslik",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23736": {
+          "id": 23736,
+          "name": "Skye Richter",
+          "sortName": "Skye Richter",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23737": {
+          "id": 23737,
+          "name": "Sydney Dye",
+          "sortName": "Sydney Dye",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23738": {
+          "id": 23738,
+          "name": "Eileen Miller",
+          "sortName": "Eileen Miller",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23739": {
+          "id": 23739,
+          "name": "Tiffany Knight",
+          "sortName": "Tiffany Knight",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23740": {
+          "id": 23740,
+          "name": "Jamie Froemming",
+          "sortName": "Jamie Froemming",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23741": {
+          "id": 23741,
+          "name": "Elizabeth Villanova",
+          "sortName": "Elizabeth Villanova",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23742": {
+          "id": 23742,
+          "name": "Marissa Schaeffer",
+          "sortName": "Marissa Schaeffer",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23743": {
+          "id": 23743,
+          "name": "Susan Lee",
+          "sortName": "Susan Lee",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23744": {
+          "id": 23744,
+          "name": "Jerran Kowalski",
+          "sortName": "Jerran Kowalski",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23745": {
+          "id": 23745,
+          "name": "Stephan Hoyt",
+          "sortName": "Stephan Hoyt",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23746": {
+          "id": 23746,
+          "name": "Leigh Fondakowski",
+          "sortName": "Leigh Fondakowski",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23747": {
+          "id": 23747,
+          "name": "Jeffrey LaHoste",
+          "sortName": "Jeffrey LaHoste",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23748": {
+          "id": 23748,
+          "name": "Nicole Dancel",
+          "sortName": "Nicole Dancel",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23749": {
+          "id": 23749,
+          "name": "Anna Brosowsky",
+          "sortName": "Anna Brosowsky",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23750": {
+          "id": 23750,
+          "name": "Jess Zylstra",
+          "sortName": "Jess Zylstra",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23751": {
+          "id": 23751,
+          "name": "Allison Rosofsky",
+          "sortName": "Allison Rosofsky",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        },
+        "23752": {
+          "id": 23752,
+          "name": "Joanna Pisano",
+          "sortName": "Joanna Pisano",
+          "kinds": [
+            "staff"
+          ],
+          "sourceRef": 1627
+        }
+      },
+      "organizations": {
+        "1667": {
+          "id": 1667,
+          "name": "Tectonic Theater Project",
+          "sortName": "Tectonic Theater Project",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1668": {
+          "id": 1668,
+          "name": "Botwin-Ignal",
+          "sortName": "Botwin-Ignal",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1669": {
+          "id": 1669,
+          "name": "Theatre Truths",
+          "sortName": "Theatre Truths",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1670": {
+          "id": 1670,
+          "name": "Good Productions",
+          "sortName": "Good Productions",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1671": {
+          "id": 1671,
+          "name": "Brunish-Dress",
+          "sortName": "Brunish-Dress",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1672": {
+          "id": 1672,
+          "name": "CGMP Productions",
+          "sortName": "CGMP Productions",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1673": {
+          "id": 1673,
+          "name": "NextStage Productions",
+          "sortName": "NextStage Productions",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1674": {
+          "id": 1674,
+          "name": "Tiliarts",
+          "sortName": "Tiliarts",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1675": {
+          "id": 1675,
+          "name": "Miami New Drama",
+          "sortName": "Miami New Drama",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1676": {
+          "id": 1676,
+          "name": "FGS Global",
+          "sortName": "FGS Global",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1677": {
+          "id": 1677,
+          "name": "Flyspace PT",
+          "sortName": "Flyspace PT",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1678": {
+          "id": 1678,
+          "name": "Broadway Educational Alliance",
+          "sortName": "Broadway Educational Alliance",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1679": {
+          "id": 1679,
+          "name": "AF Creative Media",
+          "sortName": "AF Creative Media",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        },
+        "1680": {
+          "id": 1680,
+          "name": "NVK, Inc.",
+          "sortName": "NVK, Inc.",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1627
+        }
+      },
+      "performances": {
+        "1256": {
+          "id": 1256,
+          "showId": 323,
+          "venueId": 27,
+          "date": "2026-12-11",
+          "time": "Evening",
+          "type": "Broadway",
+          "ticketType": "Rush",
+          "ticketSource": "Rush",
+          "ticketPrice": 44,
+          "ticketCurrency": "USD",
+          "ticketQuantity": 1,
+          "seatLocation": {
+            "section": "Orchestra Left",
+            "row": "L",
+            "seat": "7",
+            "display": "Orchestra Left L7"
+          },
+          "sourceRef": 1627,
+          "performanceMetadata": {
+            "productionKey": "here-there-are-blueberries-broadway-2026",
+            "productionLabel": "Broadway · Ethel Barrymore Theatre",
+            "openingDate": "2026-11-09",
+            "intermissionCount": 0,
+            "intermission": "No intermission",
+            "programCaptured": "2026-12-11",
+            "programSourceRef": 1627,
+            "actualCastSourceRef": 1627,
+            "castEvidenceStatus": "Playbill cast as printed. No date-specific substitution notice supplied.",
+            "staffCaptureStatus": "partial"
+          }
+        }
+      }
+    },
+    "production-archive.json": {
+      "coverPools": [
+        {
+          "id": 4012,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Karl Höcker & others",
+          "roleIds": [
+            3501
+          ],
+          "personIds": [
+            23692
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4013,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Charlotte Schünzel & others",
+          "roleIds": [
+            3502
+          ],
+          "personIds": [
+            9761
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4014,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Peter Wirths & others",
+          "roleIds": [
+            3508
+          ],
+          "personIds": [
+            6707
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4015,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Judy Cohen & others",
+          "roleIds": [
+            3503
+          ],
+          "personIds": [
+            4455
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4016,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Rebecca Erbelding & others",
+          "roleIds": [
+            3506
+          ],
+          "personIds": [
+            9761
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4017,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Rainer Höss & others",
+          "roleIds": [
+            3507
+          ],
+          "personIds": [
+            23692
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4018,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Melita Maschmann & others",
+          "roleIds": [
+            3505
+          ],
+          "personIds": [
+            4455
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 4019,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "role": "Tilman Taube & others",
+          "roleIds": [
+            3504
+          ],
+          "personIds": [
+            6707
+          ],
+          "coverType": "understudy",
+          "listedOnly": true,
+          "countsAsSeen": false,
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "productionManagement": [
+        {
+          "id": 8626,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Executive Producer",
+          "personIds": [
+            11288
+          ],
+          "organizationIds": [
+            149
+          ],
+          "raw": "Chris Morey; 101 Productions, Ltd.",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8627,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Executive Producer Staff",
+          "personIds": [
+            11286,
+            15753,
+            11288,
+            11289,
+            11292,
+            17052,
+            11294,
+            11295,
+            11296,
+            17055,
+            23668,
+            23669,
+            17056,
+            17057,
+            17131,
+            23719
+          ],
+          "organizationIds": [
+            149
+          ],
+          "raw": "Wendy Orshan; Jeffrey M. Wilson; Chris Morey; Jeff Klein; Christopher Taggart; Marshall B. Purdy; Kathy Kim; Steve Supeck; Christine Stump; Joel Edwards; Faye Oyang; Ziyue Yang; Abigail Rosen; Stephanie Orta-Vázquez; Lily Perlmutter; Catie Wilkerson; 101 Productions, Ltd.",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8628,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "General Manager",
+          "personIds": [
+            21794
+          ],
+          "organizationIds": [
+            164
+          ],
+          "raw": "Hillel Friedman; Evan Bernardin Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8629,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "General Management",
+          "personIds": [
+            21793,
+            21794,
+            21795,
+            21777,
+            21796,
+            21797,
+            21798,
+            12814,
+            21799,
+            21765,
+            21800,
+            23720
+          ],
+          "organizationIds": [
+            164
+          ],
+          "raw": "Evan Bernardin; Hillel Friedman; Jenna Lazar; Sarah Battaglia; Will Blumberg; Parker Kaeding; Lico Whitfield; Leon Jones; Greta Swartz; Carlwell Redmon; Sage Kirwan; Richard Leigh-Nilsen; Evan Bernardin Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8630,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Company Manager",
+          "personIds": [
+            18153
+          ],
+          "organizationIds": [],
+          "raw": "Eric Armstrong",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8631,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Company Management Fellow",
+          "personIds": [
+            12454
+          ],
+          "organizationIds": [],
+          "raw": "Malachi Jakes",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8632,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Management",
+          "personIds": [
+            11430,
+            11434,
+            16398,
+            16397,
+            11432,
+            12695
+          ],
+          "organizationIds": [
+            211
+          ],
+          "raw": "Ryan Murphy; Nate Warren; Tess Vocalina; Livia Marcelino; Hannah Osborne Petersen; Christy Perez; Sightline Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8633,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Stage Manager",
+          "personIds": [
+            16476
+          ],
+          "organizationIds": [],
+          "raw": "Erin Gioia Albrecht",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8634,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Stage Manager",
+          "personIds": [
+            23721
+          ],
+          "organizationIds": [],
+          "raw": "Jacob Russell",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8635,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Producers",
+          "personIds": [
+            23722,
+            23723
+          ],
+          "organizationIds": [],
+          "raw": "Zena Hinds; Katie Wagner",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8636,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Assistants",
+          "personIds": [
+            22049,
+            23724,
+            23725,
+            23726
+          ],
+          "organizationIds": [],
+          "raw": "Sidney Rubinowicz; Jose Pelegri; Perseis J. Grant; Ben Sanford",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8637,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Casting Staff",
+          "personIds": [
+            10097,
+            19382,
+            19383,
+            19385,
+            19384
+          ],
+          "organizationIds": [
+            1284
+          ],
+          "raw": "Stephanie Yankwitt, CSA; Margaret Dunn, CSA; Tanis Parenteau; Angel Hoyang; Nia Smith; Yankwitt & Company Casting",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8638,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Legal Counsel",
+          "personIds": [
+            16900,
+            12418,
+            12419,
+            12420,
+            12421,
+            12422,
+            12423,
+            12424
+          ],
+          "organizationIds": [
+            230
+          ],
+          "raw": "Loren Plotkin; Conrad Rippy; Susan Mindell; Daniel Watkins; Emily Erstling; Kevin Hess; Cris Criswell; Lindsay Mantell; Levine Plotkin LLP",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8639,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Insurance",
+          "personIds": [
+            12950
+          ],
+          "organizationIds": [
+            196
+          ],
+          "raw": "Rebecca La Fazia; Relation Insurance",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8640,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Accountant",
+          "personIds": [
+            11749,
+            14788,
+            14790,
+            14789,
+            14791,
+            23557
+          ],
+          "organizationIds": [
+            195
+          ],
+          "raw": "Robert Fried; Karen Kowgios; Scott Bartolf; Anthony Moore; Lara Waldner; Alex Holderbaum; WithumSmith+Brown",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8641,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Merchandising",
+          "personIds": [],
+          "organizationIds": [
+            534
+          ],
+          "raw": "Creative Goods",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8642,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Bookkeeping",
+          "personIds": [],
+          "organizationIds": [
+            995
+          ],
+          "raw": "Broadway Bookkeeping",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8643,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Payroll",
+          "personIds": [],
+          "organizationIds": [
+            611
+          ],
+          "raw": "Checks & Balances Payroll Inc.",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 8644,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Banking",
+          "personIds": [],
+          "organizationIds": [
+            1008
+          ],
+          "raw": "JP Morgan Chase / Howard Jones",
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "productionMetadataSnapshots": [
+        {
+          "id": 393,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "label": "Here There Are Blueberries — Broadway 2026",
+          "openingDate": "2026-11-09",
+          "intermissionCount": 0,
+          "summary": "December 11, 2026 evening at the Ethel Barrymore Theatre. Orchestra Left L7, $44 rush. Playbill cast as printed. No date-specific substitution notice supplied.",
+          "staffCaptureStatus": "partial"
+        }
+      ],
+      "programArchive": [
+        {
+          "id": 267,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "dateCaptured": "2026-12-11",
+          "sections": {
+            "sourceImages": {
+              "title": "IMG_5338.jpeg",
+              "cast": "IMG_5339.jpeg",
+              "staff": "IMG_5340.jpeg",
+              "staffDetail": "IMG_5341.jpeg"
+            },
+            "attendance": "December 11, 2026 evening at the Ethel Barrymore Theatre. Orchestra Left L7, $44 rush.",
+            "printedCast": "Scott Barrow (Karl Höcker & others)\nMichelle Beck (Charlotte Schünzel & others)\nMichael Cerveris (Peter Wirths & others)\nKathleen Chalfant (Judy Cohen & others)\nDelia Cunningham (Rebecca Erbelding & others)\nBrandon Flynn (Rainer Höss & others)\nMontego Glover (Melita Maschmann & others)\nConrad Ricamora (Tilman Taube & others)",
+            "standbysSwingsUnderstudies": "Jeanne Sakata — Judy Cohen & others, Melita Maschmann & others\nAnna Shafer — Charlotte Schünzel & others, Rebecca Erbelding & others\nMarrick Smith — Karl Höcker & others, Rainer Höss & others\nGrant James Varjas — Peter Wirths & others, Tilman Taube & others",
+            "atThisPerformance": "Playbill cast as printed. No date-specific substitution notice supplied.",
+            "intermission": "Performed without an intermission.",
+            "production": "A co-production with La Jolla Playhouse. The world premiere was produced in 2022 by La Jolla Playhouse.",
+            "theatre": "Ethel Barrymore Theatre, a Shubert Organization theatre. Robert E. Wankel, Chairman and CEO. Jeff T. Daniel, President. Charles Flateman, Executive Vice President.",
+            "specialThanks": "Dedicated to Jeffrey Ressler. The producers acknowledge Tom Schumacher and Orin Wolf."
+          },
+          "staffCaptureStatus": "partial"
+        }
+      ]
+    },
+    "credits.json": {
+      "creativeCredits": [
+        {
+          "id": 19768,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Playwright",
+          "personIds": [
+            6435,
+            9747
+          ],
+          "organizationIds": [],
+          "raw": "Moisés Kaufman; Amanda Gronich",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19769,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Conceived By",
+          "personIds": [
+            6435
+          ],
+          "organizationIds": [],
+          "raw": "Moisés Kaufman",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19770,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Director",
+          "personIds": [
+            6435
+          ],
+          "organizationIds": [],
+          "raw": "Moisés Kaufman",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19771,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Devised With",
+          "personIds": [
+            6702,
+            9750,
+            23694,
+            6707
+          ],
+          "organizationIds": [
+            1667
+          ],
+          "raw": "Scott Barrow; Amy Marie Seidel; Frances Uku; Grant James Varjas; Tectonic Theater Project",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19772,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Scenic Design",
+          "personIds": [
+            809
+          ],
+          "organizationIds": [],
+          "raw": "Derek McLane",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19773,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Costume Design",
+          "personIds": [
+            1846
+          ],
+          "organizationIds": [],
+          "raw": "Dede Ayite",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19774,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Lighting Design",
+          "personIds": [
+            6709
+          ],
+          "organizationIds": [],
+          "raw": "David Lander",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19775,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Sound Design",
+          "personIds": [
+            6710
+          ],
+          "organizationIds": [],
+          "raw": "Bobby McElver",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19776,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Projection Design",
+          "personIds": [
+            6711
+          ],
+          "organizationIds": [],
+          "raw": "David Bengali",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19777,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Director",
+          "personIds": [
+            9750
+          ],
+          "organizationIds": [],
+          "raw": "Amy Marie Seidel",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19778,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Dramaturg",
+          "personIds": [
+            9750
+          ],
+          "organizationIds": [],
+          "raw": "Amy Marie Seidel",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19779,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Casting",
+          "personIds": [
+            10097
+          ],
+          "organizationIds": [
+            1284
+          ],
+          "raw": "Stephanie Yankwitt, CSA; Yankwitt & Company Casting",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 19780,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Hair & Makeup Consultant",
+          "personIds": [
+            2488
+          ],
+          "organizationIds": [],
+          "raw": "J. Jared Janas",
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "aboveTitleProducers": [
+        {
+          "id": 2096,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            1667
+          ],
+          "raw": "Tectonic Theater Project",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2097,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            428
+          ],
+          "raw": "Brian & Dayna Lee",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2098,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23695,
+            23696,
+            23697
+          ],
+          "organizationIds": [],
+          "raw": "Bruce Roberts; Sue Vaccaro; Ricky Stevens",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2099,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "With",
+          "personIds": [
+            23698
+          ],
+          "organizationIds": [],
+          "raw": "Michael Hormel",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2100,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "In Association With",
+          "personIds": [],
+          "organizationIds": [
+            839
+          ],
+          "raw": "Midnight Theatricals",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2101,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            16113
+          ],
+          "organizationIds": [],
+          "raw": "Catherine Schreiber",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2102,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23699,
+            23700
+          ],
+          "organizationIds": [],
+          "raw": "Barbara Cohen; Rodgin Cohen",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2103,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23701,
+            23702
+          ],
+          "organizationIds": [],
+          "raw": "Gilbert Garcia; Deedee Garcia",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2104,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23703
+          ],
+          "organizationIds": [],
+          "raw": "Michael Lamon",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2105,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            13330
+          ],
+          "organizationIds": [],
+          "raw": "Linda B. Rubin",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2106,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23704,
+            23705
+          ],
+          "organizationIds": [],
+          "raw": "Craig Haffner; Sherry Wright",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2107,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            495
+          ],
+          "raw": "Winkler & Smalberg",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2108,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            1668
+          ],
+          "raw": "Botwin-Ignal",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2109,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            13322
+          ],
+          "organizationIds": [],
+          "raw": "Stephanie P. McClelland",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2110,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            14212
+          ],
+          "organizationIds": [],
+          "raw": "Jeffrey Sine",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2111,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            1669
+          ],
+          "raw": "Theatre Truths",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2112,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            20863
+          ],
+          "organizationIds": [],
+          "raw": "Elizabeth Armstrong",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2113,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            21405
+          ],
+          "organizationIds": [
+            1670
+          ],
+          "raw": "Patty Baker; Good Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2114,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23706,
+            23707
+          ],
+          "organizationIds": [],
+          "raw": "Kathy Bernstein; Gene Bernstein",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2115,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23708
+          ],
+          "organizationIds": [
+            1671
+          ],
+          "raw": "Paul F. Burchett; Brunish-Dress",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2116,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23709,
+            10698
+          ],
+          "organizationIds": [],
+          "raw": "Dale M. Cendali; Carson Gleberman",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2117,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            1672
+          ],
+          "raw": "CGMP Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2118,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            14702,
+            23710
+          ],
+          "organizationIds": [],
+          "raw": "Jamie deRoy; Marvin Rosen",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2119,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            422
+          ],
+          "raw": "Frankly Spoken Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2120,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23711,
+            23712
+          ],
+          "organizationIds": [],
+          "raw": "Kay Gurtin; Bill Gurtin",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2121,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            16399
+          ],
+          "organizationIds": [],
+          "raw": "Ruth Hendel",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2122,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23503
+          ],
+          "organizationIds": [
+            1504
+          ],
+          "raw": "Hershel Kleinberg; D’Angora Padgett",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2123,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            17768,
+            23713
+          ],
+          "organizationIds": [],
+          "raw": "Heni Koenigsberg; Doc Zorthian",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2124,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            493
+          ],
+          "raw": "No Guarantees Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2125,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            2262
+          ],
+          "organizationIds": [],
+          "raw": "Jonah Platt",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2126,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23714
+          ],
+          "organizationIds": [
+            1291
+          ],
+          "raw": "Maya Post; Silva Theatrical Group",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2127,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23715
+          ],
+          "organizationIds": [],
+          "raw": "JJ Powell",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2128,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            591
+          ],
+          "raw": "Sonia Friedman Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2129,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23716,
+            23717
+          ],
+          "organizationIds": [],
+          "raw": "Stephen Soucy; Joseph Johnson",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2130,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            13320
+          ],
+          "organizationIds": [
+            1673
+          ],
+          "raw": "Kyle Valentine; NextStage Productions",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2131,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            17891
+          ],
+          "organizationIds": [],
+          "raw": "Alexander Robertson",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2132,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            1674
+          ],
+          "raw": "Tiliarts",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2133,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [
+            23718
+          ],
+          "organizationIds": [],
+          "raw": "Timothy C. Wu",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2134,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            1675
+          ],
+          "raw": "Miami New Drama",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2135,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            62
+          ],
+          "raw": "La Jolla Playhouse",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2136,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Producer",
+          "personIds": [],
+          "organizationIds": [
+            721
+          ],
+          "raw": "New York Theatre Workshop",
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "presentingOrganizations": [
+        {
+          "id": 272,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "organizationId": 62,
+          "relationship": "Co-production with",
+          "evidenceStatus": "program-listed"
+        }
+      ]
+    },
+    "program-credits.json": {
+      "associateCreativeTeam": [
+        {
+          "id": 2335,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Scenic Designer",
+          "personIds": [
+            10844
+          ],
+          "organizationIds": [],
+          "raw": "Rochele Mac",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2336,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Costume Designer",
+          "personIds": [
+            6687
+          ],
+          "organizationIds": [],
+          "raw": "Raphael Regan",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2337,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Assistant Costume Designer",
+          "personIds": [
+            23727
+          ],
+          "organizationIds": [],
+          "raw": "Niiamar Felder",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2338,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Lighting Designer",
+          "personIds": [
+            9752
+          ],
+          "organizationIds": [],
+          "raw": "Molly Tiede",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2339,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Sound Designers",
+          "personIds": [
+            9754,
+            11472
+          ],
+          "organizationIds": [],
+          "raw": "Salvador Zamora; Will Pickens",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 2340,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Projection Designers",
+          "personIds": [
+            17325,
+            9755
+          ],
+          "organizationIds": [],
+          "raw": "Stivo Arnoczy; Elizabeth Barrett",
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "musicStaff": [
+        {
+          "id": 1198,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Accordion Recording",
+          "personIds": [
+            23728
+          ],
+          "organizationIds": [],
+          "raw": "Andrea Lodge",
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "ticketingRevenue": [
+        {
+          "id": 101,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Ticketing & Revenue Director",
+          "personIds": [
+            10004
+          ],
+          "organizationIds": [],
+          "raw": "Brian DeVito",
+          "evidenceStatus": "program-listed",
+          "category": "Ticketing / Revenue"
+        }
+      ],
+      "marketingAndPress": [
+        {
+          "id": 893,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Public Relations",
+          "personIds": [
+            11516,
+            18426,
+            23729,
+            21458
+          ],
+          "organizationIds": [
+            19
+          ],
+          "raw": "Rick Miramontez; Aaron Meier; Evie Freeman; Haley Herman; DKC/O&M",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 894,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Advertising & Marketing",
+          "personIds": [
+            10904,
+            10903,
+            10905,
+            10906,
+            10911,
+            10908,
+            10912,
+            10914,
+            12705,
+            23730,
+            21460,
+            10916,
+            10915,
+            21461,
+            10917,
+            12709,
+            23731,
+            23732
+          ],
+          "organizationIds": [
+            10
+          ],
+          "raw": "Nick Pramik; Ilene Rosen; Pete Milano; Kara Carothers; Morgan Allen; Laura Ellis; Lisa Euker; Avery Brunkus; Gabriel Cooper; Tracee Herbert; Adina Hsu; Caitlin Gilby; Alexandra Gulyan; James McGowan; Robert Shapiro; Lawrence Simon; Carly Van Houten; Vanessa Vivas; RPM",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 895,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Social Media",
+          "personIds": [
+            9854,
+            12519,
+            12907,
+            16675,
+            16676,
+            21464,
+            12911,
+            12912,
+            21465,
+            12521,
+            21466,
+            12914
+          ],
+          "organizationIds": [
+            11
+          ],
+          "raw": "Mike Karns; Melanie Pateiro; Beverly Batzel; Ava Coploff; Kerri DeLisi; Felicia Fitzpatrick; Evan Kiel; Jacob Malizio; Nathan McMonigle; Taylor Merced; Remi Presky; Polina Sapershteyn; Marathon Digital",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 896,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Communications Consultant",
+          "personIds": [],
+          "organizationIds": [
+            1676
+          ],
+          "raw": "FGS Global",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 897,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Outreach Coordinator",
+          "personIds": [
+            15746
+          ],
+          "organizationIds": [],
+          "raw": "Rachel Weinstein",
+          "evidenceStatus": "program-listed"
+        },
+        {
+          "id": 898,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Photography",
+          "personIds": [
+            11812
+          ],
+          "organizationIds": [],
+          "raw": "Matt Murphy",
+          "evidenceStatus": "program-listed"
+        }
+      ],
+      "expandedCredits": [
+        {
+          "id": 16382,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Carpenter/House Carpenter",
+          "personIds": [
+            17085
+          ],
+          "organizationIds": [],
+          "raw": "Dave Campbell",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16383,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Electrician",
+          "personIds": [
+            15939
+          ],
+          "organizationIds": [],
+          "raw": "Patrick “Paddy J” Johnston",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16384,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Lighting Programmer",
+          "personIds": [
+            19380
+          ],
+          "organizationIds": [],
+          "raw": "Wylder Cooper",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16385,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Sound",
+          "personIds": [
+            20234,
+            4617
+          ],
+          "organizationIds": [],
+          "raw": "Tony Smolenski; Walter Trarbach",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16386,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "A1",
+          "personIds": [
+            23733
+          ],
+          "organizationIds": [],
+          "raw": "Stephen Simpson",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16387,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Video",
+          "personIds": [
+            21596
+          ],
+          "organizationIds": [],
+          "raw": "Peter Brucker",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16388,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Video/System Technician",
+          "personIds": [
+            23734
+          ],
+          "organizationIds": [],
+          "raw": "Joe Pye",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16389,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Video Programmer",
+          "personIds": [
+            21596,
+            23735
+          ],
+          "organizationIds": [],
+          "raw": "Peter Brucker; Don Cieslik",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16390,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Projection Content Editors",
+          "personIds": [
+            9249,
+            21984,
+            9756,
+            23736,
+            23737,
+            18630
+          ],
+          "organizationIds": [],
+          "raw": "Taylor Edelle Stuart; Jacqueline Reed; Luis Garcia; Skye Richter; Sydney Dye; Ted Boyce-Smith",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16391,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Props Supervisor",
+          "personIds": [
+            11961
+          ],
+          "organizationIds": [],
+          "raw": "Matthew Frew",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16392,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Production Props Associate",
+          "personIds": [
+            21943
+          ],
+          "organizationIds": [],
+          "raw": "Claire Kavanah",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16393,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Wardrobe Supervisor",
+          "personIds": [
+            23738
+          ],
+          "organizationIds": [],
+          "raw": "Eileen Miller",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16394,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Dresser",
+          "personIds": [
+            23739
+          ],
+          "organizationIds": [],
+          "raw": "Tiffany Knight",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16395,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Stitchers",
+          "personIds": [
+            23740,
+            23741
+          ],
+          "organizationIds": [],
+          "raw": "Jamie Froemming; Elizabeth Villanova",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16396,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Physical Therapy",
+          "personIds": [
+            23742
+          ],
+          "organizationIds": [
+            1677
+          ],
+          "raw": "Marissa Schaeffer; Flyspace PT",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16397,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Student Ticket Coordinator",
+          "personIds": [
+            23743
+          ],
+          "organizationIds": [
+            1678
+          ],
+          "raw": "Susan Lee; Broadway Educational Alliance",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16398,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Scenic",
+          "personIds": [],
+          "organizationIds": [
+            943
+          ],
+          "raw": "PRG",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16399,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Lighting",
+          "personIds": [],
+          "organizationIds": [
+            943
+          ],
+          "raw": "PRG",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16400,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Sound & Video",
+          "personIds": [],
+          "organizationIds": [
+            203
+          ],
+          "raw": "Sound Associates",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16401,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "U.S. Regional and Tour Watchout Programmers",
+          "personIds": [
+            9756,
+            23744,
+            23745
+          ],
+          "organizationIds": [],
+          "raw": "Luis Garcia; Jerran Kowalski; Stephan Hoyt",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16402,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Artistic Director — Tectonic Theater Project",
+          "personIds": [
+            6435
+          ],
+          "organizationIds": [],
+          "raw": "Moisés Kaufman",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16403,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Executive Director — Tectonic Theater Project",
+          "personIds": [
+            9749
+          ],
+          "organizationIds": [],
+          "raw": "Matt Joslyn",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16404,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Deputy Director and Chief of Staff — Tectonic Theater Project",
+          "personIds": [
+            23722
+          ],
+          "organizationIds": [],
+          "raw": "Zena Hinds",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16405,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Producer of New Work — Tectonic Theater Project",
+          "personIds": [
+            23723
+          ],
+          "organizationIds": [],
+          "raw": "Katie Wagner",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16406,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Chair of the Moment Work Institute — Tectonic Theater Project",
+          "personIds": [
+            23746
+          ],
+          "organizationIds": [],
+          "raw": "Leigh Fondakowski",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16407,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Director of International Programs — Tectonic Theater Project",
+          "personIds": [
+            23747
+          ],
+          "organizationIds": [],
+          "raw": "Jeffrey LaHoste",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16408,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Social Media & Marketing — Tectonic Theater Project",
+          "personIds": [
+            23748
+          ],
+          "organizationIds": [],
+          "raw": "Nicole Dancel",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16409,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Assistant to M. Joslyn — Tectonic Theater Project",
+          "personIds": [
+            23749
+          ],
+          "organizationIds": [],
+          "raw": "Anna Brosowsky",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16410,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Co-Founders & Producers — AF Creative Media",
+          "personIds": [],
+          "organizationIds": [
+            428,
+            1679
+          ],
+          "raw": "Brian & Dayna Lee; AF Creative Media",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16411,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Associate Producer — AF Creative Media",
+          "personIds": [
+            23750
+          ],
+          "organizationIds": [],
+          "raw": "Jess Zylstra",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16412,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Executive Assistant — AF Creative Media",
+          "personIds": [
+            23751
+          ],
+          "organizationIds": [],
+          "raw": "Allison Rosofsky",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        },
+        {
+          "id": 16413,
+          "performanceId": 1256,
+          "sourceRef": 1627,
+          "credit": "Business Management — AF Creative Media",
+          "personIds": [
+            14715,
+            23752
+          ],
+          "organizationIds": [
+            1680
+          ],
+          "raw": "Nate Koch; Joanna Pisano; NVK, Inc.",
+          "evidenceStatus": "program-listed",
+          "category": "Production Staff"
+        }
+      ]
+    },
+    "sources.json": {
+      "values": [
+        {
+          "title": "Here There Are Blueberries — December 11, 2026 evening",
+          "performanceId": 1256,
+          "dateCaptured": "2026-12-11",
+          "programImages": {
+            "title": "IMG_5338.jpeg",
+            "cast": "IMG_5339.jpeg",
+            "staff": "IMG_5340.jpeg",
+            "staffDetail": "IMG_5341.jpeg"
+          },
+          "attendance": "December 11, 2026 evening at the Ethel Barrymore Theatre. Orchestra Left L7, $44 rush.",
+          "castNormalized": "Scott Barrow (Karl Höcker & others), Michelle Beck (Charlotte Schünzel & others), Michael Cerveris (Peter Wirths & others), Kathleen Chalfant (Judy Cohen & others), Delia Cunningham (Rebecca Erbelding & others), Brandon Flynn (Rainer Höss & others), Montego Glover (Melita Maschmann & others), Conrad Ricamora (Tilman Taube & others)",
+          "castEvidenceStatus": "Playbill cast as printed. No date-specific substitution notice supplied.",
+          "understudies": "Jeanne Sakata — Judy Cohen & others, Melita Maschmann & others\nAnna Shafer — Charlotte Schünzel & others, Rebecca Erbelding & others\nMarrick Smith — Karl Höcker & others, Rainer Höss & others\nGrant James Varjas — Peter Wirths & others, Tilman Taube & others",
+          "artworkSource": "https://www.herethereareblueberries.com/"
+        }
+      ]
+    }
+  }
+}

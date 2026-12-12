@@ -74,6 +74,38 @@ async function loadFiles(files,base,cache,onProgress,phase,totalOffset,totalCoun
     return {file,data};
   }));
 }
+// Merge visit files in manifest order before resolving source references.
+// On consolidation, remove the folded visit files from the manifest.
+function appendVisitRows(parts,visits){
+  for(const visit of visits){
+    for(const {file,data} of parts){
+      const path=cuePath(file.path);
+      const addition=visit.parts[path];
+      if(!addition)continue;
+      for(const [name,rows] of Object.entries(addition)){
+        const existing=data[name];
+        if(Array.isArray(existing)){
+          if(name==='values'){
+            if(existing.length!==visit.sourceIndex)throw Error('Unexpected source index for visit '+visit.id);
+          }else{
+            const ids=new Set(existing.map(row=>row.id));
+            if(rows.some(row=>ids.has(row.id)))throw Error('Duplicate '+name+' ID in visit '+visit.id);
+          }
+          existing.push(...rows);
+        }else{
+          for(const [id,row] of Object.entries(rows)){
+            if(Object.prototype.hasOwnProperty.call(existing,id))throw Error('Duplicate '+name+' ID '+id);
+            existing[id]=row;
+          }
+        }
+      }
+      if(path==='core.json'){
+        for(const [key,n] of Object.entries(visit.countChanges))data.meta[key]+=n;
+        if(visit.updatedAt>data.meta.updatedAt)data.meta.updatedAt=visit.updatedAt;
+      }
+    }
+  }
+}
 async function loadCuebookData(options={}){
   const cache=options.cache||'default';
   const onProgress=options.onProgress;
@@ -82,12 +114,15 @@ async function loadCuebookData(options={}){
   const manifest=await cueFetchJson(manifestPath,cache,30000);
   if(manifest.schemaVersion!==13)throw new Error(`Unsupported Cuebook schema ${manifest.schemaVersion}`);
   const base=manifestPath.slice(0,manifestPath.lastIndexOf('/')+1);
-  const jsonFiles=(manifest.files||[]).filter(isJsonFile);
+  const filesInBuild=manifest.files||[];
+  const jsonFiles=filesInBuild.filter(f=>f.kind!=='visit'&&isJsonFile(f));
+  const visits=await Promise.all(filesInBuild.filter(f=>f.kind==='visit').map(f=>cueFetchJson(base+f.path,cache)));
   // Spending reports need the attendance fields and corrections, without any cast or archive dictionaries from sidecar files.
   if(options.attendanceOnly){
     const files=jsonFiles.filter(f=>['core.json','attendance-overrides.json'].includes(cuePath(f.path)));
     if(!files.some(f=>cuePath(f.path)==='core.json'))throw new Error('Cuebook manifest is missing core.json');
     const parts=await loadFiles(files,base,cache,onProgress,'attendance',0,files.length);
+    appendVisitRows(parts,visits);
     const attendance=Object.assign({},...parts.map(part=>part.data));
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
@@ -96,6 +131,7 @@ async function loadCuebookData(options={}){
   const essential=jsonFiles.filter(f=>ESSENTIAL_PATHS.has(cuePath(f.path))||f===sourceMeta);
   const optional=jsonFiles.filter(f=>!essential.includes(f));
   const loaded=await loadFiles(essential,base,cache,onProgress,'essential',0,essential.length);
+  appendVisitRows(loaded,visits);
   const sourcePart=loaded.find(x=>isSourceFile(x.file,x.data));
   if(!sourcePart)throw new Error('Cuebook manifest is missing the source dictionary');
   const sources=Array.isArray(sourcePart.data)?sourcePart.data:(sourcePart.data.values||sourcePart.data.sources||[]);
@@ -111,6 +147,7 @@ async function loadCuebookData(options={}){
     db.__optionalLoadPromise=Promise.allSettled(optional.map(async file=>{
       const data=await cueFetchJson(base+file.path,cache,file.timeoutMs||90000);
       if(typeof onProgress==='function')onProgress({phase:'optional',file:file.path,loaded:null,total:optional.length});
+      appendVisitRows([{file,data}],visits);
       return {file,data:reviveSources(data,sources)};
     })).then(results=>{
       const failed=[];
