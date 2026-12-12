@@ -9,8 +9,8 @@ function castRoleLabel(label, alsoEnsemble, showTitle) {
   if (!named.length) return 'Ensemble';
 
   const role = named.join(' / ');
-  // & Juliet names each Player track. Keep its ensemble classification for grouping.
-  if (showTitle === '& Juliet') return role;
+  // Preserve ensemble classification while displaying the named track.
+  if (showTitle === '& Juliet' || showTitle === 'Schmigadoon!') return role;
   const hasSuffix = named.length !== tracks.length || alsoEnsemble;
   return hasSuffix && !/\bensemble\b/i.test(role) ? role + '/ensemble' : role;
 }
