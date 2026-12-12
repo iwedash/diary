@@ -1,10 +1,9 @@
 /* Cuebook mobile layouts */
 #cueDock,html.cueFrame .cueMast .cueDismiss{display:none}
 @font-face{font-family:"Cuebook Sans";src:url("fonts/dm-sans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:"Cuebook Serif";src:url("fonts/dm-serif-text.woff2") format("woff2");font-weight:400;font-display:swap}
 @media screen and (max-width:959px){
   html.cueFrame{
-    --phone-sans:"Cuebook Sans",Arial,sans-serif;--phone-serif:"Cuebook Serif",Georgia,serif;
+    --phone-sans:"Cuebook Sans",Arial,sans-serif;
     --phone-night:#111629;--phone-ink:#161d33;--phone-rose:#a22e51;--phone-gold:#ffcd94;--phone-paper:#fcfbf8;
     --phone-grey:#626576;--phone-line:#e2dfdb;--phone-dock:calc(62px + env(safe-area-inset-bottom));
     --phone-top:calc(57px + env(safe-area-inset-top));--phone-side:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
@@ -22,8 +21,8 @@
     width:100%!important;max-width:none!important;min-height:56px!important;padding:0!important;
     grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;
   }
-  html.cueFrame body .cueMast .cueMastBrand{gap:7px;font-family:var(--phone-serif)!important}
-  html.cueFrame body .cueMast .cueMastBrand b{display:inline;color:#fffaf0!important;font:400 25px/1 var(--phone-serif)!important;letter-spacing:-.04em!important}
+  html.cueFrame body .cueMast .cueMastBrand{gap:7px;font-family:var(--phone-sans)!important}
+  html.cueFrame body .cueMast .cueMastBrand b{display:inline;color:#fffaf0!important;font:680 25px/1 var(--phone-sans)!important;letter-spacing:-.04em!important}
   html.cueFrame body .cueMast .cueMastBrand img{width:30px;height:30px}
   html.cueFrame body .cueMast #globalSearch{
     max-width:345px;justify-self:end;width:100%;background:#ffffff0e!important;border:1px solid #ffffff48;border-radius:24px;flex-direction:row-reverse;min-width:0;
@@ -68,7 +67,7 @@
     padding:0 17px max(20px,env(safe-area-inset-bottom));background:var(--phone-paper)!important;
   }
   html.cueFrame body #cueMenu .cueMenuHeading{position:sticky;top:0;z-index:2;background:var(--phone-paper);padding:12px 0 6px}
-  html.cueFrame body #cueMenu h2{font:400 28px/1.2 var(--phone-serif);color:var(--phone-ink)}
+  html.cueFrame body #cueMenu h2{font:680 28px/1.2 var(--phone-sans);color:var(--phone-ink)}
   html.cueFrame body #cueMenu .cueMenuHeading button{background:#f0eae5!important;color:var(--phone-ink)!important;border:none;border-radius:50%}
   html.cueFrame body #cueMenu nav section{border-color:var(--phone-line);padding-top:13px;margin-top:5px}
   html.cueFrame body #cueMenu h3{font:700 12px/1.4 var(--phone-sans)!important;text-transform:uppercase;letter-spacing:.11em!important;color:var(--phone-rose)}
@@ -241,7 +240,7 @@
       border:none!important;border-radius:0!important;box-shadow:none!important;
       margin:0 calc(-1 * var(--phone-side)) 15px!important;width:auto!important;max-width:none!important;
       padding:18px var(--phone-side) 20px!important;gap:12px;align-items:center!important;
-      & h1{font:400 clamp(32px,8.9vw,41px)/1.06 var(--phone-serif)!important;letter-spacing:-.035em!important;color:#fffbf4!important;margin:0!important;overflow-wrap:anywhere}
+      & h1{font:680 clamp(32px,8.9vw,41px)/1.06 var(--phone-sans)!important;letter-spacing:-.035em!important;color:#fffbf4!important;margin:0!important;overflow-wrap:anywhere}
       & :is(div,p,span):not(.personMonogram,.venueIdentity442,.personRankBadge,.bwPassport span){color:#f5edf2!important}
       & :is(.personCompactSub,div>span,.bwCoverage small){font-size:13px!important}
     }
@@ -255,7 +254,7 @@
     & :is(.card,.personTimelineCard,.personFactStrip,.personTableCard,.statsTableCard,.statsTotals,.musicianCard,.recapFacts,.venueFacts442){
       background:#fff!important;border-color:var(--phone-line)!important;box-shadow:none!important;border-radius:13px!important;
     }
-    & :is(h2,.personTableHead,.statsTableHead h2,.sectionLine h2){font:400 21px/1.2 var(--phone-serif)!important;color:var(--phone-ink)!important;letter-spacing:-.022em!important}
+    & :is(h2,.personTableHead,.statsTableHead h2,.sectionLine h2){font:680 21px/1.2 var(--phone-sans)!important;color:var(--phone-ink)!important;letter-spacing:-.022em!important}
     & :is(select,textarea,input:not([type=checkbox],[type=radio])){border-color:#d4cecb!important;border-radius:8px!important;background-color:#fff!important;color:var(--phone-ink)!important}
     & :is(.btn,.segmented a,.segmented button,.bwTabs a){
       color:white!important;background:var(--phone-ink)!important;border:1px solid var(--phone-ink)!important;
@@ -358,11 +357,11 @@ html.cueFrame .phoneStudio,html.cueFrame #moreLists[hidden]{display:none!importa
     & :is(.hero,.controls.panel){background:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;max-width:none!important;overflow:visible!important;border-radius:0!important;position:relative!important;top:auto!important}
     & h1:not(.programFrame *){
       background:radial-gradient(ellipse at 95% 110%,#69324f,transparent 65%),linear-gradient(115deg,#13192e,#262743)!important;
-      color:#fffbf4!important;font:400 clamp(30px,8.5vw,40px)/1.07 var(--phone-serif)!important;
+      color:#fffbf4!important;font:680 clamp(30px,8.5vw,40px)/1.07 var(--phone-sans)!important;
       text-transform:none!important;letter-spacing:-.035em!important;margin:0 calc(-1 * var(--phone-side)) 14px!important;
       padding:18px var(--phone-side) 20px!important;width:auto!important;max-width:none!important;
     }
-    & :is(h2,.perfTitle):not(.programFrame *){text-transform:none!important;letter-spacing:-.02em!important;font:400 21px/1.2 var(--phone-serif)!important;color:var(--phone-ink)!important}
+    & :is(h2,.perfTitle):not(.programFrame *){text-transform:none!important;letter-spacing:-.02em!important;font:680 21px/1.2 var(--phone-sans)!important;color:var(--phone-ink)!important}
     & :is(.hint,.chartNote,.perfMeta,.metricLabel,.tiny,.coverageText){font-size:13px!important;line-height:1.45!important;color:#575a6d!important;letter-spacing:normal!important}
     & :is(.tools,.toolbar,.actions,.controls){flex-wrap:wrap!important;gap:8px!important}
     & :is(.input,input:not([type=checkbox],[type=radio]),textarea,select){box-sizing:border-box!important;min-height:44px!important;max-width:100%!important;min-width:0!important;font:450 16px/1.25 var(--phone-sans)!important;border-radius:9px!important;border-color:#d2ccc9!important;background-color:#fff!important;color:var(--phone-ink)!important}

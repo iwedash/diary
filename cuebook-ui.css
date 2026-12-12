@@ -28,7 +28,7 @@ body #app .diaryFilters427{display:flex;flex-wrap:wrap;gap:7px}body #app .diaryF
 body #app .theatrePassport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}body #app .passportTile{display:flex!important;align-items:flex-start!important;flex-direction:column;gap:7px!important;min-height:94px!important;padding:10px!important;border-radius:8px!important;box-shadow:none!important;background:#fff!important;border:1px solid #d4e0ed!important;text-align:left;justify-content:flex-start!important}body #app .passportTile .passportName{font-size:12px!important;line-height:1.25!important;font-weight:600!important;min-height:30px;color:#162e49}.passportMetric{font-size:10px!important;font-weight:400!important;color:#495f76}.passportMetric b{font-size:15px!important;color:#245582}.passportFoot{font-size:9px!important;color:#495f76!important;font-weight:400!important}.passportTile.visited{border-top:3px solid #2c618e!important;background:#f6f9fc!important}.passportTile.unvisited{border-style:dashed!important;background:#f6f9fc!important}.passportTile.selected{outline:2px solid #2c618e!important;outline-offset:0!important}.bwHouse:hover{transform:none!important;box-shadow:none!important}.bwMapHeading .segmented{margin-left:auto}.bwMapHeading{align-items:center}.bwLegend{display:none!important}
 .statusLegend{font-size:11px;margin:0 0 9px;border-bottom:1px solid #eadcf1;padding:0 0 7px}.statusLegend summary{cursor:pointer;color:#86439d;font-size:11px;font-weight:600}.statusLegend>div{display:flex;flex-wrap:wrap;gap:9px 16px;padding-top:10px}.legendItem{display:flex;gap:6px;align-items:center;font-size:10px;color:#245582}.legendItem>b{display:inline-block;min-width:35px;text-align:center;padding:3px 5px;font-size:9px;border-radius:4px}.legendItem .cover-swing{background:#def3f5!important;color:#246d79!important}.legendItem .cover-understudy{background:#e2f0ee!important;color:#2e7269!important}.legendItem .cover-standby{background:#eee3f5!important;color:#6b378a!important}.legendItem .cover-alternate{background:#fbf0d8!important;color:#8b6520!important}.legendItem .cover-temporary,.legendItem .cover-replacement{background:#f5e8ed!important;color:#8f496b!important}
 .seatGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:6px;max-height:290px;overflow:auto}.seatGrid>a{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid #d4e0ed;border-radius:6px;text-decoration:none;color:#245582;font-size:11px}.seatGrid>a>span{font-size:10px;color:#495f76}.seatGrid>a[aria-current]{background:#eaf1f7;border-color:#7493b2}.seatVisit{border-bottom:1px solid #eaf1f7;padding-bottom:8px;margin-bottom:8px}.seatVisit>.quietAction{display:block;text-align:right;margin-top:5px}.seatNote{font-size:12px;color:#245582;margin:6px 8px;padding-left:8px;border-left:2px solid #7493b2}.recapFacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:12px}.recapFacts>div{background:#fff;border:1px solid #d4e0ed;border-radius:8px;padding:12px}.recapFacts b{display:block;font-size:20px;font-weight:650;color:#245582}.recapFacts span{font-size:10px;color:#495f76;display:block;margin-top:4px}.recapMoney{display:flex;flex-wrap:wrap;gap:18px}.recapMoney b{font-size:20px;color:#245582;display:block}.recapMoney span{font-size:11px;color:#495f76;display:block;margin-top:4px}.recapCaveat{font-size:10px;color:#495f76;margin-top:12px}.recapRankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.editVisitName{display:flex;gap:6px;flex-direction:column;margin:0 0 12px;font-size:13px}.editVisitName span{font-size:11px;color:#495f76}.visitEditor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.visitEditor>label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#495f76}.visitEditor input,.visitEditor select,.visitEditor textarea{width:100%;min-width:0!important;font-size:13px!important}.visitEditor>.wide{grid-column:1/-1}.visitEditor>.soloField{flex-direction:row;align-items:center;grid-column:1/-1}.soloField>input{width:16px;height:16px;min-height:0!important}.editReview>div{display:grid;grid-template-columns:110px 1fr 1fr;gap:9px;font-size:11px;border-bottom:1px solid #d4e0ed;padding:8px 0;overflow-wrap:anywhere}.editReview del{color:#495f76}.editReview ins{color:#217780;text-decoration:none}.draftScope,.offlineNote{font-size:12px;color:#495f76;line-height:1.5}.localDraft{font-size:10px;color:#245582;display:block;margin-top:10px}.correctionRow{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid #eaf1f7;font-size:12px}.correctionRow span{font-size:10px;color:#495f76}.githubSteps{margin-top:12px;font-size:12px}.githubSteps ol{padding-left:20px;line-height:1.6;color:#495f76}.githubSteps textarea{display:block;width:100%;min-height:240px;font:11px/1.5 monospace!important;padding:10px}.cueToast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#142f50;color:white;border-radius:8px;padding:9px 14px;font-size:12px;z-index:100;max-width:90vw}
+.editVisitName{display:flex;gap:6px;flex-direction:column;margin:0 0 12px;font-size:13px}.editVisitName span{font-size:11px;color:#495f76}.visitEditor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.visitEditor>label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#495f76}.visitEditor input,.visitEditor select,.visitEditor textarea{width:100%;min-width:0!important;font-size:13px!important}.visitEditor>.wide{grid-column:1/-1}.visitEditor>.soloField{flex-direction:row;align-items:center;grid-column:1/-1}.soloField>input{width:16px;height:16px;min-height:0!important}.editReview>div{display:grid;grid-template-columns:110px 1fr 1fr;gap:9px;font-size:11px;border-bottom:1px solid #d4e0ed;padding:8px 0;overflow-wrap:anywhere}.editReview del{color:#495f76}.editReview ins{color:#217780;text-decoration:none}.draftScope,.offlineNote{font-size:12px;color:#495f76;line-height:1.5}.localDraft{font-size:10px;color:#245582;display:block;margin-top:10px}.correctionRow{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid #eaf1f7;font-size:12px}.correctionRow span{font-size:10px;color:#495f76}.githubSteps{margin-top:12px;font-size:12px}.githubSteps ol{padding-left:20px;line-height:1.6;color:#495f76}.githubSteps textarea{display:block;width:100%;min-height:240px;font:11px/1.5 'Cuebook Sans',Arial,sans-serif!important;padding:10px}.cueToast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#142f50;color:white;border-radius:8px;padding:9px 14px;font-size:12px;z-index:100;max-width:90vw}
 @media(prefers-reduced-motion:no-preference){body #app.wrap{animation:cueAppear .16s ease-out}.btn,a,input,select{transition:background-color .12s,border-color .12s,box-shadow .12s}.btn:active,.segmented a:active{filter:brightness(.93)}}@keyframes cueAppear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1000px){.recapFacts{grid-template-columns:repeat(3,1fr)}.recapRankings{grid-template-columns:1fr}.theatrePassport{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:600px){body #app .theatrePassport{grid-template-columns:repeat(2,minmax(0,1fr))!important}body #app .bwMapHeading{gap:7px}.bwMapHeading h2{font-size:14px!important}.bwMapHeading .segmented a{font-size:10px;padding:5px 7px}.visitEditor{grid-template-columns:1fr 1fr}.editReview>div{grid-template-columns:1fr 1fr}.editReview b{grid-column:1/-1}.recapFacts>div{padding:9px}.recapFacts b{font-size:18px}.rankedArtwork{grid-template-columns:16px 60px minmax(0,1fr) 30px!important}body #app .diaryVisit{grid-template-columns:27px 50px minmax(0,1fr) 43px!important;gap:6px!important}.diaryVisit .showArtwork{width:50px;height:38px}body #app .diaryVisitTitle strong{font-size:12px!important}body #app .diaryVisitTicket{font-size:10px!important}.heatGrid{grid-auto-columns:8px;grid-template-rows:repeat(7,8px);gap:3px;min-width:580px}.diaryFilters427>input{flex-basis:100%!important}.diaryFilters427>select{flex-basis:42%!important}.diaryFilters427>select[name=companion]{flex-basis:100%!important}.diaryMonth427 .diaryVisitTitle small{font-size:9px!important}.heatmapCard{padding:10px!important}}
@@ -830,15 +830,11 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   font-family:'Cuebook Sans'; src:url('fonts/dm-sans.woff2') format('woff2');
   font-weight:100 1000; font-display:swap;
 }
-@font-face {
-  font-family:'Cuebook Serif'; src:url('fonts/dm-serif-text.woff2') format('woff2');
-  font-weight:400; font-display:swap;
-}
 @media screen {
   html.cueFrame body[data-view="home"] {
     --ink:#161d33; --muted:#626576; --rose:#a73254; --gold:#ffcd94; --rule:#e2dfdb;
     --paper:#fcfbf8; --night:#111629; --width:min(1180px,92vw);
-    --display:'Cuebook Serif',Georgia,serif;
+    --display:'Cuebook Sans',Arial,sans-serif;
     --cue-font:'Cuebook Sans',Arial,sans-serif;
     background:var(--paper)!important;
   }
@@ -849,7 +845,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   body[data-view="home"] #app .homeWidth,
   body[data-view="home"] .cueMastInner { width:var(--width); max-width:none; margin:auto; }
   body[data-view="home"] #app :is(.homeHistory,.homeYearBrowser,.homeShowRanks) h2 {
-    font:400 27px/1.15 var(--display)!important; color:var(--ink)!important;
+    font:680 27px/1.15 var(--display)!important; color:var(--ink)!important;
     margin:0!important; letter-spacing:-.025em!important;
   }
   body[data-view="home"] #app :is(.homeHistory,.homeShowRanks) .card {
@@ -897,7 +893,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     border-left:1px solid #ead5bf66; padding-left:12px; font-weight:550; letter-spacing:.08em!important;
   }
   body #app .homeFeature h2 {
-    font:400 clamp(58px,5.5vw,78px)/1.02 var(--display)!important; letter-spacing:-.04em!important;
+    font:680 clamp(58px,5.5vw,78px)/1.02 var(--display)!important; letter-spacing:-.04em!important;
     text-wrap:balance; overflow-wrap:anywhere; color:#fff9ef!important; margin:auto 0!important; padding:9px 0 6px;
   }
   body #app .homeFeature h2.mediumTitle { font-size:clamp(38px,3.6vw,50px)!important; }
@@ -959,7 +955,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     filter:blur(28px) brightness(.7);
   }
   body #app .paperTicket>.textArtwork>.artworkFallback {
-    font:400 9cqw/1 var(--display)!important; color:var(--gold)!important;
+    font:680 9cqw/1 var(--display)!important; color:var(--gold)!important;
     background:radial-gradient(ellipse at left,#652a4f,transparent 96%),var(--night);
     text-wrap:balance; overflow-wrap:anywhere;
   }
@@ -968,7 +964,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     flex-direction:column; gap:1cqw; text-transform:uppercase;
   }
   #app .ticketStub>span { font-size:3.7cqw; font-weight:850; letter-spacing:.16em!important; color:#a02a44; }
-  body #app .ticketStub>strong { font:400 12cqw/.87 var(--display)!important; letter-spacing:-.035em!important; }
+  body #app .ticketStub>strong { font:680 12cqw/.87 var(--display)!important; letter-spacing:-.035em!important; }
   #app .ticketStub>small { font-size:3.2cqw; font-weight:700; letter-spacing:.12em!important; }
   #app .ticketStub i {
     width:75%; margin:1.8cqw 0 .3cqw; height:6.6cqw;
@@ -976,7 +972,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
       transparent 5px 7px,currentColor 7px 8px,transparent 8px 9px,currentColor 9px 13px,transparent 13px 16px,
       currentColor 16px 18px,transparent 18px 19px,currentColor 19px 20px,transparent 20px 22px);
   }
-  #app .ticketStub code { font:600 2.3cqw/1 monospace!important; letter-spacing:.14em!important; }
+  #app .ticketStub code { font:600 2.3cqw/1 'Cuebook Sans',Arial,sans-serif!important; letter-spacing:.14em!important; }
   @media (prefers-reduced-motion:no-preference) {
     @property --spot { syntax:'<color>'; inherits:true; initial-value:#dc2256; }
     #app .homeFeature { transition:--spot .35s ease; }
@@ -994,7 +990,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
   }
   #app .homeTotals a:first-child { border:0; }
   body[data-view="home"] #app .homeTotals .homeIcon { color:var(--rose); width:24px; height:24px; stroke-width:1.6; }
-  #app .homeTotals b { font:400 34px/1.12 var(--display)!important; letter-spacing:-.025em!important; }
+  #app .homeTotals b { font:680 34px/1.12 var(--display)!important; letter-spacing:-.025em!important; }
   #app .homeTotals span { font-size:14px; color:#52505c; font-weight:550; }
   #app .homeTotals a:hover :is(b,span) { color:var(--rose); }
 
@@ -1109,7 +1105,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
     grid-template-columns:60px 1fr 20px; gap:14px; border-top:1px solid var(--rule); padding:10px 0;
   }
   #app .memoryVisit[hidden] { display:none; }
-  #app .memoryVisit time { font:400 22px/1.15 var(--display)!important; color:var(--rose); }
+  #app .memoryVisit time { font:680 22px/1.15 var(--display)!important; color:var(--rose); }
   #app .memoryVisit strong { font-size:15px; }
   #app .memoryVisit small { font-size:12px; margin-top:2px; }
   #app .memoryVisit .homeIcon { width:16px; color:#7b7885; }
@@ -1157,7 +1153,7 @@ body #app .diaryVisitTitle>.diaryCastMatch, #app .diaryCalendar .diaryCastMatch,
 html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) {
   --ink:#161d33; --muted:#626576; --rose:#a22e51; --gold:#ffcd94; --rule:#e2dfdb;
   --paper:#fcfbf8; --night:#111629; --width:min(1180px,92vw);
-  --display:'Cuebook Serif',Georgia,serif; --cue-font:'Cuebook Sans',Arial,sans-serif;
+  --display:'Cuebook Sans',Arial,sans-serif; --cue-font:'Cuebook Sans',Arial,sans-serif;
   background:var(--paper)!important;
 }
 html.cueFrame body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="diary"]) #app.wrap {
@@ -1191,7 +1187,7 @@ body:is([data-view="shows"],[data-view="show"],[data-view="perf"],[data-view="di
 #app .billInfo .allTitles svg{height:14px;width:14px;margin-left:-2px;stroke-width:2.3}
 #app .billInfo .allTitles:hover {text-decoration:underline;text-underline-offset:4px}
 html.cueFrame body #app .playbillBanner h1 {
-  color:#fff9ef!important;font:400 clamp(52px,5.2vw,76px)/1.03 var(--display)!important;
+  color:#fff9ef!important;font:680 clamp(52px,5.2vw,76px)/1.03 var(--display)!important;
   text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.035em!important;margin:9px 0 17px!important;
 }
 html.cueFrame body #app .playbillBanner h1.medium {font-size:clamp(40px,4.2vw,60px)!important}
@@ -1212,7 +1208,7 @@ body #app .billArt .showArtwork,#app .billMonogram {box-shadow:0 12px 32px #0708
 #app .billWidth .hasArtwork::before {content:'';position:absolute;inset:-14%;background:center / cover var(--art-image);filter:blur(13px) brightness(.7);z-index:0}
 body #app .billWidth .showArtwork img {height:100%!important;width:100%!important;object-fit:contain!important;background:none!important}
 #app .billMonogram {aspect-ratio:1.9;display:grid;place-items:center;background:repeating-linear-gradient(125deg,#18182f,#362043 15%,#211930 29%);outline:1px solid #fddbaa8a;outline-offset:-7px}
-#app .billMonogram span {font:400 clamp(44px,5.3vw,75px)/1 var(--display);color:var(--gold);letter-spacing:-.075em!important}
+#app .billMonogram span {font:680 clamp(44px,5.3vw,75px)/1 var(--display);color:var(--gold);letter-spacing:-.075em!important}
 #app .billBar {border-bottom:1px solid var(--rule);background:#f5f1ea}
 #app .billBar .billWidth {display:flex;align-items:center;justify-content:space-between;gap:20px}
 html.cueFrame body #app .billBar .showTabs {margin:0!important;gap:30px!important;border:0!important;flex-wrap:nowrap}
@@ -1238,7 +1234,7 @@ html.cueFrame #app .billWidth select,html.cueFrame #app .billWidth .billFind inp
 #app .billOverview section {min-width:0}
 #app .billHead {display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 13px;min-height:34px}
 html.cueFrame body #app .billBody :is(.billHead,.sliderHead,.companyVisitHeading,.companySnapshot) h2 {
-  margin:0!important;font:400 27px/1.15 var(--display)!important;
+  margin:0!important;font:680 27px/1.15 var(--display)!important;
   letter-spacing:-.025em!important;text-transform:none!important;color:var(--ink)!important;
 }
 #app .billHead>a,#app .billBar .playbillLast,#app .ribbonKey a,#app .billStub>a,body #app .billWidth .inkAction {
@@ -1290,7 +1286,7 @@ body #app .ribbonCurrent button {display:grid;place-items:center;width:35px;heig
 body #app .ribbonCurrent button:is(:hover,:focus-visible):enabled {background:#fffaf8!important}
 body #app .ribbonCurrent button:disabled {opacity:.35;cursor:default}
 #app #ribbonNow {text-align:center;overflow-wrap:anywhere}
-#app #ribbonNow strong {display:block;font:400 24px/1.15 var(--display);letter-spacing:-.015em!important}
+#app #ribbonNow strong {display:block;font:680 24px/1.15 var(--display);letter-spacing:-.015em!important}
 #app #ribbonNow a {text-decoration:none;color:var(--ink)}
 #app #ribbonNow>a {color:#695360;font-size:13px;margin-top:4px;display:inline-block}
 #app #ribbonNow a:hover {text-decoration:underline;text-underline-offset:3px}
@@ -1318,7 +1314,7 @@ html.cueFrame body #app .ribbonTrack input {position:absolute;display:block;inse
 #app .billStub {padding:24px 26px;overflow-wrap:anywhere}
 #app .billStub .billHead {padding-bottom:15px;border-bottom:1px solid #dabfbc;margin-bottom:20px}
 #app .stubDate {font-size:15px;color:var(--rose);font-weight:650;text-transform:capitalize}
-#app .billStub>strong {font:400 27px/1.17 var(--display);display:block;margin:5px 0}
+#app .billStub>strong {font:680 27px/1.17 var(--display);display:block;margin:5px 0}
 #app .billStub>span {display:block;padding-bottom:18px;color:#584651}
 #app .stubLine {padding:10px 0;border-top:1px solid #dac7c3;display:flex;justify-content:space-between;gap:12px}
 #app .stubLine b {text-align:right}
@@ -1349,19 +1345,19 @@ body #app .billFan a:is(:hover,:focus-visible) {z-index:3;filter:brightness(1.08
 #app .billTitle strong {display:block;overflow-wrap:anywhere;font:650 17px/1.24 var(--cue-font);letter-spacing:-.015em!important}
 #app .billTitle small {display:block;margin-top:4px;color:var(--muted);font-size:13px}
 #app .billTitleCount {min-width:43px;color:var(--muted);font-size:12px;text-align:right}
-#app .billTitleCount b {display:block;font:400 24px/1.05 var(--display);color:var(--rose)}
+#app .billTitleCount b {display:block;font:680 24px/1.05 var(--display);color:var(--rose)}
 #app .billTitle:hover strong {color:var(--rose);text-decoration:underline;text-underline-offset:4px}
 #app .billLibrary.shelf {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:24px 20px}
 #app .shelf .billTitle {grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;align-content:start}
 #app .shelf .showArtwork {grid-column:1/-1}
 #app .shelf .billTitle strong {font-size:15px}
 #app .shelf .billTitle small {font-size:12px}
-body #app .billLibrary .textArtwork .artworkFallback {font:400 16px/1 var(--display)!important;overflow-wrap:anywhere;text-align:center}
+body #app .billLibrary .textArtwork .artworkFallback {font:680 16px/1 var(--display)!important;overflow-wrap:anywhere;text-align:center}
 body #app .billLibrary.shelf .textArtwork .artworkFallback {font-size:23px!important}
 body #app .libraryBody #moreShows {margin:20px auto;display:flex;padding:10px 20px!important}
 body #app .billWidth .hasArtwork>img {position:absolute!important;inset:0;margin:0!important}
 body #app #ribbonNow strong a {font:inherit!important;letter-spacing:inherit!important}
-body #app .billWidth .billTitleCount b {font:400 23px/1 var(--display)!important}
+body #app .billWidth .billTitleCount b {font:680 23px/1 var(--display)!important}
 body #app .billWidth .billTitleCount {min-width:48px}
 #app .billFan {translate:0 -3px}
 #app .billTitle small {font-variant-numeric:tabular-nums}
@@ -1608,7 +1604,7 @@ html.cueFrame body #app .nightBanner h1.wide{font-size:clamp(27px,2.6vw,36px)!im
 }
 #app .nightStub time{text-align:center;display:grid;gap:1px;justify-items:center;padding:13px 0;font:700 14px/1.2 var(--cue-font);letter-spacing:.06em!important}
 #app .nightStub time b{letter-spacing:.16em!important;text-transform:uppercase;color:var(--rose)}
-#app .nightStub time strong{font:400 46px/1 var(--display);letter-spacing:-.04em!important}
+#app .nightStub time strong{font:680 46px/1 var(--display);letter-spacing:-.04em!important}
 #app .nightStub dl{display:grid;gap:7px;border-left:1px solid #c8aa88;margin:17px 0;padding:2px 17px}
 #app .nightStub dl div{display:grid;grid-template-columns:47px 1fr;gap:10px;align-items:baseline}
 #app .nightStub dt{font:700 10.5px/1.25 var(--cue-font);letter-spacing:.1em!important;text-transform:uppercase;color:#81574c}
@@ -1636,7 +1632,7 @@ html.cueFrame body #app .nightActions :is(a,button):hover{background:var(--rose)
 #app .nightMain{grid-column:1;grid-row:1;min-width:0}
 #app .nightMain :is(section,details,.castListBlock,.entityInlineDrawerRow),#app .nightRail [id]{scroll-margin-top:63px}
 html.cueFrame body #app .nightProgram :is(h2,.mobileReferenceDetails>summary span,.archiveCard>summary span){
-  font:400 26px/1.22 var(--display)!important;letter-spacing:-.025em!important;color:var(--ink)!important;margin:0!important}
+  font:680 26px/1.22 var(--display)!important;letter-spacing:-.025em!important;color:var(--ink)!important;margin:0!important}
 #app .nightProgram h2 a{color:var(--ink)}
 #app .nightProgram h2 svg,#app .nightCompare{color:var(--rose);font-weight:700}
 #app .nightChanges{background:linear-gradient(130deg,#f6e5e6,#fcefdc);border-radius:14px;padding:18px 21px 9px}
@@ -1654,7 +1650,7 @@ html.cueFrame body #app .nightChanges summary{display:flex;align-items:center;ju
 #app .nightOther svg{margin-left:auto;color:#787884}
 #app .nightHistory p{margin:3px 0 12px;color:var(--muted)}
 #app .nightCompare{display:inline-flex;gap:5px;align-items:center;margin:6px 0}
-#app .nightAnniversary .nightOther b{min-width:44px;font:400 19px/1 var(--display)}
+#app .nightAnniversary .nightOther b{min-width:44px;font:680 19px/1 var(--display)}
 #app .nightAnniversary h2+.nightOther{margin-top:12px}
 #app .nightRail a:hover{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
 #app .nightNotes p{white-space:pre-line;line-height:1.55;margin:8px 0 0}
@@ -1810,7 +1806,7 @@ html.cueFrame body #app .nightProgram .castListHead h3{text-transform:none!impor
 /* Keep the program controls in reach on long company lists. */
 html.cueFrame body[data-view=perf]{overflow-x:clip!important}
 html.cueFrame body #app .nightChanges summary{
-  font:400 clamp(20px,1.8vw,24px)/1.25 var(--display)!important;letter-spacing:-.02em!important;
+  font:680 clamp(20px,1.8vw,24px)/1.25 var(--display)!important;letter-spacing:-.02em!important;
   color:var(--ink)!important;cursor:pointer;list-style:none}
 #app .nightChanges summary::-webkit-details-marker{display:none}
 #app .nightChanges summary span{margin-left:auto}
@@ -1822,7 +1818,7 @@ html.cueFrame body #app .nightProgram .roleLine{display:block!important}
 html.cueFrame body #app .nightProgram .roleSuffix{font-size:.92em!important;color:#6b6976!important}
 html.cueFrame body #app .nightProgram .entityInlineDrawerRow{padding:0!important;border:0!important;background:none!important;max-width:100%}
 html.cueFrame body #app .nightProgram .entityInlineDrawer{background:#f4efe9!important;border:0!important;padding:14px!important;border-radius:8px!important;color:var(--ink)!important}
-html.cueFrame body #app .nightProgram .entityInlineTitle{font:400 21px/1.2 var(--display)!important;color:var(--ink)!important}
+html.cueFrame body #app .nightProgram .entityInlineTitle{font:680 21px/1.2 var(--display)!important;color:var(--ink)!important}
 html.cueFrame body #app .nightProgram .entityInlineChip{background:#fffaf5!important;border:1px solid #dfd8d2!important;color:var(--muted)!important;text-transform:none!important;font:550 12px/1.2 var(--cue-font)!important}
 html.cueFrame body #app .nightProgram .entityInlineChip:nth-child(-n+2){display:none!important}
 html.cueFrame body #app .nightProgram .profileLinkInline{color:#fff!important;background:var(--ink)!important;box-shadow:none!important;border:none!important;font:650 13px/1.25 var(--cue-font)!important}
@@ -1874,7 +1870,7 @@ html.cueFrame body #app .logBody .diaryTokens a{font:600 13px/1.25 var(--cue-fon
 html.cueFrame body #app .logBody :is(.logMonth,.calendarHeading) h2{
   display:flex;gap:15px;align-items:baseline;justify-content:flex-start;
   padding:0!important;margin:0 0 10px!important;letter-spacing:-.025em!important;
-  color:var(--ink)!important;font:400 26px/1.25 var(--display)!important}
+  color:var(--ink)!important;font:680 26px/1.25 var(--display)!important}
 html.cueFrame body #app .logMonth h2 time{font:inherit!important}
 html.cueFrame body #app .logBody h2 :is(span,small){font:500 13px/1 var(--cue-font)!important;color:var(--muted)!important}
 #app .logList{border-top:1px solid var(--rule)}
@@ -1885,7 +1881,7 @@ html.cueFrame body #app .logBody .logVisit{display:grid!important;align-items:ce
 html.cueFrame body #app .logBody .logVisit:hover{background:#f6f1ec!important}
 #app .logVisit:hover::before{content:'';background:var(--rose);height:70%;width:3px;position:absolute;left:-6px;border-radius:2px}
 #app .logVisit time{display:flex;gap:10px;align-items:center;font:650 13px/1.35 var(--cue-font);color:var(--ink)}
-#app .logVisit time b{font:400 27px/1 var(--display)!important;width:32px;text-align:center;color:var(--rose)}
+#app .logVisit time b{font:680 27px/1 var(--display)!important;width:32px;text-align:center;color:var(--rose)}
 #app .logVisit time small{display:block;font:500 12px/1.4 var(--cue-font);color:var(--muted);text-transform:capitalize}
 html.cueFrame body #app .logVisit>.showArtwork{aspect-ratio:1.87;width:100%!important;height:auto!important}
 #app .logTicket,#app .logTitle{display:grid;gap:2px;min-width:0}
@@ -1976,7 +1972,7 @@ body[data-view=home] #app .homeTill{
   color:var(--till-ink);font:500 13px/1.3 'Cuebook Sans',Arial,sans-serif;min-width:0}
 #app .homeTill header,#app .homeTill h2 a,#app .tillFoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 html.cueFrame body[data-view=home] #app .homeTill h2{margin:0!important;padding:0!important}
-html.cueFrame body[data-view=home] #app .homeTill h2 a{font:400 25px/1.2 'Cuebook Serif',Georgia,serif!important;letter-spacing:-.035em!important;color:var(--till-ink)!important;gap:8px;text-decoration:none}
+html.cueFrame body[data-view=home] #app .homeTill h2 a{font:680 25px/1.2 'Cuebook Sans',Arial,sans-serif!important;letter-spacing:-.035em!important;color:var(--till-ink)!important;gap:8px;text-decoration:none}
 #app .homeTill h2 a:hover{text-decoration:underline}
 #app .homeTill h2 svg{width:18px;fill:none;stroke:var(--till-rose);stroke-width:1.8}
 html.cueFrame body[data-view=home] #app .homeTill select{
@@ -1984,7 +1980,7 @@ html.cueFrame body[data-view=home] #app .homeTill select{
   cursor:pointer;background:#fff8f2!important;color:var(--till-ink)!important;font:600 13px/1.25 'Cuebook Sans',Arial,sans-serif!important;border-radius:7px!important}
 #app .homeTill dl{display:flex;gap:6px;justify-content:space-between;margin:14px 0}
 #app .homeTill dt{font:550 12px/1.25 'Cuebook Sans',Arial,sans-serif;color:#645160}
-#app .homeTill dd{font:400 25px/1.22 'Cuebook Serif',Georgia,serif!important;letter-spacing:-.03em!important;margin:2px 0 0}
+#app .homeTill dd{font:680 25px/1.22 'Cuebook Sans',Arial,sans-serif!important;letter-spacing:-.03em!important;margin:2px 0 0}
 #app .homeTill .tillFoot{color:#65505c;font-size:12px}
 #app .homeTill .tillBar{background:#bc4261;border-radius:6px;display:flex;flex:1;overflow:hidden;height:6px}
 #app .homeTill .tillBar i{background:#303e62}
@@ -2005,3 +2001,104 @@ html.cueFrame body[data-view=home] #app .homeTill select{
 #app .homeTill .tillGroup .tillBar:empty{background:#e3d9d8}
 #app .homeTill .tillGroup dl{container-type:inline-size}
 #app .homeTill .tillGroup dd{font-size:clamp(15px,5.7cqw,25px)!important}
+
+/* Recent performer milestones */
+#app .homeMilestones {
+  border-top:1px solid var(--rule); padding:26px 0 24px;
+  color:var(--ink);
+}
+#app .milestoneHeading {
+  display:flex;gap:6px 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+body[data-view=home] #app .milestoneHeading h2 {
+  font:680 27px/1.15 var(--cue-font)!important;letter-spacing:-.032em!important;
+  color:var(--ink)!important;margin:0!important;
+}
+#app .milestoneHeading>span, #app .homeMilestones p {font-size:14px;color:var(--muted)}
+#app .milestoneHeading>span span {margin-inline:4px}
+#app .milestoneTiers {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px;
+  margin:0 0 10px;
+}
+body #app .milestoneTiers button {
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  font:500 13px/1.25 var(--cue-font)!important;padding:12px 18px!important;min-width:0;
+  border:none!important;box-shadow:none!important;background:#f1eee9!important;
+  color:var(--muted)!important;border-radius:10px!important;text-align:left;cursor:pointer;
+}
+body #app .milestoneTiers button strong {
+  font-size:18px;line-height:1.2;color:var(--ink);font-weight:720;letter-spacing:-.02em!important;
+}
+body #app .milestoneTiers button:hover {background:#f5e2e6!important}
+body #app .milestoneTiers button[aria-pressed=true] {
+  color:#eeeef8!important;background:linear-gradient(115deg,#111629,#292e50)!important;
+}
+body #app .milestoneTiers [aria-pressed=true] strong {color:var(--gold)}
+#app .milestoneTiers [aria-pressed=true]::after {
+  content:'';position:absolute;top:13px;right:15px;width:19px;height:19px;background:var(--gold);
+  clip-path:polygon(50% 0,61% 37%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 37%);
+}
+#app .milestoneList {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,4vw,60px);
+  list-style:none;margin:0;padding:0;
+}
+#app .milestoneList[hidden] {display:none!important}
+#app .milestoneRow {
+  display:flex;gap:12px;justify-content:space-between;min-width:0;padding:8px 0;
+  border-bottom:1px solid var(--rule);margin:0;
+}
+#app .milestoneRow:nth-last-child(-n+2):nth-child(odd),#app .milestoneRow:last-child {border-color:transparent}
+#app .milestoneRow a {
+  display:flex;gap:12px;min-height:46px;align-items:center;min-width:0;overflow-wrap:anywhere;
+  font-size:14px;line-height:1.28;text-decoration:none!important;
+}
+#app .milestonePerson {flex:1}
+#app .milestonePerson b {display:block;font-size:16px;font-weight:720;letter-spacing:-.015em!important}
+#app .milestoneInitials {
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
+  font-size:14px;letter-spacing:-.03em!important;font-weight:720;background:#f5e2e7;color:#92324e;
+}
+#app .milestoneInitials[data-tone="1"] {background:#e5e9f3;color:#374669}
+#app .milestoneInitials[data-tone="2"] {background:#f9e8d3;color:#804c17}
+#app .milestoneInitials[data-tone="3"] {background:#e6e1ef;color:#574073}
+#app .milestoneRole,#app .milestoneVisit time {
+  display:block;margin-top:3px;color:var(--muted);font-weight:450;
+}
+#app .milestoneRole .trackCover {
+  display:inline-block;color:var(--rose);font-size:12px;font-weight:750;margin-right:2px;
+}
+#app .milestoneRow .milestoneVisit {
+  max-width:44%;gap:6px;justify-content:end;text-align:right;font-weight:620;color:var(--ink);
+}
+#app .milestoneVisit time {font-size:13px}
+#app .milestoneVisit .homeIcon {color:var(--rose);width:15px;height:15px}
+#app .milestoneRow a:is(:hover,:focus-visible) :is(b,span:not(.milestoneInitials,.milestoneRole)) {
+  color:var(--rose);text-decoration:underline;text-underline-offset:3px;
+}
+@media(max-width:959px){
+  #app .milestoneList {grid-template-columns:1fr}
+  #app .milestoneRow:nth-last-child(2):nth-child(odd){border-color:var(--rule)}
+  #app .milestoneTiers {grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+  body #app .milestoneTiers button{padding:10px 12px!important}
+  #app .milestoneTiers [aria-pressed=true]::after{width:12px;height:12px;right:9px}
+  body #app .milestoneTiers button strong{font-size:16px}
+  body[data-view=home] #app .milestoneHeading h2{font-size:24px!important}
+}
+@media(max-width:620px){
+  #app .homeMilestones{padding:22px 0 14px}
+  #app .milestoneTiers{grid-template-columns:repeat(auto-fit,minmax(27%,1fr));gap:6px}
+  #app .milestoneHeading{margin-bottom:14px}
+  body #app .milestoneTiers button{padding:9px 10px!important;font-size:12px!important}
+  #app .milestoneRow{gap:8px;padding:9px 0}
+  #app .milestoneRow a{font-size:13px;gap:8px}
+  #app .milestoneInitials{width:32px;height:32px;font-size:12px}
+  #app .milestonePerson b{font-size:15px}
+  #app .milestoneRow .milestoneVisit{max-width:38%;font-size:12px;gap:3px}
+  #app .milestoneVisit time{font-size:12px}
+  #app .milestoneVisit .homeIcon{display:none}
+}
+@media(max-width:380px){
+  #app .milestoneInitials,#app .milestoneTiers [aria-pressed=true]::after{display:none}
+  body #app .milestoneTiers button{padding:9px 6px!important;font-size:11px!important}
+}
