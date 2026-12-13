@@ -110,7 +110,7 @@ function appendVisitRows(parts,visits){
 function applyRoleCorrections(db, corrections){
   if(!corrections || !db.roles)return;
   const redirects=db.meta.roleRedirects ||= {};
-  for(const {showId,id,name,merge=[],ensembleBilling} of corrections){
+  for(const {showId,id,name,merge=[],ensembleBilling,classification} of corrections){
     const role=db.roles[id];
     if(!role||role.showId!==showId)throw Error('Invalid role correction: '+id);
     const aliases=new Set(role.aliases||[]);
@@ -131,6 +131,7 @@ function applyRoleCorrections(db, corrections){
       if(a.roleId===id||merge.includes(a.roleId)){
         a.roleId=id;
         a.roleNormalized=name;
+        if(classification)a.appearanceType=classification;
         // A shared role history can have different printed billing by visit or performer.
         if(ensembleBilling){
           const {includePeople,excludeVisits=[]}=ensembleBilling;
@@ -142,6 +143,28 @@ function applyRoleCorrections(db, corrections){
     }
   }
   db.meta.rolesCount=db.meta.roleCount=Object.keys(db.roles).length;
+}
+// Apply reviewed edits by stable ID before any page builds its cast indexes.
+// Unedited source text remains in raw and in the archived input files.
+function applyCastCorrections(db, edits){
+  if(!edits)return;
+  for(const id of edits.removePeople){
+    if(db.people[id]){
+      delete db.people[id];
+      db.meta.peopleCount--;
+    }
+  }
+  if(!db.appearances)return;
+  const removed=new Set(edits.removeAppearances);
+  db.appearances=db.appearances.filter(a=>!removed.has(a.id));
+  for(const row of db.appearances){
+    const change=edits.updates[row.id];
+    if(!change)continue;
+    if(change.roleId && db.roles[change.roleId]?.showId!==db.performances[row.performanceId].showId)
+      throw Error('Role does not belong to this performance: '+row.id);
+    Object.assign(row,change);
+  }
+  db.meta.appearanceCount=db.appearances.length;
 }
 async function loadCuebookData(options={}){
   const cache=options.cache||'default';
@@ -162,6 +185,7 @@ async function loadCuebookData(options={}){
     appendVisitRows(parts,visits);
     const attendance=Object.assign({},...parts.map(part=>part.data));
     applyRoleCorrections(attendance,manifest.roleCorrections);
+    applyCastCorrections(attendance,manifest.castCorrections);
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
@@ -177,6 +201,7 @@ async function loadCuebookData(options={}){
   const db={};
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
   applyRoleCorrections(db,manifest.roleCorrections);
+  applyCastCorrections(db,manifest.castCorrections);
   restoreCompanions(db);
   if(global.CueAttendance)global.CueAttendance.apply(db);
   if(!db.entities)db.entities={};
@@ -187,6 +212,12 @@ async function loadCuebookData(options={}){
       const data=await cueFetchJson(base+file.path,cache,file.timeoutMs||90000);
       if(typeof onProgress==='function')onProgress({phase:'optional',file:file.path,loaded:null,total:optional.length});
       appendVisitRows([{file,data}],visits);
+      if(data.productionAlternates && manifest.castCorrections){
+        for(const alt of manifest.castCorrections.alternates){
+          if(data.productionAlternates.some(r=>r.id===alt.id))throw Error('Duplicate alternate ID '+alt.id);
+          data.productionAlternates.push(alt);
+        }
+      }
       return {file,data:reviveSources(data,sources)};
     })).then(results=>{
       const failed=[];
