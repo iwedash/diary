@@ -1,4 +1,5 @@
 function hasEnsembleCredit(appearance) {
+  if (appearance.billingRole) return appearance.alsoEnsemble;
   return appearance.alsoEnsemble || /(?:\/\s*ensemble\s*(?:\/|$)|^\s*ensemble\s*\/)/i.test(appearance.roleRaw || '');
 }
 

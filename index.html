@@ -1097,7 +1097,7 @@ body #app .personAppearanceTable [hidden]{display:none!important}
  .personSecondaryGrid{grid-template-columns:1fr}
 }
 </style>
-<script src="cast-role-label.js?v=d6c9c445"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=b8b61a10"></script><script src="data-loader.js?v=4476ca63"></script>
+<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=b8b61a10"></script><script src="data-loader.js?v=d5460a58"></script>
 <script>
 if(!window.loadCuebookData){
 (function(global){
@@ -1597,7 +1597,7 @@ function labelCover(t){let m={understudy:'u/s',temporary_standby:'t/sb',standby:
 function displayRoleName(name){return String(name||'').replace(/\s*\/\s*/g,' / ').replace(/\s+/g,' ').trim();}
 function isCoverBadgeLabel(tag){return /^(?:u\/s|s\/w|o\/sw|s\/b|standby|t\/sb|alt|t\/r|emergency|v\/s|v\/c|vacation swing|vacation cover|special)$/i.test(String(tag||'').trim());}
 function badgePillHtml(tag,extra=''){if(!tag)return'';let isCover=isCoverBadgeLabel(tag),tone=isCover?coverToneClass(tag):'',cls=isCover?'pill cover':'pill notePill';return `<span class="${cls}${tone?' '+tone:''}${extra?' '+extra:''}">${esc(tag)}</span>`;}
-function roleNameForAppearance(a){let name=a.roleRaw||roleBaseName(a.roleId)||a.roleNormalized||'Ensemble';let p=performanceById(a.performanceId);let show=showTitle(p?.showId);let base=roleBaseName(a.roleId)||name;let alias=ROLE_ALIASES[show]||{};return alias[base]||alias[name]||base||name;}
+function roleNameForAppearance(a){if(a.billingRole)return a.billingRole;let name=a.roleRaw||roleBaseName(a.roleId)||a.roleNormalized||'Ensemble';let p=performanceById(a.performanceId);let show=showTitle(p?.showId);let base=roleBaseName(a.roleId)||name;let alias=ROLE_ALIASES[show]||{};return alias[base]||alias[name]||base||name;}
 function gridRoleName(a){let p=performanceById(a.performanceId);let show=showTitle(p?.showId);let name=roleNameForAppearance(a);let alias=ROLE_ALIASES[show]||{},aliased=alias[name]||name,cfg=showGridConfig(p?.showId);if(cfg){let targets=showGridCanonicalRoles(p?.showId,aliased);if(targets.length)return targets[0];}return aliased;}
 function isPrincipalGridAppearance(a){let p=performanceById(a.performanceId);let show=showTitle(p?.showId);let rule=PRINCIPAL_RULES[show];if(rule){return rule.includes(gridRoleName(a))&&(FULL_CAST_GRID_SHOWS.has(show)||a.appearanceType==='principal');}return a.appearanceType==='principal';}
 function isEnsembleTrackAppearance(a){let rn=String(a.roleRaw||roleNameForAppearance(a)||'');return !!(a.alsoEnsemble||a.appearanceType==='ensemble'||/\/\s*ensemble\b/i.test(rn)||/\bensemble\b/i.test(a.roleRaw||''));}

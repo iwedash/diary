@@ -110,7 +110,7 @@ function appendVisitRows(parts,visits){
 function applyRoleCorrections(db, corrections){
   if(!corrections || !db.roles)return;
   const redirects=db.meta.roleRedirects ||= {};
-  for(const {showId,id,name,merge=[]} of corrections){
+  for(const {showId,id,name,merge=[],ensembleBilling} of corrections){
     const role=db.roles[id];
     if(!role||role.showId!==showId)throw Error('Invalid role correction: '+id);
     const aliases=new Set(role.aliases||[]);
@@ -131,6 +131,13 @@ function applyRoleCorrections(db, corrections){
       if(a.roleId===id||merge.includes(a.roleId)){
         a.roleId=id;
         a.roleNormalized=name;
+        // A shared role history can have different printed billing by visit or performer.
+        if(ensembleBilling){
+          const {includePeople,excludeVisits=[]}=ensembleBilling;
+          a.alsoEnsemble=(!includePeople || includePeople.includes(a.personId)) && !excludeVisits.includes(a.performanceId);
+          a.billingRole=name.replace(/\s*\/\s*Ensemble$/i,'')+(a.alsoEnsemble?' / Ensemble':'');
+          a.roleNormalized=a.billingRole;
+        }
       }
     }
   }
