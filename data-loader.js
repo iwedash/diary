@@ -106,6 +106,36 @@ function appendVisitRows(parts,visits){
     }
   }
 }
+// Apply canonical role names before building indexes. Keep the original program text.
+function applyRoleCorrections(db, corrections){
+  if(!corrections || !db.roles)return;
+  const redirects=db.meta.roleRedirects ||= {};
+  for(const {showId,id,name,merge=[]} of corrections){
+    const role=db.roles[id];
+    if(!role||role.showId!==showId)throw Error('Invalid role correction: '+id);
+    const aliases=new Set(role.aliases||[]);
+    if(role.name!==name)aliases.add(role.name);
+    role.name=name;
+    for(const previous of merge){
+      const old=db.roles[previous];
+      if(!old && redirects[previous]===id)continue;
+      if(!old||old.showId!==showId||previous===id)throw Error('Invalid role merge: '+previous);
+      aliases.add(old.name);
+      for(const alias of old.aliases||[])aliases.add(alias);
+      redirects[previous]=id;
+      delete db.roles[previous];
+      db.meta.roleMergeCount++;
+    }
+    role.aliases=[...aliases];
+    for(const a of db.appearances||[]){
+      if(a.roleId===id||merge.includes(a.roleId)){
+        a.roleId=id;
+        a.roleNormalized=name;
+      }
+    }
+  }
+  db.meta.rolesCount=db.meta.roleCount=Object.keys(db.roles).length;
+}
 async function loadCuebookData(options={}){
   const cache=options.cache||'default';
   const onProgress=options.onProgress;
@@ -124,6 +154,7 @@ async function loadCuebookData(options={}){
     const parts=await loadFiles(files,base,cache,onProgress,'attendance',0,files.length);
     appendVisitRows(parts,visits);
     const attendance=Object.assign({},...parts.map(part=>part.data));
+    applyRoleCorrections(attendance,manifest.roleCorrections);
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
@@ -138,6 +169,7 @@ async function loadCuebookData(options={}){
   if(!Array.isArray(sources))throw new Error('Cuebook source dictionary has an invalid format');
   const db={};
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
+  applyRoleCorrections(db,manifest.roleCorrections);
   restoreCompanions(db);
   if(global.CueAttendance)global.CueAttendance.apply(db);
   if(!db.entities)db.entities={};
