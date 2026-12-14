@@ -1465,6 +1465,13 @@ body{background:radial-gradient(circle at 9% -8%,rgba(211,166,75,.18),transparen
 #app .roleRankPanel .rolePersonName{overflow-wrap:anywhere}
 @media(max-width:540px){#app .roleRankPanel .rolePersonLine{column-gap:8px}#app .roleRankPanel .rolePersonMetric{max-width:112px;text-align:right}}
 </style>
+<style id="cuebook-rank-number-width">
+html body #app .statsRankTable tbody tr td.rank[data-column="#"] {
+  white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;
+  width:3.4em!important;min-width:3.4em!important;padding-inline:5px!important;
+  font-variant-numeric:tabular-nums;text-align:center!important;
+}
+</style>
 </head>
 <body>
 <link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=1846f675"></script>
