@@ -185,6 +185,32 @@ function applyCastCorrections(db, edits){
   }
   db.meta.appearanceCount=db.appearances.length;
 }
+// Keep archived transcriptions intact while correcting the indexed team credits.
+function applyCreativeCorrections(db, edits){
+  if(!edits)return;
+  for(const [key,name] of Object.entries(edits.people)){
+    const id=Number(key);
+    if(db.people[id] && db.people[id].name!==name)throw Error('Conflicting creative ID '+id);
+    db.people[id] ||= {id,name,sortName:name,kinds:['creative']};
+  }
+  db.meta.peopleCount=Object.keys(db.people).length;
+  if(!db.creativeCredits)return;
+  const removed=new Set(edits.deleted);
+  const rows=db.creativeCredits.filter(r=>!removed.has(r.id)).map(r=>{
+    const replacement=edits.revisions[r.id];
+    if(!replacement)return r;
+    if(r.performanceId!==replacement.performanceId)throw Error('Creative credit mismatch '+r.id);
+    return {...replacement,originalCredit:r.credit,originalText:r.raw};
+  });
+  const ids=new Set(rows.map(r=>r.id));
+  for(const r of edits.adds){
+    if(ids.has(r.id))throw Error('Duplicate creative credit '+r.id);
+    ids.add(r.id);
+    rows.push(r);
+  }
+  db.creativeCredits=rows;
+  db.meta.creativeCreditCount=rows.length;
+}
 async function loadCuebookData(options={}){
   const cache=options.cache||'default';
   const onProgress=options.onProgress;
@@ -205,6 +231,7 @@ async function loadCuebookData(options={}){
     const attendance=Object.assign({},...parts.map(part=>part.data));
     applyRoleCorrections(attendance,manifest.roleCorrections);
     applyCastCorrections(attendance,manifest.castCorrections);
+    applyCreativeCorrections(attendance,manifest.creativeCorrections);
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
@@ -221,6 +248,7 @@ async function loadCuebookData(options={}){
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
   applyRoleCorrections(db,manifest.roleCorrections);
   applyCastCorrections(db,manifest.castCorrections);
+  applyCreativeCorrections(db,manifest.creativeCorrections);
   restoreCompanions(db);
   if(global.CueAttendance)global.CueAttendance.apply(db);
   if(!db.entities)db.entities={};
