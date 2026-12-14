@@ -57,6 +57,16 @@
     .annualAtp { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
     .annualAtp :is(th,td) { text-align:right; padding:7px 5px; border-bottom:1px solid var(--money-edge); }
     .annualAtp tr>th:first-child { text-align:left; }
+    .annualAtp .annualTotal {width:35%;font-weight:700;color:var(--money-accent);}
+    .annualTotal span {display:block;height:4px;background:#e4edf5;border-radius:4px;margin-top:5px;overflow:hidden;}
+    .annualTotal i {display:block;height:100%;background:var(--money-accent);border-radius:4px;}
+    @media(max-width:540px){
+      .moneyPage .annualAtp {font-size:12px;table-layout:fixed}
+      .moneyPage .annualAtp :is(th,td){padding:7px 2px!important;line-height:1.3}
+      .annualAtp th:first-child{width:15%}
+      .annualAtp th:nth-child(2){width:32%}
+      .annualAtp td small{font-size:10px!important}
+    }
     .annualAtp td small { display:block; color:var(--money-muted); font-size:12px; }
     .trendChart { display: block; width: 100%; height: clamp(90px,16vw,170px); color: var(--money-accent); }
     .trendDates { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; }
@@ -242,21 +252,26 @@ function annualAtp(rows){
     if(row.currency!==filters.currency)continue;
     if(!years.has(row.year))years.set(row.year,{paid:0,comps:0,spend:0});
     const group=years.get(row.year);
-    if(row.ticket==='Comp / Free')group.comps++;
-    else if(row.price>0){group.paid++;group.spend+=row.price;}
+    if(row.price>0){group.paid++;group.spend+=row.price;}
+    else if(row.ticket==='Comp / Free')group.comps++;
   }
   const entries=[...years].sort((a,b)=>b[0].localeCompare(a[0]));
   if(!entries.length)return empty('No visits in this currency.');
+  const peak=Math.max(1,...entries.map(([,g])=>g.spend));
+  function spendCell(g){
+    const amount=g.paid||g.comps?money(g.spend):'—';
+    return '<td class="annualTotal">'+esc(amount)+'<span aria-hidden="true"><i style="width:'+(100*g.spend/peak).toFixed(2)+'%"></i></span></td>';
+  }
   function averageCell(spend,count){
     const average=count?money(spend/count):'—';
     return '<td>'+esc(average)+'<small>'+count.toLocaleString('en-US')+(count===1?' ticket':' tickets')+'</small></td>';
   }
   function table(entries){
-    const body=entries.map(([year,g])=>'<tr><th scope="row">'+esc(year)+'</th>'+averageCell(g.spend,g.paid)+averageCell(g.spend,g.paid+g.comps)+'</tr>').join('');
-    return '<table class="annualAtp"><thead><tr><th scope="col">Year</th><th scope="col">Paid only</th><th scope="col">With comps</th></tr></thead><tbody>'+body+'</tbody></table>';
+    const body=entries.map(([year,g])=>'<tr><th scope="row">'+esc(year)+'</th>'+spendCell(g)+averageCell(g.spend,g.paid)+averageCell(g.spend,g.paid+g.comps)+'</tr>').join('');
+    return '<table class="annualAtp"><thead><tr><th scope="col">Year</th><th scope="col">Spend</th><th scope="col">Paid ATP</th><th scope="col">ATP incl. comps</th></tr></thead><tbody>'+body+'</tbody></table>';
   }
   const older=entries.slice(5);
-  return '<p class="chartNote">Average ticket price in '+esc(currencyLabel(filters.currency))+'. Comps count as zero. Unpriced visits count only if marked comp or free.</p>'+
+  return '<p class="chartNote">Totals and average ticket prices in '+esc(currencyLabel(filters.currency))+'. Comps count as zero. Unknown prices are excluded.</p>'+
     table(entries.slice(0,5))+(older.length?'<details class="moneyMore"><summary>Earlier years ('+older.length+')</summary>'+table(older)+'</details>':'');
 }
 let showSort='spend';
@@ -315,7 +330,7 @@ function render() {
   const coverage=known.length+' of '+rows.length+' matching visits have a recorded price. '+priced.length+' in '+currencyLabel(filters.currency)+'. Comp count includes all currencies.';
   visibleMonths=groupSpend(paid,'month');
   const summary='<section class="spendSummary"><div class="spendHeading"><h2>Recorded ticket spend · '+esc(currencyLabel(filters.currency))+'</h2><strong>'+esc(totalLabel)+'</strong></div><dl class="metrics">'+metric('Paid visits',paid.length)+metric('Average paid',paid.length?money(spend/paid.length):'—')+metric('Comp / free',comps)+'</dl><p class="coverageText">'+esc(coverage)+'</p></section>';
-  $('report').innerHTML=summary+(rows.length?'<div class="moneyGrid">'+spendByShow(ranked)+panel('ATP by year',annualAtp(rows),true)+period+panel('Ticket prices',tickets)+calendar(visibleMonths)+panel('Spend by year',rank(groupSpend(paid,'year'),true))+panel('By ticket type',rank(groupSpend(paid,'ticket')))+panel('By source or vendor',rank(groupSpend(paid,'source')))+panel('By production type',rank(groupSpend(paid,'type')))+panel('Cumulative spend',cumulative(visibleMonths),true)+'</div>':empty('No visits match these filters.'));
+  $('report').innerHTML=summary+(rows.length?'<div class="moneyGrid">'+panel('Spend by year',annualAtp(rows),true)+spendByShow(ranked)+period+panel('Ticket prices',tickets)+calendar(visibleMonths)+panel('Spend by year',rank(groupSpend(paid,'year'),true))+panel('By ticket type',rank(groupSpend(paid,'ticket')))+panel('By source or vendor',rank(groupSpend(paid,'source')))+panel('By production type',rank(groupSpend(paid,'type')))+panel('Cumulative spend',cumulative(visibleMonths),true)+'</div>':empty('No visits match these filters.'));
   $('report').setAttribute('aria-busy','false');
   if ($('showSort')) {
     $('showSort').value=showSort;
