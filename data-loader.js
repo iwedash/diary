@@ -148,21 +148,40 @@ function applyRoleCorrections(db, corrections){
 // Unedited source text remains in raw and in the archived input files.
 function applyCastCorrections(db, edits){
   if(!edits)return;
+  const redirects=edits.mergePeople || {};
+  for(const [key,name] of Object.entries(edits.addPeople || {})){
+    const id=Number(key);
+    if(db.people[id] && db.people[id].name!==name)throw Error('Conflicting person '+id);
+    db.people[id] ||= {id,name,sortName:name,kinds:['performer']};
+  }
+  for(const [oldId,id] of Object.entries(redirects)){
+    const previous=db.people[oldId],person=db.people[id];
+    if(!person)throw Error('Missing merged performer '+id);
+    if(previous){
+      person.aliases=[...new Set([...(person.aliases||[]),previous.name,...(previous.aliases||[])])];
+      delete db.people[oldId];
+    }
+    (db.personRedirects ||= {})[oldId]=id;
+    if(db.entityMigrationMap?.people)db.entityMigrationMap.people[oldId]='person:'+id;
+  }
   for(const id of edits.removePeople){
     if(db.people[id]){
       delete db.people[id];
-      db.meta.peopleCount--;
+
     }
   }
+  db.meta.peopleCount=Object.keys(db.people).length;
   if(!db.appearances)return;
   const removed=new Set(edits.removeAppearances);
   db.appearances=db.appearances.filter(a=>!removed.has(a.id));
   for(const row of db.appearances){
+    if(redirects[row.personId])row.personId=redirects[row.personId];
     const change=edits.updates[row.id];
     if(!change)continue;
     if(change.roleId && db.roles[change.roleId]?.showId!==db.performances[row.performanceId].showId)
       throw Error('Role does not belong to this performance: '+row.id);
     Object.assign(row,change);
+    if(change.personId && !db.people[row.personId])throw Error("Missing corrected performer "+row.personId);
   }
   db.meta.appearanceCount=db.appearances.length;
 }
