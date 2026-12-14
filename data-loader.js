@@ -87,7 +87,19 @@ function appendVisitRows(parts,visits){
           const row=data[key].find(r=>r.id===change.id && r.performanceId===visit.id);
           if(!row)throw Error('Missing '+key+' row '+change.id+' for visit '+visit.id);
           delete row.sourceRef;
-          Object.assign(row,{personIds:change.personIds,source:change.source});
+          for(const field of ['personId','personIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted']){
+            if(Object.prototype.hasOwnProperty.call(change,field))row[field]=change[field];
+          }
+        }
+      }
+      if(path==='core.json'){
+        for(const key of ['people','organizations']){
+          for(const {id,previous,name} of visit.spelling?.[key]||[]){
+            const item=data[key][id];
+            if(!item || item.name!==previous)throw Error('Unexpected name for '+key+' '+id);
+            item.aliases=[...new Set([...(item.aliases||[]),previous])];
+            item.name=item.sortName=name;
+          }
         }
       }
       const addition=visit.parts[path];
