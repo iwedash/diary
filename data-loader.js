@@ -80,6 +80,16 @@ function appendVisitRows(parts,visits){
   for(const visit of visits){
     for(const {file,data} of parts){
       const path=cuePath(file.path);
+      // Match program corrections by visit and row, retaining the base archive on disk.
+      for(const [key,changes] of Object.entries(visit.updates || {})){
+        if(!Array.isArray(data[key]))continue;
+        for(const change of changes){
+          const row=data[key].find(r=>r.id===change.id && r.performanceId===visit.id);
+          if(!row)throw Error('Missing '+key+' row '+change.id+' for visit '+visit.id);
+          delete row.sourceRef;
+          Object.assign(row,{personIds:change.personIds,source:change.source});
+        }
+      }
       const addition=visit.parts[path];
       if(!addition)continue;
       for(const [name,rows] of Object.entries(addition)){
