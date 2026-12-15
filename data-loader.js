@@ -87,7 +87,7 @@ function appendVisitRows(parts,visits){
           const row=data[key].find(r=>r.id===change.id && r.performanceId===visit.id);
           if(!row)throw Error('Missing '+key+' row '+change.id+' for visit '+visit.id);
           delete row.sourceRef;
-          for(const field of ['personId','personIds','organizationIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted']){
+          for(const field of ['personId','personIds','organizationIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted','label','summary']){
             if(Object.prototype.hasOwnProperty.call(change,field))row[field]=change[field];
           }
         }
