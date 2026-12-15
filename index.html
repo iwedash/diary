@@ -3424,7 +3424,18 @@ window.downloadProgramJSON=function(id){let payload=programPayload(id);if(!paylo
 function castGridMatrix(showId,ps){return castGridRows(showId,ps);}
 function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines){text=String(text||'');let words=text.split(/\s+/),line='',lines=[];for(let w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;}else line=test;}if(line)lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/…$/,'')+'…';}lines.forEach((ln,i)=>ctx.fillText(ln,x,y+i*lineHeight));return lines.length*lineHeight;}
 
-function showGridConfig(showId){return raw.showGridTracks?.[String(showId)]||null;}
+function showGridConfig(showId){
+  const config=raw.showGridTracks?.[String(showId)];
+  if(config && Number(showId)===4){
+    for(const roleId of [6809,6810]){
+      const role=raw.roles[roleId];
+      if(role?.showId!==4||config.tracks.some(t=>t.label===role.name))continue;
+      const index=config.tracks.findIndex(t=>t.group==='remainingEnsemble');
+      config.tracks.splice(index<0?config.tracks.length:index,0,{label:role.name,aliases:[role.name,...role.aliases],scope:'Broadway',confidence:'confirmed'});
+    }
+  }
+  return config||null;
+}
 function showGridCanonicalRoles(showId,roleName){
   let cfg=showGridConfig(showId);if(!cfg)return [roleName];
   return matchingGridTracks(cfg,roleName).map(t=>t.label);
@@ -4528,18 +4539,24 @@ function cuePersonAppearanceTable(groups){
   let rows=groups.map((g,index)=>{
     let cover=g.apps.find(a=>a.coverType),tone=cover?cueCoverRowTone(cover.coverType):'',rolesNorm=[...new Set(g.apps.map(a=>norm(cueAppearanceRoleLabel(a))))],
         statuses=[...new Set(g.apps.map(a=>a.coverType?cueCoverShort(a.coverType):'regular'))],prod=creditProductionKey(g.perf);
-    let rolesHtml=g.apps.map(a=>{let role=cueAppearanceRoleLabel(a),status=a.coverType?cueCoverShort(a.coverType):'',onFor=coverOnForName(a),rid=idNum(a.roleId);
-      return `<div class="personRoleAssignment">${rid?`<a href="#role-${rid}"><b>${esc(role)}</b></a>`:`<b>${esc(role)}</b>`}${status?`<span class="personDataMeta">${esc(status)}${onFor?` · on for ${esc(onFor)}`:''}</span>`:''}</div>`;}).join('');
+    const roleCells=mobile=>g.apps.map(a=>{
+      const role=personSeenDisplayRole(a)||'Ensemble',rid=idNum(a.roleId);
+      const link=rid?`<a href="#role-${rid}"><b>${esc(role)}</b></a>`:'<b>'+esc(role)+'</b>';
+      const status=mobile&&a.coverType?' <span class="personStatusToken">'+esc(cueCoverShort(a.coverType))+'</span>':'';
+      const owner=(a.coverType||a.isSubstitution)?(personSeenTrackName(a)||txt(a.trackOwnerName||a.onFor||'').replace(/^on for\s+/i,'')||coverOnForName(a)):'';
+      const note=owner?'<span class="personDataMeta" style="display:block;flex-basis:100%;font-weight:400"><i>on for '+esc(owner)+'</i></span>':'';
+      return '<div class="personRoleAssignment">'+link+status+note+'</div>';
+    }).join('');
     let mobileDate=`${fmtDate(g.perf.date,true)} ${cueDateYear(g.perf.date)}${g.perf.time?` · ${g.perf.time}`:''}`,mobileMeta=[venueName(g.perf.venueId),g.perf.type].filter(Boolean).join(' · ');
     return `<div class="personDataRow${tone?' '+tone:''}" ${index>=5?'hidden':''} data-show="${idNum(g.perf.showId)}" data-production="${esc(prod)}" data-roles="${esc(rolesNorm.join('|'))}" data-status="${esc(statuses.join('|'))}" data-year="${esc(cueDateYear(g.perf.date))}">
       <span class="personDataCell personDataDate"><a href="#perf-${g.perf.id}">${esc(fmtDate(g.perf.date,true))}</a><span class="personDataMeta">${esc(cueDateYear(g.perf.date))}</span></span>
       <span class="personDataCell personDataShow"><a href="#show-${g.perf.showId}"><b>${esc(showTitle(g.perf.showId))}</b></a><span class="personDataMeta">${esc(g.perf.time||'')}</span></span>
-      <span class="personDataCell personDataRole">${rolesHtml}</span>
+      <span class="personDataCell personDataRole">${roleCells(false)}</span>
       <span class="personDataCell personDataStatus">${statuses.filter(x=>x!=='regular').length?statuses.filter(x=>x!=='regular').map(x=>`<span class="personStatusToken">${esc(x)}</span>`).join(''):'<span class="personStatusToken none">—</span>'}</span>
       <span class="personDataCell personDataVenue">${esc(venueName(g.perf.venueId))}</span>
       <span class="personDataCell personDataType">${esc(g.perf.type||'')}</span>
       <span class="personMobileAppearanceTop"><a class="personMobileAppearanceShow" href="#show-${g.perf.showId}">${esc(showTitle(g.perf.showId))}</a><a class="personMobileAppearanceDate" href="#perf-${g.perf.id}">${esc(mobileDate)}</a></span>
-      <span class="personMobileAppearanceRoles">${rolesHtml}</span>
+      <span class="personMobileAppearanceRoles">${roleCells(true)}</span>
       <span class="personMobileAppearanceMeta">${esc(mobileMeta)}</span>
     </div>`;
   }).join('');
