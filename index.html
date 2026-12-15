@@ -1509,7 +1509,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.07';
+const VERSION='v14.72.09';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -2049,7 +2049,7 @@ function buildIndexes(){
   characterDirectory=undefined;
   diarySearchRecords.clear();
   people=arr(raw.people);shows=arr(raw.shows);venues=arr(raw.venues);roles=arr(raw.roles);perfs=arr(raw.performances);apps=arr(raw.appearances);
-  creative=arr(raw.creativeCredits);expanded=arr(raw.expandedCredits);orch=arr(raw.orchestraCredits);music=arr(raw.musicStaff);songs=arr(raw.songLists);orgs=arr(raw.organizations);entities=arr(raw.entities);entityLinks=arr(raw.entityCreditLinks);
+  creative=arr(raw.creativeCredits);expanded=arr(raw.expandedCredits);orch=arr(raw.orchestraCredits);music=arr(raw.musicStaff);songs=arr(raw.songLists).map(r=>r.song&&!r.title?{...r,title:r.song,displayOrder:r.displayOrder??r.order,performers:r.performers??r.performedBy}:r);orgs=arr(raw.organizations);entities=arr(raw.entities);entityLinks=arr(raw.entityCreditLinks);
   coverPools=arr(raw.coverPools);specialAppearances=arr(raw.specialAppearances);companyAssignments=arr(raw.companyAssignments);productionAlternates=arr(raw.productionAlternates);aboveTitle=arr(raw.aboveTitleProducers);presenters=arr(raw.presentingOrganizations);marketing=arr(raw.marketingAndPress);ticketing=arr(raw.ticketingRevenue);dance=arr(raw.danceCaptains);fight=arr(raw.fightCaptains);assoc=arr(raw.associateCreativeTeam);prodMgmt=arr(raw.productionManagement);musicTech=arr(raw.musicTechnology);effects=arr(raw.specialEffects);consultants=arr(raw.creativeConsultants);programArchive=arr(raw.programArchive);snapshots=arr(raw.productionMetadataSnapshots);
   // A dated program supersedes an approximate snapshot for this visit only.
   for(const item of programArchive){
@@ -3400,13 +3400,16 @@ function performanceView(id) {
   const p=performanceById(id);
   if(!p)return notFound();
   const cast=performanceCastSections(p),special=specialAppearancesSection(id);
+  const url=p.programArchiveText?.programUrl;
+  const externalProgram=typeof url==='string'&&url.startsWith('https://')?
+    `<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="link">Official digital program ↗</a></p>`:'';
   const credits=creditsSection(id),covers=coverPoolSection(id),songs=songsSection(id);
   const program=cast||special||credits||covers||songs;
   shell(`${nightBanner(p)}
     <div class="nightStrip"><div class="billWidth">${diaryStep(p)}${performanceToolsAndNav(p,p.id)}</div></div>
     <div class="billWidth nightProgram">
       <div class="nightRail">${nightChanges(id)}
-        <aside class="nightSide">${nightNotes(p)}${nightHistory(p)}${programMetaSection(p)}</aside>
+        <aside class="nightSide">${externalProgram}${nightNotes(p)}${nightHistory(p)}${programMetaSection(p)}</aside>
       </div>
       <div class="nightMain">
         ${program?nightControls():'<p>No program details recorded for this visit.</p>'}
@@ -4887,7 +4890,13 @@ function billStats(records,all){
     const r=put(g,idNum(p.id),p,perfTitle(p),'#perf-'+p.id);
     r.value=size;r.sub=[compactDate(p.date),venueName(p.venueId),details].filter(Boolean).join(' · ');
   };
+  const hasChair=label=>norm(label).split(/\s*(?:\/|,|&|;|\band\b)\s*/).some(part=>{
+    if(!part)return false;
+    if(/\bconductor\b/.test(part))return true;
+    return !/\b(?:coordinator|coordinators|contractors?|directors?|supervisors?|supervision|arrangements?|arrangers?|orchestrations?|orchestrators?|librarian|preparation|copyists?|copying|programmers?|programming|management|managers?|production|producers?|technicians?|technology|assistants?|associate|consultants?|design|designers?|engineer|transcription)\b/.test(part);
+  });
   for(const row of orch){
+    if(!hasChair(row.chair||row.credit))continue;
     const pid=idNum(row.performanceId),p=byId.get(pid);if(!p)continue;
     if(!pit.has(pid))pit.set(pid,new Set());
     for(const x of nameIds(row).personIds.map(idNum))if(P.has(x)){
@@ -4952,7 +4961,8 @@ function billStats(records,all){
   }
   // Expanded program entries may duplicate principal credits. Aggregate by
   // canonical person and performance before forming pairs or counting titles.
-  for(const source of [creative,expanded])for(const a of source){
+  for(const source of [creative,expanded,prodMgmt])for(const a of source){
+    if(source===prodMgmt&&!/^(?:production stage manager|company manager)$/i.test(a.credit||""))continue;
     const pid=idNum(a.performanceId),p=byId.get(pid);if(!p)continue;
     if(!tags.has(a.credit))tags.set(a.credit,billCreditTags(a.credit));
     const keys=tags.get(a.credit);if(!keys.length)continue;
@@ -4989,13 +4999,8 @@ function billVisit(p){return '<a href="#perf-'+p.id+'">'+esc(perfTitle(p))+'<sma
 function billIcon(name){
  const paths={
   prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',open:'M6 18 18 6M6 6h12v12',plus:'M5 12h14M12 5v14',
-  pen:'M3 21l3-7L18 2l4 4-12 12-7 3ZM15 5l4 4M6 14l4 4',
-  star:'M12 2l3 6.5 7 1-5 5 1.3 7L12 18l-6.3 3.5 1.3-7-5-5 7-1Z',
   calendar:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h2m3 0h2m3 0h.1M7 17h2m3 0h2',
-  ticket:'M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zM15 5v2m0 4v2m0 4v2',
-  again:'M4 10a8 8 0 1 1 1 7M4 4v6h6',lens:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
-  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',
-  check:'M4 12l5 5L20 6',x:'M6 6l12 12M18 6 6 18'
+  lens:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
  };
  return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
 }
@@ -5020,36 +5025,36 @@ function billMarquee(total){
   </div>`;
 }
 function billHighlights(m){
-  const slides=[],favorite=billRank(m,'titles')[0],n=m.records.length,
+  const slides=[],favorite=billRank(m,'titles','visits')[0],n=m.records.length,
     performer=billRank(m,'cast','shows')[0],role=billRank(m,'roles')[0],writer=billRank(m,'writers','shows')[0],
     add=(name,head,copy,url,cta)=>slides.push({name,head,copy,url,cta}),
     show=esc(favorite.label),v=favorite.visits.size;
+  const stats=(...fields)=>fields.join(' · ');
+  if(writer&&writer.shows.size>1)add('Writer with the most shows','<em>'+esc(writer.label)+'</em>',
+    stats(billPhrase(writer.shows.size,'different show'),billPhrase(writer.productions.size,'production'),billPhrase(writer.visits.size,'visit')),writer.link,'Writer profile');
   if(v>1){
     const pct=(100*v/n).toFixed(1).replace(/\.0$/,'');
-    const oz=favorite.label==='Wicked';
-    add('On repeat',oz?num(v)+' trips to <em>Oz.</em>':'<em>'+show+'</em> × '+num(v),
-    show+' accounts for '+pct+'% of my visits across '+billPhrase(favorite.productions.size,'production')+'.'+(oz&&v>=50?' At this point, I qualify for in-state tuition at Shiz.':''),favorite.link,'Show history');
+    add('Most visits to one show','<em>'+show+'</em>',
+      stats(billPhrase(v,'visit'),billPhrase(favorite.productions.size,'production'),pct+'% of visits'),favorite.link,'Show history');
   }
+  if(performer&&performer.shows.size>1)add('Performer in the most shows','<em>'+esc(performer.label)+'</em>',
+    stats(billPhrase(performer.shows.size,'different show'),billPhrase(performer.productions.size,'production'),billPhrase(performer.visits.size,'visit')),performer.link,'Performer history');
+  if(role&&role.value>1)add('Most performers in one role','<em>'+esc(role.label)+'</em>',
+    stats(billPhrase(role.value,'performer'),billPhrase(role.visits.size,'visit')),role.link,'Role history');
   if(m.multi.length){
     const top=m.multi[0],matches=m.multi.filter(d=>d.length===top.length).length;
-    add('Double features & beyond',num(m.multi.length)+' <em>multi-show '+(m.multi.length===1?'day.':'days.')+'</em>',
-    'My busiest '+(matches===1?'date was ':'dates included ')+esc(fmtDate(top[0].date))+', with '+billPhrase(top.length,'performance')+' in one day.',null,'See the dates');
+    add('Multiple performances in a day',billPhrase(m.multi.length,'day'),
+      stats(billPhrase(matches,'day')+' with '+billPhrase(top.length,'performance'),esc(fmtDate(top[0].date))+(matches>1?' and '+num(matches-1)+' more':'')),null,'See the dates');
   }
-  if(writer&&writer.shows.size>1)add('Range of work','<em>'+esc(writer.label)+'</em> wrote for '+num(writer.shows.size)+' shows.',
-    'That’s '+billPhrase(writer.visits.size,'credited visit')+' across '+billPhrase(writer.productions.size,'production')+' in my diary.',writer.link,'Writer profile');
-  if(role&&role.value>1)add('One role, many faces',num(role.value)+' ways to play <em>'+esc(role.label)+'.</em>',
-    'I’ve seen '+num(role.value)+' different performers in the role across '+billPhrase(role.visits.size,'visit')+'.',role.link,'Role history');
-  if(performer&&performer.shows.size>1)add('Familiar faces','<em>'+esc(performer.label)+'</em> keeps turning up.',
-    'I’ve seen this performer in '+billPhrase(performer.shows.size,'different show')+' across '+billPhrase(performer.visits.size,'visit')+'.',performer.link,'Performer history');
-  if(m.streak.length>1)add('Longest streak',num(m.streak.length)+' days <em>in a row.</em>',
-    esc(fmtDate(m.streak[0]))+' through '+esc(fmtDate(m.streak.at(-1)))+'. '+billPhrase(m.streak.reduce((n,d)=>n+m.dates.get(d).length,0),'performance')+' without a day off.',null,'See the streak');
-  if(m.gap)add('Longest time between visits',num(m.gap.days)+' days between <em>encores.</em>',
-    'I saw '+esc(perfTitle(m.gap.p))+' on '+esc(fmtDate(m.gap.before.date))+' and came back on '+esc(fmtDate(m.gap.p.date))+'.','#show-'+m.gap.p.showId,'Show history');
-  if(m.coverVisits)add('At this performance',billPhrase(m.coverVisits,'visit')+' with <em>covers.</em>',
-    'That’s '+billPhrase(m.coverCount,'cover appearance')+', counting each performer once per visit.',null,'See the covers');
+  if(m.streak.length>1)add('Longest attendance streak',billPhrase(m.streak.length,'consecutive day'),
+    stats(esc(fmtDate(m.streak[0]))+' – '+esc(fmtDate(m.streak.at(-1))),billPhrase(m.streak.reduce((n,d)=>n+m.dates.get(d).length,0),'performance')),null,'See the streak');
+  if(m.gap)add('Longest gap between visits to one show',esc(perfTitle(m.gap.p)),
+    stats(billPhrase(m.gap.days,'day'),esc(fmtDate(m.gap.before.date))+' – '+esc(fmtDate(m.gap.p.date))),'#show-'+m.gap.p.showId,'Show history');
+  if(m.coverVisits)add('Performances with covers',billPhrase(m.coverVisits,'performance'),
+    billPhrase(m.coverCount,'cover appearance'),null,'See the covers');
   const pivot=n>=100?Math.floor(n/100)*100:1,visit=m.records[pivot-1];
-  add(pivot===1?'First in this selection':'Milestone','Visit <em>№ '+num(pivot)+'</em>',
-    esc(perfTitle(visit))+' · '+esc(fmtDate(visit.date))+' · '+esc(venueName(visit.venueId)),'#perf-'+visit.id,'Visit details');
+  add(pivot===1?'First visit in selection':'Visit '+num(pivot)+' in selection','<em>'+esc(perfTitle(visit))+'</em>',
+    stats(esc(fmtDate(visit.date)),esc(venueName(visit.venueId))),'#perf-'+visit.id,'Visit details');
   return slides;
 }
 function billSpot(slides,i){
@@ -5062,59 +5067,9 @@ function billSpot(slides,i){
     <button data-slide="1" aria-label="Next highlight">${billIcon('next')}</button>`}
     ${s.url?`<a href="${esc(s.url)}">${cta}</a>`:`<button class="bpJump" data-highlight="${s.cta==='See the covers'?'bigsubs':s.cta==='See the dates'?'multi':'streak'}">${cta}</button>`}</div>`;
 }
-function billQuizRound(m,shuffle=true){
-  const mix=arr=>{if(shuffle)for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[j],arr[i]]=[arr[i],arr[j]]}return arr;};
-  const questions=[];
-  // Use one candidate per score. Equal counts must never produce two correct answers.
-  const ask=(prompt,rows,unit,plural=unit+'s')=>{
-    const scores=new Set(),names=new Set(),picks=[];
-    for(const [name,value] of mix(rows.slice(0,15))){
-      if(!name||!value||scores.has(value)||names.has(name))continue;
-      scores.add(value);names.add(name);picks.push({name,value});
-      if(picks.length===3)break;
-    }
-    if(picks.length<2)return;
-    const answer=picks.reduce((a,b)=>a.value>b.value?a:b);
-    questions.push({prompt,options:mix(picks),answer,unit,plural});
-  };
-  for(const [g,metric,q,u] of [
-    ['writers','shows','Which of these writers has the most distinct shows in my diary?','show'],
-    ['titles','visits','Which of these shows did I see most often?','visit'],
-    ['cast','shows','Which of these performers did I see in the most different shows?','show'],
-    ['houses','visits','Which of these venues did I visit most often?','visit'],
-    ['directors','productions','Which of these directors has the most productions in my diary?','production'],
-    ['roles','visits','Which of these roles did I see played by the most people?','performer'],
-    ['subs','visits','Which of these performers did I see go on as a cover most often?','visit'],
-    ['score','visits','Which of these composers has the most visits in my diary?','visit']]){
-    ask(q,billRank(m,g,metric).slice(0,16).map(r=>[r.label,r.value??r[metric].size]),u);
-  }
-  ask('Which of these days has the most visits?',m.week.map((a,i)=>[billDays[i],a.reduce((s,v)=>s+v,0)]),'visit');
-  ask('Which of these years had the most visits?',m.years.map(y=>[y.y,y.visits]).sort((a,b)=>b[1]-a[1]),'visit');
-  return mix(questions).slice(0,5);
-}
-function billQuizHTML(round,idx,score,pick){
-  const q=round[idx],end=!q,graded=pick!==null;
-  const label=round.length?(end?'Final score':'Question '+(idx+1)+' of '+round.length):'From the archive';
-  const marks=round.map((_,i)=>'<i class="'+(i<idx?'bpDone':i===idx?'bpHere':'')+'"></i>').join('');
-  let content;
-  if(!round.length)content='<p>Pick a wider date range for a round of diary trivia.</p>';
-  else if(end)content=`<h3>${score} / ${round.length} · ${score===round.length?'Standing ovation!':score>round.length/2?'Take a bow.':'Time for a brush-up rehearsal.'}</h3>
-      <button class="bpPlay" data-game="again">${billIcon('again')} Play again</button>`;
-  else{
-    const correct=graded&&q.options[pick]===q.answer;
-    content=`<h3>${esc(q.prompt)}</h3>
-      <div class="bpAnswers">${q.options.map((a,i)=>{
-        const right=a===q.answer,mark=graded&&(right||i===pick);
-        return `<button data-choice="${i}" ${graded?'disabled':''} class="${mark?right?'bpRight':'bpWrong':''}"><b>${mark?billIcon(right?'check':'x'):'ABC'[i]}</b><span>${esc(a.name)}</span>${graded?'<strong>'+num(a.value)+'</strong>':''}</button>`;
-      }).join('')}</div>
-      ${graded?`<div class="bpResult"><span role="status">${correct?'Correct!':'The answer was '+esc(q.answer.name)+'.'} ${billPhrase(q.answer.value,q.unit,q.plural)}.</span>
-        <button data-game="next" class="bpPlay">${idx===round.length-1?'Results':'Next'}${billIcon('next')}</button></div>`:''}`;
-  }
-  return `<div class="bpQuizHead"><h2>${billIcon('ticket')} Pop quiz</h2><span>${label}</span></div><div class="bpProgress" aria-hidden="true">${marks}</div>${content}`;
-}
 function billWeek(m){
  const totals=m.week.map(d=>d[0]+d[1]+d[2]),top=Math.max(...totals),counts=[0,1,2].map(i=>m.week.reduce((n,a)=>n+a[i],0));
- return `<div class="bpHeading"><h2>My theatre week</h2>${billIcon('calendar')}</div>
+ return `<div class="bpHeading"><h2>Visits by weekday</h2>${billIcon('calendar')}</div>
     <div class="bpWeek">${m.week.map((d,i)=>{
       const info=billDays[i]+' · '+d[0]+' matinee, '+d[1]+' evening, '+d[2]+' other or unknown';
       return `<div class="bpWeekCol" title="${esc(info)}" aria-label="${esc(info)}" role="img"><strong>${num(totals[i])}</strong><div style="height:${(100*totals[i]/top).toFixed(3)}%">${d.map((v,k)=>'<i class="bpFill'+k+'" style="flex:'+v+'"></i>').join('')}</div><span>${billDays[i].slice(0,3)}</span></div>`;
@@ -5123,9 +5078,9 @@ function billWeek(m){
 }
 const billWriters=['writers','text','score','words','pairs'];
 const billDepartments=[
- ['In the diary',['titles','productions','houses']],
- ['On stage & in the pit',['cast','subs','roles','pit']],
- ['Behind the scenes',['directors','choreo','musicdir','orchest','stage','company']],
+ ['Shows and venues',['titles','productions','houses']],
+ ['Cast and musicians',['cast','subs','roles','pit']],
+ ['Creative and management teams',['directors','choreo','musicdir','orchest','stage','company']],
  ['Design',['set','costume','lights','sound','projection','hair','makeup']],
  ['Single performances',['bigcast','bigpit','bigsubs']]
 ];
@@ -5157,14 +5112,14 @@ function billSecondary(group,r,metric){
  if(group==='cast'&&r.covered)return span.concat(billPhrase(r.covered.size,'visit')+' as cover').join(' · ');
  return span.join(' · ');
 }
-function billMetricButtons(key,metric,allowed=['visits','shows','productions']){
- return `<div class="bpSeg" role="group" aria-label="Rank ${key==='writer'?'writers':'archive'} by">${allowed.map(k=>'<button data-count="'+key+'" data-metric="'+k+'" aria-pressed="'+(metric===k)+'">'+k[0].toUpperCase()+k.slice(1)+'</button>').join('')}</div>`;
+function billMetricButtons(key,metric,allowed=['shows','productions','visits']){
+ return `<div class="bpSeg" role="group" aria-label="Rank ${key==='writer'?'writers':'archive'} by">${allowed.map(k=>'<button data-count="'+key+'" data-metric="'+k+'" aria-pressed="'+(metric===k)+'">'+(k==='shows'?'Different shows':k[0].toUpperCase()+k.slice(1))+'</button>').join('')}</div>`;
 }
 function billMetricsFor(group){
  if(billUnit[group]||group==='productions')return ['visits'];
  if(group==='titles')return ['visits','productions'];
- if(group==='houses')return ['visits','shows'];
- return ['visits','shows','productions'];
+ if(group==='houses')return ['shows','visits'];
+ return ['shows','productions','visits'];
 }
 function billBoard(m,board){
  const writer=board.id==='writer',g=board.kind,metrics=billMetricsFor(g);
@@ -5192,7 +5147,7 @@ function billRows(m,board){
    if(!i||value(rows[i-1])!==value(r))rank=i+1;
    if(!needle||norm(r.label+' '+(r.sub||'')+' '+(r.city||'')).includes(needle))hits.push({r,i,rank});
  });
- const more=hits.length-take,unit=billUnit[g]||sort,firstPage=id==='writer'?8:6;
+ const more=hits.length-take,unit=billUnit[g]||sort,firstPage=8;
  if(!hits.length)return '<p class="bpEmpty" role="status">No matches. Try a shorter name.</p>';
  return `<div class="bpSpoken" role="status">${num(hits.length)} results, ranked by ${unit}</div>
   <ol>${hits.slice(0,take).map(({r,i,rank})=>{
@@ -5211,10 +5166,10 @@ function billPersonal(m){
   const boxes=[],days=m.multi.length,streak=m.streak.length;
   if(days){
     const double=m.multi.filter(d=>d.length===2).length;
-    boxes.push(['multi','Multi-show days',num(days),[double?billPhrase(double,'double bill'):'',days>double?billPhrase(days-double,'day')+' with 3+ shows':''].filter(Boolean).join(' · ')]);
+    boxes.push(['multi','Multiple shows in a day',num(days),[double?billPhrase(double,'day')+' with 2 shows':'',days>double?billPhrase(days-double,'day')+' with 3+ shows':''].filter(Boolean).join(' · ')]);
   }
   if(streak>1)boxes.push(['streak','Longest streak',billPhrase(streak,'day'),fmtDate(m.streak[0])+' – '+fmtDate(m.streak.at(-1))]);
-  if(m.gap)boxes.push(['return','Longest wait for a repeat',billPhrase(m.gap.days,'day'),perfTitle(m.gap.p)]);
+  if(m.gap)boxes.push(['return','Longest gap between visits to a show',billPhrase(m.gap.days,'day'),perfTitle(m.gap.p)]);
   if(!boxes.length)return '';
   return `<section class="bpRecords"><h2>Personal records</h2><div class="bpRecordGrid">${boxes.map(([k,title,metric,detail])=>
     `<details id="bp-${k}"><summary><span>${title}${billIcon('plus')}</span><strong>${metric}</strong><small>${esc(detail)}</small></summary><div class="bpRecordList" tabindex="0" aria-label="${esc(title)}"></div></details>`).join('')}</div></section>`;
@@ -5237,7 +5192,7 @@ function billTimeline(m){
  }
  const peak=Math.max(...bars.map(r=>r.visits));
  const yearInfo=y=>[y.y,billPhrase(y.visits,'visit'),billPhrase(y.newShows,'new show'),billPhrase(y.visits-y.newShows,'repeat')].join(' · ');
- return `<section class="bpPanel bpHistory"><div class="bpHeading"><h2>First times & encores</h2>
+ return `<section class="bpPanel bpHistory"><div class="bpHeading"><h2>First and repeat visits</h2>
     <div class="bpKey"><span><i class="bpFill1"></i>First visits ${num(fresh)}</span><span><i class="bpFill0"></i>Repeats ${num(m.records.length-fresh)}</span></div></div>
     <p class="bpCaption">A first visit is the earliest performance of a title in my full diary. ${months?'Visits by month in '+esc(m.years[0].y)+'.':'Select a year to filter the page.'}</p>
     <div class="bpYears ${bars.length>11?'bpMany':''}" role="group" aria-label="Visits by ${months?'month':'year'}">${bars.map(y=>
@@ -5278,16 +5233,16 @@ function statsView(){
  const params=new URLSearchParams(location.hash.split('?')[1]||'');
  const archiveGroup=billDepartments.some(([,ks])=>ks.includes(state.tab))?state.tab:'cast';
  const boards={
-   writer:{id:'writer',kind:billWriters.includes(state.kind)?state.kind:'writers',sort:state.metric,take:8,query:params.get('find')||''},
-   archive:{id:'archive',kind:archiveGroup,sort:params.get('rank')||'visits',take:6,query:params.get('match')||''}
+   writer:{id:'writer',kind:billWriters.includes(state.kind)?state.kind:'writers',sort:params.get('metric')||'shows',take:8,query:params.get('find')||''},
+   archive:{id:'archive',kind:archiveGroup,sort:params.get('rank')||billMetricsFor(archiveGroup)[0],take:8,query:params.get('match')||''}
  };
- let slide=0,round=billQuizRound(m),idx=0,score=0,pick=null;
+ let slide=0;
  const totals=[[g.titles.size,'Shows','titles'],[g.productions.size,'Productions','productions'],[g.houses.size,'Venues','houses'],[g.cast.size,'Performers','cast'],[m.coverCount,'Cover appearances','subs']];
  const ledger=totals.map(([n,desc,k])=>`<button data-group="${k}" aria-label="${num(n)} ${desc} · See rankings"><strong>${num(n)}</strong><span>${desc}</span></button>`).join('');
- const tracking=`<section class="bpPanel bpBreakdown"><h2>Where I’ve been</h2>
+ const tracking=`<section class="bpPanel bpBreakdown"><h2>Visits by theatre type</h2>
     <div class="bpSplit" aria-hidden="true">${m.levels.map(([,n],i)=>'<i class="bpTone'+Math.min(5,i)+'" style="flex:'+n+'"></i>').join('')}</div>
     <div class="bpMarkets">${m.levels.map(([type,n],i)=>'<div><i class="bpTone'+Math.min(5,i)+'"></i><span>'+esc(type)+'</span><b>'+num(n)+'</b></div>').join('')}</div>
-    <details class="bpMethod"><summary>How I count</summary><p>I count each attended performance once, each performer once per visit, and each cover once per performance. Listed-only names and special appearances don’t count as covers. Cast and orchestra sizes count named people. Productions use the same groupings as show histories. Tied ranks share a number.</p></details></section>`;
+    <details class="bpMethod"><summary>How I count</summary><p>I count each attended performance once, each performer once per visit, and each cover once per performance. Listed-only names and special appearances don’t count as covers. Cast sizes count named performers. Orchestra rankings count listed musicians and conductors, excluding music staff with no playing or conducting credit. A printed roster may differ from the musicians who played that day. Productions use the same groupings as show histories. Tied ranks share a number.</p></details></section>`;
  shell(frame(`
     <section class="bpBill" aria-label="Diary highlights">
       <div class="bpStage"><div id="bpSpot">${billSpot(slides,slide)}</div>${billMarquee(filtered.length)}</div>
@@ -5295,20 +5250,19 @@ function statsView(){
     </section>
     <div class="bpSpread">
       <section class="bpPanel bpBoard" id="bpWriter" data-board="writer">${billBoard(m,boards.writer)}</section>
-      <div class="bpRail"><section class="bpQuiz" aria-label="Diary quiz" id="bpGame">${billQuizHTML(round,idx,score,pick)}</section>
-        <section class="bpPanel bpRhythm">${billWeek(m)}</section></div>
+      <section class="bpPanel bpBoard" id="bpArchive" data-board="archive">${billBoard(m,boards.archive)}</section>
     </div>
     ${billPersonal(m)}
-    ${billTimeline(m)}
     <div class="bpSpread bpBottom">
-      <section class="bpPanel bpBoard" id="bpArchive" data-board="archive">${billBoard(m,boards.archive)}</section>${tracking}
-    </div>`));
+      <section class="bpPanel bpRhythm">${billWeek(m)}</section>${tracking}
+    </div>
+    ${billTimeline(m)}`));
  wireFilters();
  const root=app.querySelector('#billPage'),select=s=>root.querySelector(s);
  const boardRoot=b=>select('[data-board="'+b.id+'"]');
  function saveState(){
     const q=new URLSearchParams(location.hash.split('?')[1]||'');
-    for(const [k,v,def] of [['kind',boards.writer.kind,'writers'],['metric',boards.writer.sort,'visits'],['tab',boards.archive.kind,'cast'],['rank',boards.archive.sort,'visits'],['find',boards.writer.query,''],['match',boards.archive.query,'']]){
+    for(const [k,v,def] of [['kind',boards.writer.kind,'writers'],['metric',boards.writer.sort,'shows'],['tab',boards.archive.kind,'cast'],['rank',boards.archive.sort,billMetricsFor(boards.archive.kind)[0]],['find',boards.writer.query,''],['match',boards.archive.query,'']]){
       if(v===def)q.delete(k);else q.set(k,v);
     }
     replaceViewHash('#stats'+(q.size?'?'+q:''));
@@ -5317,10 +5271,10 @@ function statsView(){
    const el=boardRoot(b);el.innerHTML=billBoard(m,b);saveState();
    if(focus)el.querySelector(focus)?.focus({preventScroll:true});
  }
- function reset(b){b.take=b.id==='writer'?8:6;b.query='';}
+ function reset(b){b.take=8;b.query='';}
  function selectGroup(k,jump=false){
    const b=boards.archive;reset(b);b.kind=k;
-   b.sort=['directors','choreo','set','costume','lights','sound','projection','hair','makeup'].includes(k)?'productions':'visits';
+   b.sort=billMetricsFor(k)[0];
    redraw(b,'select');if(jump)boardRoot(b).scrollIntoView({block:'start'});
  }
  root.querySelectorAll('.bpRecordGrid details').forEach(el=>el.ontoggle=()=>{
@@ -5349,7 +5303,7 @@ function statsView(){
    else if(d.kind){
      reset(b);b.kind=d.kind;redraw(b,'[data-kind="'+d.kind+'"]');
    }else if(d.metric){
-     b.take=b.id==='writer'?8:6;b.sort=d.metric;redraw(b,'[data-metric="'+d.metric+'"]');
+     b.take=8;b.sort=d.metric;redraw(b,'[data-metric="'+d.metric+'"]');
    }else if(d.expand!==undefined){
      const region=select('#bp-'+b.id+'-'+d.expand);
      if(!region.childElementCount)region.innerHTML=billDetail(m,b.rows[Number(d.expand)]);
@@ -5357,19 +5311,10 @@ function statsView(){
      el.closest('li').querySelectorAll('[data-expand]').forEach(button=>button.setAttribute('aria-expanded',String(!region.hidden)));
    }else if(d.page){
      const prior=b.take,area=boardRoot(b);
-     b.take=d.page==='less'?(b.id==='writer'?8:6):prior+20;
+     b.take=d.page==='less'?(8):prior+20;
      area.querySelector('.bpResults').innerHTML=billRows(m,b);
      if(d.page==='less'){area.querySelector('input').focus({preventScroll:true});area.scrollIntoView({block:'start'});}
      else area.querySelectorAll('li')[prior]?.querySelector('a,button')?.focus({preventScroll:true});
-   }else if(d.choice!==undefined||d.game){
-     if(d.game==='again'){round=billQuizRound(m);score=idx=0;pick=null;}
-     else if(d.game==='next'){idx++;pick=null;}
-     else{
-       if(pick!==null||!round[idx])return;
-       pick=Number(d.choice);if(round[idx].answer===round[idx].options[pick])score++;
-     }
-     const box=select('#bpGame');box.innerHTML=billQuizHTML(round,idx,score,pick);
-     box.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
    }
  });
 }
@@ -6313,7 +6258,7 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & :is(button,a,summary,select){-webkit-tap-highlight-color:transparent}
   & :is(section,details){scroll-margin-block-start:88px}
   & svg{flex:none;vertical-align:middle}
-  & :is(.bpBoardTop,.bpHeading,.bpMast,.bpQuizHead,.bpTools,.bpResult,.bpPaging){display:flex;justify-content:space-between;align-items:center;gap:12px}
+  & :is(.bpBoardTop,.bpHeading,.bpMast,.bpTools,.bpPaging){display:flex;justify-content:space-between;align-items:center;gap:12px}
   & .bpMast{padding:23px 0 18px;flex-wrap:wrap}
   & #bpFilters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   & select{border:1px solid #d5d4d7!important;border-radius:8px!important;background-color:white!important;color:var(--bpInk)!important;min-height:39px;padding:7px 26px 7px 12px!important;font-size:14px;font-weight:620;width:auto;max-width:100%}
@@ -6355,9 +6300,8 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpLedger strong{font-size:25px;letter-spacing:-.04em!important;color:#fff6e9;line-height:1.12;font-weight:740}
   & .bpLedger span{font-size:13px;font-weight:500;color:#dadbe6}
   & .bpLedger button:hover :is(span,strong){color:var(--bpWarm)}
-  & .bpSpread{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(330px,1fr);align-items:start;gap:20px;margin-block:22px}
-  & .bpRail{display:grid;gap:19px}
-  & :is(.bpPanel,.bpQuiz){background:#fff;border-radius:16px;border:1px solid var(--bpLine);padding:23px 25px;box-shadow:0 3px 9px #151b3204}
+  & .bpSpread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px;margin-block:22px}
+  & .bpPanel{background:#fff;border-radius:16px;border:1px solid var(--bpLine);padding:23px 25px;box-shadow:0 3px 9px #151b3204}
   & .bpBoardTop h2{display:flex;align-items:center;gap:8px}
   & :is(.bpBoardTop,.bpHeading)>svg{color:var(--bpRose);width:21px;height:21px}
   & .bpCount{font-size:13px;font-weight:650;color:var(--bpMuted)}
@@ -6366,6 +6310,20 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpKinds button[aria-pressed=true]{border-color:var(--bpRose);color:var(--bpRose);font-weight:760}
   & .bpKinds button:hover{color:var(--bpRose)}
   & .bpTools{margin:15px 0 7px;flex-wrap:wrap;gap:10px}
+  & .bpTools .bpFind{flex:1 1 120px}
+  & .bpTools .bpSeg button{padding-inline:10px}
+  & .bpSpread.bpBottom{align-items:stretch}
+  @media(min-width:891px) and (max-width:1110px){
+    & .bpTools .bpFind{flex-basis:100%;max-width:none}
+    & .bpTools .bpSeg{width:100%}
+    & .bpTools .bpSeg button{flex:auto}
+    & .bpKinds{gap:0;justify-content:space-between}
+    & .bpKinds button{font-size:13px}
+    & .bpBoardTop h2{font-size:21px!important}
+  }
+  @media(max-width:410px){
+    & .bpTools .bpSeg button{padding-inline:5px;font-size:12px}
+  }
   & .bpSeg{display:flex;align-items:stretch;gap:2px;border-radius:8px;padding:3px;background:#f1f1f4;width:max-content;max-width:100%}
   & .bpSeg button{font-size:13px;font-weight:680;padding:8px 13px;border-radius:6px;color:#51546b;text-align:center;min-height:32px}
   & .bpSeg button[aria-pressed=true]{background:#252d4a;color:#fff}
@@ -6417,30 +6375,6 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpEmpty{font-size:14px;color:var(--bpMuted);padding:24px 0!important}
   & .bpNoVisits a{display:inline-block;margin-top:16px}
   & #bpDept{margin-top:14px;width:100%}
-  & .bpQuiz{position:relative;isolation:isolate;background:#fff0d5;border:1px solid #ecd4ad;border-radius:13px}
-  & .bpQuiz:before,& .bpQuiz:after{content:'';position:absolute;z-index:-1;width:19px;height:19px;top:61px;border-radius:50%;background:var(--bpPaper);border:1px solid #ecd4ad}
-  & .bpQuiz:before{left:-11px;clip-path:inset(0 0 0 50%)}
-  & .bpQuiz:after{right:-11px;clip-path:inset(0 50% 0 0)}
-  & .bpQuizHead{padding-bottom:15px;border-bottom:1px dashed #c49161;gap:6px}
-  & .bpQuizHead h2{display:flex;gap:8px;align-items:center;font-size:23px!important;white-space:nowrap}
-  & .bpQuizHead svg{color:var(--bpRose);height:22px;width:22px;transform:rotate(-15deg)}
-  & .bpQuizHead>span{font-size:12px;color:#745332;font-weight:660}
-  & .bpProgress{display:flex;gap:4px;margin-top:16px}
-  & .bpProgress i{height:3px;background:#e6ceaa;flex:1}
-  & .bpProgress .bpHere{background:var(--bpRose)}
-  & .bpProgress .bpDone{background:var(--bpInk)}
-  & .bpQuiz h3{font:400 clamp(19px,1.76vw,23px)/1.18 var(--bpSerif)!important;margin:13px 0 16px!important;letter-spacing:-.01em!important;text-wrap:pretty}
-  & .bpAnswers{display:grid;gap:7px}
-  & .bpAnswers button{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:8px;background:#fffdf8;border:1px solid #e2cca8;min-height:43px;font-size:14px;font-weight:660;overflow-wrap:anywhere}
-  & .bpAnswers button:disabled{cursor:default;opacity:1}
-  & .bpAnswers button:not(:disabled):hover{background:#ffe3b3;border-color:#c79362}
-  & .bpAnswers button b{flex:none;border:1px solid #d8c7b4;width:23px;height:23px;border-radius:50%;font-size:12px;display:grid;place-items:center}
-  & .bpAnswers button strong{margin-left:auto}
-  & .bpAnswers .bpRight{background:#ddf2e2;border-color:#508360;color:#11472e}
-  & .bpAnswers .bpWrong{background:#ffdfdf;border-color:#ba696c;color:#812940}
-  & .bpResult{margin-top:14px;font-size:13px}
-  & .bpPlay{display:flex;gap:6px;align-items:center;background:var(--bpInk);color:white;flex-shrink:0;padding:10px 13px;font-size:13px;font-weight:700;border-radius:8px}
-  & .bpPlay:hover{background:var(--bpRose)}
   & .bpWeek,& .bpYears{display:flex;justify-content:space-between;gap:clamp(5px,1vw,14px);align-items:stretch;height:114px;margin:40px 0 35px;border-bottom:1px solid var(--bpLine);background:repeating-linear-gradient(to top,transparent 0 calc(33.333% - 1px),#e8e8eb calc(33.333% - 1px) 33.333%)}
   & .bpWeekCol,& .bpYears>:is(button,div){position:relative;flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;font-size:12px;background:none;border:none}
   & .bpWeekCol strong,& .bpYears b{flex-shrink:0;padding-bottom:3px;line-height:1.3}
@@ -6494,20 +6428,18 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & .bpStory,& .bpCreditDetail{animation:bpReveal .24s ease-out}
   }
   @media (max-width:1040px){
-    & .bpSpread{grid-template-columns:minmax(0,1.4fr) minmax(311px,1fr);gap:16px}
-    & :is(.bpPanel,.bpQuiz){padding:20px 18px}
+    & .bpSpread{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    & .bpPanel{padding:20px 18px}
     & .bpFind{max-width:155px}
     & .bpSeg button{padding-inline:9px}
     & .bpLine,& .bpLine:not(:has(.bpExpand)){gap:7px;grid-template-columns:24px minmax(0,1fr) 17% minmax(30px,auto)}
     & .bpLine:has(.bpExpand){grid-template-columns:24px minmax(0,1fr) 17% minmax(30px,auto) 30px}
     & .bpYears.bpMany{gap:5px}
     & .bpYears.bpMany small{font-size:11px}
-    & .bpQuiz:before,& .bpQuiz:after{top:52px}
   }
   @media (max-width:890px){
     & .bpMast{padding:16px 0}
     & .bpSpread{grid-template-columns:minmax(0,1fr)}
-    & .bpRail{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
     & .bpStage{gap:8px;padding:20px 24px;grid-template-columns:minmax(0,1.33fr) minmax(190px,1fr)}
     & .bpFind{max-width:210px}
     & .bpKinds{gap:23px}
@@ -6540,7 +6472,6 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & .bpLedger span{font-size:clamp(10px,2.45vw,12px);line-height:1.23}
     & .bpLedger button:last-child span{font-size:0}
     & .bpLedger button:last-child span:after{content:"Covers";font-size:clamp(10px,2.45vw,12px)}
-    & .bpRail{grid-template-columns:1fr}
     & .bpSpread{margin:15px 0}
     & .bpRecordGrid{grid-template-columns:minmax(0,1fr)}
     & .bpRecordGrid summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
@@ -6548,13 +6479,12 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & .bpRecordGrid summary svg{order:-1;width:15px}
     & .bpRecordGrid summary strong{grid-area:1/2/3/3;font-size:24px!important}
     & .bpRecordGrid summary small{font-size:12px}
-    & .bpQuiz:before,& .bpQuiz:after{top:51px}
     & .bpYears.bpMany{gap:3px}
     & .bpYears.bpMany b{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);padding:3px 0 0;flex-shrink:0}
     & .bpYears.bpMany small{font-size:10px}
   }
   @media (max-width:560px){
-    & :is(.bpPanel,.bpQuiz){border-radius:13px;padding:17px 14px}
+    & .bpPanel{border-radius:13px;padding:17px 14px}
     & .bpKinds{gap:0;justify-content:space-between;margin-top:6px}
     & .bpKinds button{font-size:clamp(11.5px,3.2vw,14px);min-height:42px}
     & .bpCount{font-size:12px}
