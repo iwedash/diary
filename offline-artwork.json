@@ -1,5 +1,5 @@
 {
-  "version": "v14.72.14",
+  "version": "v14.72.15",
   "files": [
     {
       "originalPath": "artwork-data.js",
@@ -61,15 +61,15 @@
       "originalPath": "index.html",
       "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
       "path": "index.html",
-      "sha256": "eb7e76a6357da24fc4cc449eccd959349b6699a7696c04df1f168b25749244bb",
+      "sha256": "e076249a91b69b7d10f9a53c6b302e513ab3597c96de36734623693c22d6c16c",
       "bytes": 701440
     },
     {
       "originalPath": "data-loader.js",
       "originalHash": "49c200c5b9d46d082670bc52beddd54393f9fd65055a5326d7431d4cd1ac73d3",
       "path": "data-loader.js",
-      "sha256": "321cf7089b2cef37abc95b4ef8a3716d6449eb27b28fef2fb0381e99396ccaf5",
-      "bytes": 16629
+      "sha256": "ca2871608ff13a940d39b7eeeb806f58c502962af67a499dd2c66b20099cbf00",
+      "bytes": 16667
     }
   ],
   "visits": [
@@ -82,6 +82,16 @@
       "path": "visits/900.json",
       "sha256": "b84d46cf23ba2a73a3357682af866a5d9b8d5414535ab7167692df0e8250bc4e",
       "bytes": 41242
+    },
+    {
+      "path": "visits/1039.json",
+      "bytes": 38804,
+      "sha256": "85dbbdf56db4b6a387be8ed91025a63806be80213a8396ad5cd7d437f8cbafd5"
+    },
+    {
+      "path": "visits/1053.json",
+      "bytes": 20828,
+      "sha256": "49e6cb87cb46996b6a0044d0f19f755847d184adba6a6233155eaf3bad90e085"
     }
   ]
 }

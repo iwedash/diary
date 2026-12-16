@@ -264,7 +264,7 @@ async function loadCuebookData(options={}){
   const manifest=await cueFetchJson(manifestPath,cache,30000);
   if(manifest.schemaVersion!==13)throw new Error(`Unsupported Cuebook schema ${manifest.schemaVersion}`);
   const base=manifestPath.slice(0,manifestPath.lastIndexOf('/')+1);
-  const programVisits=['visits/890.json','visits/900.json'];
+  const programVisits=['visits/890.json','visits/900.json','visits/1039.json','visits/1053.json'];
   const filesInBuild=manifest.files||[];
   for(const path of programVisits){
     if(!filesInBuild.some(file=>file.path===path))filesInBuild.push({path,kind:'visit'});
