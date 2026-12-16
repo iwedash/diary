@@ -102,13 +102,16 @@ function appendVisitRows(parts,visits){
             continue;
           }
           delete row.sourceRef;
-          for(const field of ['personId','personIds','organizationIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted','label','summary']){
+          for(const field of ['personId','personIds','organizationIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted','label','summary','roleId','roleRaw','roleNormalized','billingRole','coverType','coverLabel','onFor','roleNote']){
             if(Object.prototype.hasOwnProperty.call(change,field))row[field]=change[field];
           }
         }
       }
       if(path==='core.json'){
         // A program edit can replace a prior import note only if its text is unchanged.
+        if(visit.seatLocation && data.performances[visit.id]){
+          data.performances[visit.id].seatLocation=visit.seatLocation;
+        }
         if(visit.programNote){
           const p=data.performances[visit.id];
           if(p && p.notes===visit.programNote.previous)p.notes=visit.programNote.text;
@@ -261,7 +264,11 @@ async function loadCuebookData(options={}){
   const manifest=await cueFetchJson(manifestPath,cache,30000);
   if(manifest.schemaVersion!==13)throw new Error(`Unsupported Cuebook schema ${manifest.schemaVersion}`);
   const base=manifestPath.slice(0,manifestPath.lastIndexOf('/')+1);
+  const programVisits=['visits/890.json','visits/900.json'];
   const filesInBuild=manifest.files||[];
+  for(const path of programVisits){
+    if(!filesInBuild.some(file=>file.path===path))filesInBuild.push({path,kind:'visit'});
+  }
   const jsonFiles=filesInBuild.filter(f=>f.kind!=='visit'&&isJsonFile(f));
   const visits=await Promise.all(filesInBuild.filter(f=>f.kind==='visit').map(f=>cueFetchJson(base+f.path,cache)));
   // Spending reports need the attendance fields and corrections, without any cast or archive dictionaries from sidecar files.

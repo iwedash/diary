@@ -1,5 +1,5 @@
 {
-  "version": "v14.72.13",
+  "version": "v14.72.14",
   "files": [
     {
       "originalPath": "artwork-data.js",
@@ -37,20 +37,6 @@
       "bytes": 93206
     },
     {
-      "originalPath": "index.html",
-      "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
-      "path": "index.html",
-      "sha256": "13910312650d83fdef81cce19462b419cf4041504731d07f147660a660f2115c",
-      "bytes": 701440
-    },
-    {
-      "originalPath": "sw.js",
-      "originalHash": "e34756185be524413a9aff869f2167927ce2f017b87ba90424a9f27384e8f88f",
-      "path": "sw.js",
-      "sha256": "8de19615dfa61fe406371dbae4389a22b6d6f4e4f0f2215658338cef5ce6a333",
-      "bytes": 3159
-    },
-    {
       "originalPath": "artwork/540.webp",
       "originalHash": "8ea5d1eaabd45066911bf25bafb8f84e07dcd81fc03770f7807ad65d21d58827",
       "path": "artwork/540-wide.webp",
@@ -63,6 +49,39 @@
       "path": "artwork/543-wide.webp",
       "sha256": "960731586e00487d718ee56ffb378eb35c63f5691df8b1efecb5aa8454ad36ad",
       "bytes": 56654
+    },
+    {
+      "originalPath": "sw.js",
+      "originalHash": "e34756185be524413a9aff869f2167927ce2f017b87ba90424a9f27384e8f88f",
+      "path": "sw.js",
+      "sha256": "a73b855f3eaf55419fdf159ae19dfa24aab3ff588f80efa2b5d5bfaf82fe42d9",
+      "bytes": 3272
+    },
+    {
+      "originalPath": "index.html",
+      "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
+      "path": "index.html",
+      "sha256": "eb7e76a6357da24fc4cc449eccd959349b6699a7696c04df1f168b25749244bb",
+      "bytes": 701440
+    },
+    {
+      "originalPath": "data-loader.js",
+      "originalHash": "49c200c5b9d46d082670bc52beddd54393f9fd65055a5326d7431d4cd1ac73d3",
+      "path": "data-loader.js",
+      "sha256": "321cf7089b2cef37abc95b4ef8a3716d6449eb27b28fef2fb0381e99396ccaf5",
+      "bytes": 16629
+    }
+  ],
+  "visits": [
+    {
+      "path": "visits/890.json",
+      "sha256": "0a420b692b1d870b04509f0ae21c2fd32ef55e6f8bcb6e4485f4232ba38bdf7b",
+      "bytes": 42416
+    },
+    {
+      "path": "visits/900.json",
+      "sha256": "b84d46cf23ba2a73a3357682af866a5d9b8d5414535ab7167692df0e8250bc4e",
+      "bytes": 41242
     }
   ]
 }
