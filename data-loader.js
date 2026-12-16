@@ -63,6 +63,15 @@ function mergeOptionalPart(db,data,file){
   // Optional sidecar files must never replace canonical core dictionaries.
   ['people','roles','performances','shows','venues','organizations','appearances','meta','entities','entityCreditLinks','creativeCredits','companionLinks'].forEach(k=>{delete safe[k];});
   Object.assign(db,safe);
+  // Keep the existing summary counters in sync with the program rows actually loaded.
+  if(db.meta){
+    for(const [key,items] of Object.entries(safe)){
+      if(!Array.isArray(items))continue;
+      for(const field of [key+'Count',key.replace(/s$/,'')+'Count']){
+        if(Object.prototype.hasOwnProperty.call(db.meta,field))db.meta[field]=items.length;
+      }
+    }
+  }
   return db;
 }
 async function loadFiles(files,base,cache,onProgress,phase,totalOffset,totalCount){
@@ -86,6 +95,12 @@ function appendVisitRows(parts,visits){
         for(const change of changes){
           const row=data[key].find(r=>r.id===change.id && r.performanceId===visit.id);
           if(!row)throw Error('Missing '+key+' row '+change.id+' for visit '+visit.id);
+          // Suppress redundant program rows only after matching both visit and row ID.
+          if(change.omit===true){
+            if(!['coverPools','expandedCredits','orchestraCredits'].includes(key))throw Error('Invalid program collection '+key);
+            data[key].splice(data[key].indexOf(row),1);
+            continue;
+          }
           delete row.sourceRef;
           for(const field of ['personId','personIds','organizationIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted','label','summary']){
             if(Object.prototype.hasOwnProperty.call(change,field))row[field]=change[field];
@@ -93,6 +108,11 @@ function appendVisitRows(parts,visits){
         }
       }
       if(path==='core.json'){
+        // A program edit can replace a prior import note only if its text is unchanged.
+        if(visit.programNote){
+          const p=data.performances[visit.id];
+          if(p && p.notes===visit.programNote.previous)p.notes=visit.programNote.text;
+        }
         for(const key of ['people','organizations']){
           for(const {id,previous,name} of visit.spelling?.[key]||[]){
             const item=data[key][id];
