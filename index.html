@@ -1510,7 +1510,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.17';
+const VERSION='v14.72.18';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -5023,7 +5023,10 @@ function billBuckets(m,mode){
   const names=m.levels.map(([name])=>name);
   if(names.length<=5)return split(names,p=>p.type||'Other');
   const top=names.slice(0,4);
-  return split([...top,'Other types'],p=>top.includes(p.type||'Other')?(p.type||'Other'):'Other types');
+  const more=m.levels.slice(4),label=more.length+' more types';
+  const groups=split([...top,label],p=>top.includes(p.type||'Other')?(p.type||'Other'):label);
+  groups.at(-1).push(more);
+  return groups;
 }
 function billDots(m,groups){
   const count=m.records.length;
@@ -5050,60 +5053,37 @@ function billOverview(m,mode,groups){
     <dialog id="bpVisits" aria-labelledby="bpVisitTitle"></dialog>
   </div>`;
 }
-function billOpenList(dialog,m,[label,visits],mode){
+function billOpenList(dialog,m,[label,visits,types],mode){
   const list=visits.slice().reverse(),pct=(100*list.length/m.records.length).toFixed(1).replace(/\.0$/,'');
   const note={repeat:'First visits are based on the full diary.',covers:'Only recorded cover appearances count. Each performance counts once.'}[mode];
+  const filters=types?`<div class="bpTypeFilters" role="group" aria-label="Filter by theatre type">
+    <button data-type="-1" aria-pressed="true">All <b>${num(list.length)}</b></button>
+    ${types.map(([type,count],i)=>`<button data-type="${i}" aria-pressed="false">${esc(type)} <b>${num(count)}</b></button>`).join('')}
+  </div>`:'';
   dialog.innerHTML=`<div class="bpHeading"><h2 id="bpVisitTitle">${esc(label)}</h2><button data-close autofocus>Close</button></div>
     <p>${billPhrase(list.length,'visit')} · ${pct}% of this selection</p>
-    ${note?'<small>'+note+'</small>':''}
+    ${note?'<small>'+note+'</small>':''}${filters}
     <label class="bpFind">${billIcon('lens')}<input type="search" placeholder="Find a show or venue" aria-label="Find a show or venue"></label>
     <div class="bpRecordList" tabindex="0" aria-label="Matching visits"></div>`;
   const box=dialog.querySelector('.bpRecordList'),input=dialog.querySelector('input');
+  let selected=-1;
   function update(){
     const q=norm(input.value).trim();
-    const hits=q?list.filter(p=>norm(perfTitle(p)+' '+venueName(p.venueId)+' '+p.date).includes(q)):list;
+    const subset=selected<0?list:list.filter(p=>(p.type||'Other')===types[selected][0]);
+    const hits=q?subset.filter(p=>norm(perfTitle(p)+' '+venueName(p.venueId)+' '+p.date).includes(q)):subset;
     box.innerHTML=hits.map(billVisit).join('')||'<p role="status">No matching visits.</p>';
     box.scrollTop=0;
   }
   input.oninput=update;update();
-  dialog.onclick=e=>{if(e.target.closest('a,[data-close]'))dialog.close()};
+  dialog.onclick=e=>{
+    const typeButton=e.target.closest('.bpTypeFilters button');
+    if(typeButton){
+      selected=Number(typeButton.dataset.type);
+      dialog.querySelectorAll('.bpTypeFilters button').forEach(b=>b.setAttribute('aria-pressed',String(b===typeButton)));
+      update();
+    }else if(e.target.closest('a,[data-close]'))dialog.close();
+  };
   dialog.showModal();
-}
-// Only ask about named, performed roles. A printed understudy pool isn't a performance.
-function billQuizPool(m){
-  const actors=new Map(),seen=new Map(),pool=[];
-  for(const p of m.records){
-    const title=perfTitle(p),sid=idNum(p.showId);
-    for(const a of perfApps.get(idNum(p.id))||[]){
-      const who=idNum(a.personId);
-      if(!countedAppearance(a)||!m.groups.cast.has(who))continue;
-      if(!seen.has(who))seen.set(who,new Set());
-      seen.get(who).add(sid);
-      if(!isPrincipalGridAppearance(a))continue;
-      const role=roleBaseName(a.roleId).trim(),name=personName(who);
-      if(!role||role.length>32||title.length>43||!name||name.length>32||
-         /[\/;|]|\b(unknown|ensemble|company|cast|soloist|performers?|self|themselves|starring|various|narrator|chorus|swing|understudy|guest|singer|dancer|musician)\b/i.test(role)||
-         /unknown|unidentified|uncredited|^tbd$/i.test(name))continue;
-      if(!actors.has(who))actors.set(who,{name,who,parts:new Map()});
-      const parts=actors.get(who).parts;
-      if(!parts.has(sid))parts.set(sid,{role,title,sid,p});
-    }
-  }
-  const candidates=billShuffle([...actors.values()]);
-  for(const actor of candidates){
-    const parts=[...actor.parts.values()];
-    if(parts.length<2)continue;
-    const a=parts[0],b=parts.slice().reverse().find(t=>norm(t.title)!==norm(a.title)&&norm(t.role)!==norm(a.role));
-    if(!b)continue;
-    // Distractors have no appearances in either title in this selection.
-    const alternatives=new Set(),start=Math.floor(Math.random()*candidates.length);
-    for(let i=0;i<candidates.length&&alternatives.size<8;i++){
-      const x=candidates[(i+start)%candidates.length];
-      if(x.name!==actor.name&&!seen.get(x.who).has(a.sid)&&!seen.get(x.who).has(b.sid))alternatives.add(x.name);
-    }
-    if(alternatives.size>1)pool.push({actor,a,b,alternatives:[...alternatives]});
-  }
-  return pool;
 }
 function billShuffle(list){
   const shuffled=list.slice();
@@ -5112,33 +5092,6 @@ function billShuffle(list){
     [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
   }
   return shuffled;
-}
-function billQuiz(pool){
-  let deck=billShuffle(pool),current,choices,score=0,played=0,answered=false;
-  function question(){
-    if(!deck.length){
-      deck=billShuffle(pool);
-      if(deck.length>1&&deck.at(-1)===current)deck.unshift(deck.pop());
-    }
-    current=deck.pop();answered=false;
-    const {actor,a,b,alternatives}=current;
-    const others=billShuffle(alternatives).slice(0,2);
-    choices=billShuffle([actor.name,...others]);
-    return `<div class="bpQuizHead"><h2>Cast quiz</h2><span>${played?score+' / '+played+' correct':'Round 1'}</span></div>
-      <p>Who did I see as <b>${esc(a.role)}</b> in <em>${esc(a.title)}</em> and <b>${esc(b.role)}</b> in <em>${esc(b.title)}</em>?</p>
-      <div class="bpOptions">${choices.map((n,i)=>'<button data-answer="'+i+'">'+esc(n)+'</button>').join('')}</div>`;
-  }
-  function answer(i){
-    if(answered)return;
-    answered=true;played++;
-    const {actor,a,b}=current,correct=choices[i]===actor.name;
-    if(correct)score++;
-    const credit=({p,title,role})=>`<a href="#perf-${p.id}">${esc(role)} in <em>${esc(title)}</em> · ${esc(fmtDate(p.date))} ${billIcon('open')}</a>`;
-    return `<div class="bpQuizHead"><h2>Cast quiz</h2><span>${score} / ${played} correct</span></div>
-      <div role="status" class="bpSolved">${correct?'Correct!':'It was'} <a href="#person-${actor.who}">${esc(actor.name)}</a></div>
-      <div class="bpProof"><div>${credit(a)}${credit(b)}</div><button data-next-quiz>${pool.length===1?'Play again':'Next question'} ${billIcon('next')}</button></div>`;
-  }
-  return {question,answer};
 }
 function billHighlights(m){
   const slides=[],favorite=billRank(m,'titles','visits')[0],n=m.records.length,
@@ -5357,7 +5310,6 @@ function statsView(){
  let mode=bpModes.some(([k])=>k===params.get('dots'))?params.get('dots'):'type';
  let buckets=billBuckets(m,mode),dayIndex=0;
  const days=billShuffle(m.multi.length?m.multi:[...m.dates.values()]);
- const pool=billQuizPool(m),quiz=pool.length?billQuiz(pool):null;
  const archiveGroup=billDepartments.some(([,ks])=>ks.includes(state.tab))?state.tab:'cast';
  const boards={
    writer:{id:'writer',kind:billWriters.includes(state.kind)?state.kind:'writers',sort:params.get('metric')||'shows',take:8,query:params.get('find')||''},
@@ -5375,10 +5327,7 @@ function statsView(){
       ${billOverview(m,mode,buckets)}
       <div class="bpLedger">${ledger}</div>
     </section>
-    <div class="bpPlay">
-      <section id="bpSpot" aria-label="Diary highlights">${billSpot(slides,slide)}</section>
-      ${quiz?'<section id="bpQuiz" aria-label="Cast quiz">'+quiz.question()+'</section>':''}
-    </div>
+    <section id="bpSpot" aria-label="Diary highlights">${billSpot(slides,slide)}</section>
     <div class="bpSpread">
       <section class="bpPanel bpBoard" id="bpWriter" data-board="writer">${billBoard(m,boards.writer)}</section>
       <section class="bpPanel bpBoard" id="bpArchive" data-board="archive">${billBoard(m,boards.archive)}</section>
@@ -5437,15 +5386,6 @@ function statsView(){
    }else if(d.market!==undefined){
      const name=m.levels[Number(d.market)][0];
      billOpenList(select('#bpVisits'),m,[name,filtered.filter(p=>(p.type||'Other')===name)]);
-   }else if(d.answer!==undefined){
-     const html=quiz.answer(Number(d.answer));
-     if(html){
-       select('#bpQuiz').innerHTML=html;
-       select('[data-next-quiz]').focus({preventScroll:true});
-     }
-   }else if(d.nextQuiz!==undefined){
-     select('#bpQuiz').innerHTML=quiz.question();
-     select('[data-answer]').focus({preventScroll:true});
    }else if(d.another!==undefined){
      dayIndex=(dayIndex+1)%days.length;
      select('.bpDayCard').innerHTML=billDayCard(days,dayIndex);
@@ -6432,7 +6372,7 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & :is(.bpClear,.bpNoVisits a){color:var(--bpRose);font-weight:700}
   & .bpBill{background:#151b32;overflow:hidden;border-radius:18px;color:#fffdf9;position:relative}
   & .bpStage{display:grid;grid-template-columns:minmax(310px,0.96fr) minmax(0,1.8fr);align-items:center;gap:clamp(26px,4vw,62px);padding:28px clamp(26px,3vw,42px) 26px}
-  & .bpKicker,& .bpMicro,& .bpRange,& .bpQuizHead h2{font:750 11px/1.3 var(--bpSans)!important;letter-spacing:.125em!important;text-transform:uppercase!important}
+  & .bpKicker,& .bpMicro,& .bpRange{font:750 11px/1.3 var(--bpSans)!important;letter-spacing:.125em!important;text-transform:uppercase!important}
   & .bpKicker{color:var(--bpRose)}
   & .bpRange{color:#fbd199;font-size:12px!important}
   & .bpFigure{display:flex;align-items:baseline;gap:14px;font-size:clamp(24px,2.25vw,33px);font-weight:550;letter-spacing:-.055em!important;margin:8px 0 22px}
@@ -6476,36 +6416,31 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & #bpVisits .bpRecordList a:hover{color:var(--bpRose)}
   & #bpVisits input{font-size:16px}
   & #bpVisits [data-close]{padding:8px 12px;border-radius:8px;background:#eff0f5;font-weight:700;font-size:13px;flex:none}
-  & .bpPlay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
-  & :is(#bpQuiz,#bpSpot){border-radius:16px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;padding:23px 26px;overflow-wrap:anywhere;align-items:stretch}
-  & #bpSpot{background:#fae5db;color:#57203a}
-  & #bpSpot:only-child{grid-column:1/-1}
+  & #bpVisits:has(.bpTypeFilters){height:min(720px,88dvh);max-height:88dvh}
+  & #bpVisits[open]:has(.bpTypeFilters){display:flex;flex-direction:column}
+  & #bpVisits:has(.bpTypeFilters)>:not(.bpRecordList){flex:none}
+  & #bpVisits:has(.bpTypeFilters) .bpRecordList{max-height:none;min-height:95px;flex:1 0 95px}
+  & .bpTypeFilters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  & .bpTypeFilters button{border:1px solid #d9dbe6;border-radius:8px;background:#f6f6fb;padding:7px 10px;font-size:13px;line-height:1.25;font-weight:580;overflow-wrap:anywhere}
+  & .bpTypeFilters button b{margin-left:4px}
+  & .bpTypeFilters button[aria-pressed=true]{background:#272f50;color:white;border-color:#272f50}
+  & .bpTypeFilters button:hover{border-color:#272f50}
+  & #bpSpot{border-radius:16px;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:21px 26px;overflow-wrap:anywhere;background:#fae5db;color:#57203a;margin-top:20px}
   & .bpStory .bpKicker{color:#903947}
   & .bpStory h2{font:400 clamp(29px,2.9vw,42px)/1.07 var(--bpSerif)!important;letter-spacing:-.025em!important;margin:10px 0 6px!important;text-wrap:balance}
   & .bpStory em{font:inherit!important;letter-spacing:inherit!important}
   & .bpStory p{color:#633e4c!important;font-size:14px;font-weight:500}
   & .bpNext{display:flex;align-items:center;gap:10px}
+  @media(min-width:701px){
+    & .bpNext{display:grid;grid-template-columns:auto auto auto;gap:12px;flex:none;justify-items:center}
+    & .bpNext :is(a,.bpJump){grid-column:1/-1;margin:0;padding:4px 0}
+  }
   & .bpNext button[data-slide]{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #67243c59;color:inherit;flex:none}
   & .bpNext button[data-slide]:hover{background:#ffffff87}
   & .bpNext span{font-size:12px;color:#733b4c;font-weight:650}
   & .bpNext :is(a,.bpJump){display:flex;align-items:center;gap:3px;font-size:13px;color:inherit;font-weight:730;padding:6px 0 6px 8px;margin-left:auto}
   & .bpNext .bpJump:hover{text-decoration:underline}
   & .bpNext :is(a,.bpJump) svg{height:15px}
-  & #bpQuiz{color:#272044;background:#eae6fb;gap:11px}
-  & .bpQuizHead{display:flex;align-items:center;justify-content:space-between;color:#5e478a}
-  & .bpQuizHead span{font-size:12px;font-weight:680}
-  & #bpQuiz p{font-size:clamp(16px,1.4vw,19px);line-height:1.4!important;letter-spacing:-.015em!important;text-wrap:pretty}
-  & #bpQuiz em{font-style:italic;font-weight:550}
-  & .bpOptions{display:flex;flex-wrap:wrap;gap:6px}
-  & :is(.bpOptions button,[data-next-quiz]){min-height:36px;border:1px solid #b9b1d3;background:#ffffffa8;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;text-align:center}
-  & :is(.bpOptions button:hover,[data-next-quiz]){background:#403268;color:white;border-color:#403268}
-  & [data-next-quiz]{display:flex;align-items:center;gap:3px;white-space:nowrap}
-  & [data-next-quiz]:hover{background:#251c44}
-  & .bpSolved{font-size:19px}
-  & .bpSolved a{font-weight:780}
-  & .bpProof{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  & .bpProof a{display:block;font-size:13px;font-weight:650;padding-block:3px;color:#493075}
-  & .bpProof svg{width:14px;height:14px}
   & .bpMarkets button :is(i,b,small){flex:none}
   & .bpMarkets button span{overflow-wrap:anywhere}
   & .bpWeekCol:not(:disabled):hover .bpStack{opacity:.75}
@@ -6521,16 +6456,14 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   @media(max-width:1120px){
     & .bpMatrix{grid-template-columns:repeat(var(--mid),1fr);max-width:calc(var(--mid) * 21px)}
     & .bpLegend{column-gap:13px}
-    & .bpPlay{gap:16px;margin-top:16px}
-    & :is(#bpSpot,#bpQuiz){padding:20px}
+    & #bpSpot{padding:20px;margin-top:16px}
   }
   @media(max-width:890px){
     & .bpStage{padding:22px;gap:20px;grid-template-columns:minmax(245px,1fr) minmax(0,1.4fr)}
     & .bpMode button{padding:5px;font-size:12px}
     & .bpFigure strong{font-size:67px!important}
     & .bpFigure{font-size:22px;gap:9px}
-    & .bpPlay{gap:12px}
-    & .bpOptions button{font-size:12px;padding:6px 8px}
+    & #bpSpot{gap:16px}
   }
   @media(max-width:700px){
     & .bpStage{display:block;padding:17px}
@@ -6549,12 +6482,13 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & .bpNext :is(a,.bpJump){font-size:12px}
     & .bpViz .bpMicro{gap:6px}
     & .bpMatrix{grid-template-columns:repeat(var(--small),1fr);max-width:calc(var(--small) * 16px)}
-    & .bpPlay{grid-template-columns:minmax(0,1fr);margin-top:14px;gap:13px}
-    & :is(#bpQuiz,#bpSpot){padding:18px;border-radius:13px}
+    & #bpSpot{padding:18px;border-radius:13px;flex-direction:column;align-items:stretch;gap:14px;margin-top:14px}
+    & #bpVisits{padding:17px}
+    & .bpTypeFilters button{font-size:12px;padding:8px}
+    & .bpTypeFilters{gap:5px}
     & .bpStory h2{font-size:clamp(26px,7vw,32px)!important;margin:7px 0 5px!important}
     & .bpStory p{font-size:13px}
-    & .bpOptions button{font-size:13px;padding:7px 10px}
-    & .bpKicker,& .bpQuizHead h2{font-size:10px!important}
+    & .bpKicker{font-size:10px!important}
     & .bpDayCard{margin-top:18px;padding:11px 12px}
   }
   @media(max-width:365px){
