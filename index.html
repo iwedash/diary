@@ -1510,7 +1510,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.16';
+const VERSION='v14.72.17';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -5001,30 +5001,144 @@ function billVisit(p){return '<a href="#perf-'+p.id+'">'+esc(perfTitle(p))+'<sma
 function billIcon(name){
  const paths={
   prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',open:'M6 18 18 6M6 6h12v12',plus:'M5 12h14M12 5v14',
-  calendar:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h2m3 0h2m3 0h.1M7 17h2m3 0h2',
+
   lens:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
  };
  return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
 }
-// A lightbox drawn around the live visit total. The number remains real text.
-function billMarquee(total){
-  const line=(x,y,n,dx,dy)=>Array.from({length:n},(_,i)=>'<circle cx="'+(x+dx*i)+'" cy="'+(y+dy*i)+'" r="2.55"/>').join('');
-  return `<div class="bpMarquee">
-    <svg viewBox="0 0 360 180" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="bpPaper" x2="0%" y2="100%"><stop stop-color="#ffdfac"/><stop offset=".45" stop-color="#fff3d5"/><stop offset="1" stop-color="#ffe5b9"/></linearGradient>
-        <g id="bpWing" fill="#efac69"><path d="M5 58h37v8H15zm7 12h28v7H21zm7 11h21v6H27zM5 118h37v6H15zm7-11h28v7H21zm7-10h21v6H27z"/><path d="M22 25V8m-8 9h16" stroke="#ffe3ac" stroke-width="1.5"/></g>
-      </defs>
-      <use href="#bpWing"/><use href="#bpWing" transform="translate(360 0) scale(-1 1)"/>
-      <path fill="#a42e51" stroke="#f0b879" stroke-width="2.6" d="M34 34h62l13-12h28l12-11h62l12 11h28l13 12h62v112h-62l-13 12H109l-13-12H34z"/>
-      <path d="M48 48h264v84H48z" fill="url(#bpPaper)" stroke="#501e39" stroke-width="3"/>
-      <path d="M50 69h260M50 90h260M50 111h260" stroke="#684224" opacity=".17"/>
-      <g fill="#fff0bc">${line(42,41,24,12,0)+line(42,139,24,12,0)+line(42,53,7,0,12)+line(318,53,7,0,12)}</g>
-      <path fill="none" stroke="#ffcd94" stroke-width="2" d="M116 30h49m30 0h49m-124 120h120"/>
-      <path d="M180 15l3.5 8 9 .7-7 6 2.2 8.3-7.7-4.5-7.7 4.5 2.2-8.3-7-6 9-.7z" fill="#fff0bc"/>
-      <path d="M45 153h44m182 0h44M71 164h32m154 0h32" stroke="#edac70" stroke-width="1.6"/>
-    </svg><div><strong>${num(total)}</strong><span>${total===1?'Visit':'Visits'}</span></div>
+// The overview groups actual visits, not the number of credits on those visits.
+const bpModes = [['type','Type'],['time','Time'],['repeat','Repeats'],['covers','Covers']];
+function billBuckets(m,mode){
+  const by=new Map(), rows=m.records;
+  const split=(labels,key)=>{for(const name of labels)by.set(name,[]);
+    for(const p of rows)by.get(key(p)).push(p);
+    return [...by].filter(([,v])=>v.length);
+  };
+  if(mode==='covers')return split(['With covers','No covers recorded'],p=>m.groups.bigsubs.has(idNum(p.id))?'With covers':'No covers recorded');
+  if(mode==='repeat')return split(['First visits','Return visits'],p=>m.firstIds.has(idNum(p.id))?'First visits':'Return visits');
+  if(mode==='time')return split(['Matinee','Evening','Other / unknown'],p=>{
+    const when=copyDaypart(p);
+    return when==='matinee'||/mid-day/i.test(p.time)?'Matinee':when==='evening'||/late/i.test(p.time)?'Evening':'Other / unknown';
+  });
+  const names=m.levels.map(([name])=>name);
+  if(names.length<=5)return split(names,p=>p.type||'Other');
+  const top=names.slice(0,4);
+  return split([...top,'Other types'],p=>top.includes(p.type||'Other')?(p.type||'Other'):'Other types');
+}
+function billDots(m,groups){
+  const count=m.records.length;
+  // Keep one mark per visit, reflowing the same data at narrower widths.
+  const cols=ratio=>Math.ceil(count/Math.max(1,Math.round(Math.sqrt(count/ratio))));
+  const marks=groups.map(([,visits],i)=>('<i class="bpc'+i+'"></i>').repeat(visits.length)).join('');
+  const key=groups.map(([label,visits],i)=>{
+    const pct=(100*visits.length/count).toFixed(1).replace(/\.0$/,'');
+    return `<button class="bpc${i}" data-bucket="${i}" aria-haspopup="dialog" title="See visits · ${pct}%"><i></i>${esc(label)} <b>${num(visits.length)}</b><span class="bpSpoken"> · ${pct}% · View visits</span></button>`;
+  }).join('');
+  return `<div class="bpMatrix" aria-hidden="true" style="--wide:${cols(5.4)};--mid:${cols(3.4)};--small:${cols(2.55)}">${marks}</div>
+    <div class="bpLegend" aria-label="Open visits in each group" role="group">${key}</div>`;
+}
+function billOverview(m,mode,groups){
+  const from=m.records[0].date,to=m.records.at(-1).date;
+  const stamp=day=>dateObj(day).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'});
+  return `<div class="bpStage">
+    <div class="bpTotal">
+      <div class="bpRange">${esc(stamp(from))}${to===from?'':' <span>– '+esc(stamp(to))+'</span>'}</div>
+      <div class="bpFigure"><strong>${num(m.records.length)}</strong> ${m.records.length===1?'visit':'visits'}</div>
+      <div class="bpMode" role="group" aria-label="Group visits by">${bpModes.map(([k,t])=>`<button data-mode="${k}" aria-pressed="${k===mode}">${t}</button>`).join('')}</div>
+    </div>
+    <div class="bpViz"><div class="bpMicro">One dot per visit <span>Select a group to see visits</span></div><div id="bpDots">${billDots(m,groups)}</div></div>
+    <dialog id="bpVisits" aria-labelledby="bpVisitTitle"></dialog>
   </div>`;
+}
+function billOpenList(dialog,m,[label,visits],mode){
+  const list=visits.slice().reverse(),pct=(100*list.length/m.records.length).toFixed(1).replace(/\.0$/,'');
+  const note={repeat:'First visits are based on the full diary.',covers:'Only recorded cover appearances count. Each performance counts once.'}[mode];
+  dialog.innerHTML=`<div class="bpHeading"><h2 id="bpVisitTitle">${esc(label)}</h2><button data-close autofocus>Close</button></div>
+    <p>${billPhrase(list.length,'visit')} · ${pct}% of this selection</p>
+    ${note?'<small>'+note+'</small>':''}
+    <label class="bpFind">${billIcon('lens')}<input type="search" placeholder="Find a show or venue" aria-label="Find a show or venue"></label>
+    <div class="bpRecordList" tabindex="0" aria-label="Matching visits"></div>`;
+  const box=dialog.querySelector('.bpRecordList'),input=dialog.querySelector('input');
+  function update(){
+    const q=norm(input.value).trim();
+    const hits=q?list.filter(p=>norm(perfTitle(p)+' '+venueName(p.venueId)+' '+p.date).includes(q)):list;
+    box.innerHTML=hits.map(billVisit).join('')||'<p role="status">No matching visits.</p>';
+    box.scrollTop=0;
+  }
+  input.oninput=update;update();
+  dialog.onclick=e=>{if(e.target.closest('a,[data-close]'))dialog.close()};
+  dialog.showModal();
+}
+// Only ask about named, performed roles. A printed understudy pool isn't a performance.
+function billQuizPool(m){
+  const actors=new Map(),seen=new Map(),pool=[];
+  for(const p of m.records){
+    const title=perfTitle(p),sid=idNum(p.showId);
+    for(const a of perfApps.get(idNum(p.id))||[]){
+      const who=idNum(a.personId);
+      if(!countedAppearance(a)||!m.groups.cast.has(who))continue;
+      if(!seen.has(who))seen.set(who,new Set());
+      seen.get(who).add(sid);
+      if(!isPrincipalGridAppearance(a))continue;
+      const role=roleBaseName(a.roleId).trim(),name=personName(who);
+      if(!role||role.length>32||title.length>43||!name||name.length>32||
+         /[\/;|]|\b(unknown|ensemble|company|cast|soloist|performers?|self|themselves|starring|various|narrator|chorus|swing|understudy|guest|singer|dancer|musician)\b/i.test(role)||
+         /unknown|unidentified|uncredited|^tbd$/i.test(name))continue;
+      if(!actors.has(who))actors.set(who,{name,who,parts:new Map()});
+      const parts=actors.get(who).parts;
+      if(!parts.has(sid))parts.set(sid,{role,title,sid,p});
+    }
+  }
+  const candidates=billShuffle([...actors.values()]);
+  for(const actor of candidates){
+    const parts=[...actor.parts.values()];
+    if(parts.length<2)continue;
+    const a=parts[0],b=parts.slice().reverse().find(t=>norm(t.title)!==norm(a.title)&&norm(t.role)!==norm(a.role));
+    if(!b)continue;
+    // Distractors have no appearances in either title in this selection.
+    const alternatives=new Set(),start=Math.floor(Math.random()*candidates.length);
+    for(let i=0;i<candidates.length&&alternatives.size<8;i++){
+      const x=candidates[(i+start)%candidates.length];
+      if(x.name!==actor.name&&!seen.get(x.who).has(a.sid)&&!seen.get(x.who).has(b.sid))alternatives.add(x.name);
+    }
+    if(alternatives.size>1)pool.push({actor,a,b,alternatives:[...alternatives]});
+  }
+  return pool;
+}
+function billShuffle(list){
+  const shuffled=list.slice();
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+function billQuiz(pool){
+  let deck=billShuffle(pool),current,choices,score=0,played=0,answered=false;
+  function question(){
+    if(!deck.length){
+      deck=billShuffle(pool);
+      if(deck.length>1&&deck.at(-1)===current)deck.unshift(deck.pop());
+    }
+    current=deck.pop();answered=false;
+    const {actor,a,b,alternatives}=current;
+    const others=billShuffle(alternatives).slice(0,2);
+    choices=billShuffle([actor.name,...others]);
+    return `<div class="bpQuizHead"><h2>Cast quiz</h2><span>${played?score+' / '+played+' correct':'Round 1'}</span></div>
+      <p>Who did I see as <b>${esc(a.role)}</b> in <em>${esc(a.title)}</em> and <b>${esc(b.role)}</b> in <em>${esc(b.title)}</em>?</p>
+      <div class="bpOptions">${choices.map((n,i)=>'<button data-answer="'+i+'">'+esc(n)+'</button>').join('')}</div>`;
+  }
+  function answer(i){
+    if(answered)return;
+    answered=true;played++;
+    const {actor,a,b}=current,correct=choices[i]===actor.name;
+    if(correct)score++;
+    const credit=({p,title,role})=>`<a href="#perf-${p.id}">${esc(role)} in <em>${esc(title)}</em> · ${esc(fmtDate(p.date))} ${billIcon('open')}</a>`;
+    return `<div class="bpQuizHead"><h2>Cast quiz</h2><span>${score} / ${played} correct</span></div>
+      <div role="status" class="bpSolved">${correct?'Correct!':'It was'} <a href="#person-${actor.who}">${esc(actor.name)}</a></div>
+      <div class="bpProof"><div>${credit(a)}${credit(b)}</div><button data-next-quiz>${pool.length===1?'Play again':'Next question'} ${billIcon('next')}</button></div>`;
+  }
+  return {question,answer};
 }
 function billHighlights(m){
   const slides=[],favorite=billRank(m,'titles','visits')[0],n=m.records.length,
@@ -5069,14 +5183,21 @@ function billSpot(slides,i){
     <button data-slide="1" aria-label="Next highlight">${billIcon('next')}</button>`}
     ${s.url?`<a href="${esc(s.url)}">${cta}</a>`:`<button class="bpJump" data-highlight="${s.cta==='See the covers'?'bigsubs':s.cta==='See the dates'?'multi':'streak'}">${cta}</button>`}</div>`;
 }
-function billWeek(m){
+function billDayCard(days,i){
+ const day=days[i],title=day.length===2?'Two-show day':day.length===3?'Three-show day':day.length>1?'Multi-show day':'From the diary';
+ return `<div class="bpHeading"><span class="bpKicker">${title}</span>${days.length>1?'<button data-another>Another date '+billIcon('next')+'</button>':''}</div>
+   <div aria-live="polite"><strong>${esc(dateObj(day[0].date).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'}))}</strong>
+   ${day.map(p=>`<a href="#perf-${p.id}"><small>${esc(p.startTime||copyDaypart(p)||'Visit')}</small><b>${esc(perfTitle(p))}</b>${billIcon('open')}</a>`).join('')}</div>`;
+}
+function billWeek(m,days){
  const totals=m.week.map(d=>d[0]+d[1]+d[2]),top=Math.max(...totals),counts=[0,1,2].map(i=>m.week.reduce((n,a)=>n+a[i],0));
- return `<div class="bpHeading"><h2>Visits by weekday</h2>${billIcon('calendar')}</div>
+ return `<div class="bpHeading"><h2>Visits by weekday</h2></div>
     <div class="bpWeek">${m.week.map((d,i)=>{
       const info=billDays[i]+' · '+d[0]+' matinee, '+d[1]+' evening, '+d[2]+' other or unknown';
-      return `<div class="bpWeekCol" title="${esc(info)}" aria-label="${esc(info)}" role="img"><strong>${num(totals[i])}</strong><div style="height:${(100*totals[i]/top).toFixed(3)}%">${d.map((v,k)=>'<i class="bpFill'+k+'" style="flex:'+v+'"></i>').join('')}</div><span>${billDays[i].slice(0,3)}</span></div>`;
+      return `<button class="bpWeekCol" title="${esc(info)}" aria-label="${esc(info)}" data-weekday="${i}" aria-haspopup="dialog" ${totals[i]?'':'disabled'}><strong>${num(totals[i])}</strong><span class="bpStack" style="height:${100*totals[i]/top}%">${d.map((v,k)=>'<i class="bpFill'+k+'" style="flex:'+v+'"></i>').join('')}</span><span class="bpDayName">${billDays[i].slice(0,3)}</span></button>`;
     }).join('')}</div>
-    <div class="bpKey">${['Matinee','Evening','Other / unknown'].map((s,i)=>counts[i]?'<span><i class="bpFill'+i+'"></i>'+s+' '+num(counts[i])+'</span>':'').join('')}</div>`;
+    <div class="bpKey">${['Matinee','Evening','Other / unknown'].map((s,i)=>counts[i]?'<span><i class="bpFill'+i+'"></i>'+s+' '+num(counts[i])+'</span>':'').join('')}</div>
+    <div class="bpDayCard">${billDayCard(days,0)}</div>`;
 }
 const billWriters=['writers','text','score','words','pairs'];
 const billDepartments=[
@@ -5128,7 +5249,7 @@ function billBoard(m,board){
  if(!metrics.includes(board.sort))board.sort=metrics[0];
  const tabs=writer?`<div class="bpKinds" role="group" aria-label="Writing credit">${billWriters.map(k=>'<button data-kind="'+k+'" aria-pressed="'+(g===k)+'">'+esc(billGroups[k])+'</button>').join('')}</div>`:
  `<select aria-label="Archive ranking" id="bpDept">${billDepartments.map(([name,keys])=>'<optgroup label="'+esc(name)+'">'+keys.map(k=>'<option value="'+k+'" '+(g===k?'selected':'')+'>'+esc(billGroups[k])+'</option>').join('')+'</optgroup>').join('')}</select>`;
- const title=writer?'Most-seen writers':'More rankings';
+ const title=writer?'Most-seen writers':'Rankings by category';
  board.rows=billRank(m,g,board.sort);
  return `<div class="bpBoardTop"><h2>${title}</h2>${writer?'<span class="bpCount">'+billPhrase(m.groups[g].size,g==='pairs'?'pair':'writer')+'</span>':''}</div>
     ${tabs}
@@ -5233,6 +5354,10 @@ function statsView(){
  }
  const m=billStats(filtered,all),g=m.groups,slides=billHighlights(m);
  const params=new URLSearchParams(location.hash.split('?')[1]||'');
+ let mode=bpModes.some(([k])=>k===params.get('dots'))?params.get('dots'):'type';
+ let buckets=billBuckets(m,mode),dayIndex=0;
+ const days=billShuffle(m.multi.length?m.multi:[...m.dates.values()]);
+ const pool=billQuizPool(m),quiz=pool.length?billQuiz(pool):null;
  const archiveGroup=billDepartments.some(([,ks])=>ks.includes(state.tab))?state.tab:'cast';
  const boards={
    writer:{id:'writer',kind:billWriters.includes(state.kind)?state.kind:'writers',sort:params.get('metric')||'shows',take:8,query:params.get('find')||''},
@@ -5240,23 +5365,27 @@ function statsView(){
  };
  let slide=0;
  const totals=[[g.titles.size,'Shows','titles'],[g.productions.size,'Productions','productions'],[g.houses.size,'Venues','houses'],[g.cast.size,'Performers','cast'],[m.coverCount,'Cover appearances','subs']];
- const ledger=totals.map(([n,desc,k])=>`<button data-group="${k}" aria-label="${num(n)} ${desc} · See rankings"><strong>${num(n)}</strong><span>${desc}</span></button>`).join('');
+ const ledger=totals.map(([n,label,k])=>{const desc=n===1?label.slice(0,-1):label;return `<button data-group="${k}" aria-label="${num(n)} ${desc} · See rankings"><strong>${num(n)}</strong><span>${desc}</span></button>`}).join('');
  const tracking=`<section class="bpPanel bpBreakdown"><h2>Visits by theatre type</h2>
     <div class="bpSplit" aria-hidden="true">${m.levels.map(([,n],i)=>'<i class="bpTone'+Math.min(5,i)+'" style="flex:'+n+'"></i>').join('')}</div>
-    <div class="bpMarkets">${m.levels.map(([type,n],i)=>'<div><i class="bpTone'+Math.min(5,i)+'"></i><span>'+esc(type)+'</span><b>'+num(n)+'</b></div>').join('')}</div>
+    <div class="bpMarkets">${m.levels.map(([type,n],i)=>'<button data-market="'+i+'" aria-haspopup="dialog"><i class="bpTone'+Math.min(5,i)+'"></i><span>'+esc(type)+'</span><small>'+(n*100/m.records.length).toFixed(1).replace(/\.0$/,'')+'%</small><b>'+num(n)+'</b></button>').join('')}</div>
     <details class="bpMethod"><summary>How I count</summary><p>I count each attended performance once, each performer once per visit, and each cover once per performance. Listed-only names and special appearances don’t count as covers. Cast sizes count named performers. Orchestra rankings count listed musicians and conductors, excluding music staff with no playing or conducting credit. A printed roster may differ from the musicians who played that day. Productions use the same groupings as show histories. Tied ranks share a number.</p></details></section>`;
  shell(frame(`
-    <section class="bpBill" aria-label="Diary highlights">
-      <div class="bpStage"><div id="bpSpot">${billSpot(slides,slide)}</div>${billMarquee(filtered.length)}</div>
+    <section class="bpBill" aria-label="Attendance overview">
+      ${billOverview(m,mode,buckets)}
       <div class="bpLedger">${ledger}</div>
     </section>
+    <div class="bpPlay">
+      <section id="bpSpot" aria-label="Diary highlights">${billSpot(slides,slide)}</section>
+      ${quiz?'<section id="bpQuiz" aria-label="Cast quiz">'+quiz.question()+'</section>':''}
+    </div>
     <div class="bpSpread">
       <section class="bpPanel bpBoard" id="bpWriter" data-board="writer">${billBoard(m,boards.writer)}</section>
       <section class="bpPanel bpBoard" id="bpArchive" data-board="archive">${billBoard(m,boards.archive)}</section>
     </div>
     ${billPersonal(m)}
     <div class="bpSpread bpBottom">
-      <section class="bpPanel bpRhythm">${billWeek(m)}</section>${tracking}
+      <section class="bpPanel bpRhythm">${billWeek(m,days)}</section>${tracking}
     </div>
     ${billTimeline(m)}`));
  wireFilters();
@@ -5284,7 +5413,7 @@ function statsView(){
     if(el.open&&!box.childElementCount)box.innerHTML=billRecordList(m,el.id.slice(3));
  });
  root.addEventListener('input',e=>{
-   if(!e.target.matches('.bpFind input'))return;
+   if(!e.target.matches('[data-board] .bpFind input'))return;
    const b=boards[e.target.closest('[data-board]').dataset.board];
    reset(b);b.query=e.target.value;
    boardRoot(b).querySelector('.bpResults').innerHTML=billRows(m,b);saveState();
@@ -5293,7 +5422,35 @@ function statsView(){
  root.addEventListener('click',e=>{
    const el=e.target.closest('button');if(!el)return;
    const d=el.dataset,b=boards[el.closest('[data-board]')?.dataset.board];
-   if(d.slide){
+   if(d.mode){
+     mode=d.mode;buckets=billBuckets(m,mode);
+     root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
+     select('#bpDots').innerHTML=billDots(m,buckets);
+     const q=new URLSearchParams(location.hash.split('?')[1]||'');
+     if(mode==='type')q.delete('dots');else q.set('dots',mode);
+     replaceViewHash('#stats'+(q.size?'?'+q:''));
+   }else if(d.bucket!==undefined){
+     billOpenList(select('#bpVisits'),m,buckets[Number(d.bucket)],mode);
+   }else if(d.weekday!==undefined){
+     const index=Number(d.weekday);
+     billOpenList(select('#bpVisits'),m,[billDays[index]+'s',filtered.filter(p=>(dateObj(p.date).getDay()+6)%7===index)]);
+   }else if(d.market!==undefined){
+     const name=m.levels[Number(d.market)][0];
+     billOpenList(select('#bpVisits'),m,[name,filtered.filter(p=>(p.type||'Other')===name)]);
+   }else if(d.answer!==undefined){
+     const html=quiz.answer(Number(d.answer));
+     if(html){
+       select('#bpQuiz').innerHTML=html;
+       select('[data-next-quiz]').focus({preventScroll:true});
+     }
+   }else if(d.nextQuiz!==undefined){
+     select('#bpQuiz').innerHTML=quiz.question();
+     select('[data-answer]').focus({preventScroll:true});
+   }else if(d.another!==undefined){
+     dayIndex=(dayIndex+1)%days.length;
+     select('.bpDayCard').innerHTML=billDayCard(days,dayIndex);
+     select('[data-another]').focus({preventScroll:true});
+   }else if(d.slide){
      slide=(slide+Number(d.slide)+slides.length)%slides.length;
      select('#bpSpot').innerHTML=billSpot(slides,slide);
      select('[data-slide="'+d.slide+'"]').focus({preventScroll:true});
@@ -6274,28 +6431,140 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpOmit input:checked+span:after{left:16px}
   & :is(.bpClear,.bpNoVisits a){color:var(--bpRose);font-weight:700}
   & .bpBill{background:#151b32;overflow:hidden;border-radius:18px;color:#fffdf9;position:relative}
-  & .bpStage{display:grid;position:relative;isolation:isolate;grid-template-columns:minmax(0,1.48fr) minmax(220px,1fr);align-items:center;padding:24px clamp(26px,3.4vw,48px);gap:32px;
-    background:radial-gradient(ellipse at 79% 53%,#75334e70,transparent 48%),linear-gradient(110deg,#12172c 12%,#252444 72%,#342039)}
-  & .bpStage:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from -4deg at 79% 56%,#ffd7960d 0deg 8deg,transparent 8deg 17deg);mask-image:linear-gradient(to right,transparent 26%,black 97%)}
-  & #bpSpot{display:flex;align-items:flex-start;flex-direction:column;gap:16px;overflow-wrap:anywhere}
-  & .bpKicker{display:flex;align-items:center;gap:9px;color:var(--bpRose);font-size:11px;font-weight:780;letter-spacing:.135em!important;text-transform:uppercase}
-  & .bpStory .bpKicker{color:var(--bpWarm)}
-  & .bpStory .bpKicker:before{content:"";width:24px;height:3px;border-block:1px solid currentColor}
-  & .bpStory h2{font:400 clamp(32px,3.7vw,49px)/1.04 var(--bpSerif)!important;letter-spacing:-.025em!important;color:#fffaf4!important;margin:8px 0 10px!important;text-wrap:balance}
-  & .bpStory em{font:inherit!important;letter-spacing:inherit!important;color:var(--bpWarm)}
-  & .bpStory p{color:#eeebf1!important;font-size:15px;max-width:540px;font-weight:450}
+  & .bpStage{display:grid;grid-template-columns:minmax(310px,0.96fr) minmax(0,1.8fr);align-items:center;gap:clamp(26px,4vw,62px);padding:28px clamp(26px,3vw,42px) 26px}
+  & .bpKicker,& .bpMicro,& .bpRange,& .bpQuizHead h2{font:750 11px/1.3 var(--bpSans)!important;letter-spacing:.125em!important;text-transform:uppercase!important}
+  & .bpKicker{color:var(--bpRose)}
+  & .bpRange{color:#fbd199;font-size:12px!important}
+  & .bpFigure{display:flex;align-items:baseline;gap:14px;font-size:clamp(24px,2.25vw,33px);font-weight:550;letter-spacing:-.055em!important;margin:8px 0 22px}
+  & .bpFigure strong{font:400 clamp(74px,7.8vw,104px)/1.02 var(--bpSerif)!important;letter-spacing:-.044em!important;font-variant-numeric:lining-nums}
+  & .bpMode{display:flex;background:#ffffff12;padding:4px;gap:1px;border-radius:10px;width:min(100%,322px)}
+  & .bpMode button{font-size:13px;font-weight:680;color:#e2e4f3;min-height:35px;text-align:center;padding:4px 10px;border-radius:7px;flex:auto}
+  & .bpMode button[aria-pressed=true]{background:#fff1d8;color:#191d37}
+  & .bpMode button:hover:not([aria-pressed=true]){background:#ffffff18}
+  & .bpRange span{white-space:nowrap;letter-spacing:inherit!important}
+  & .bpMicro{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#bbc1d9;font-size:10px!important;margin-bottom:11px}
+  & .bpMicro span{font-size:11px;font-weight:510;text-transform:none;text-align:right}
+  & .bpc0{--dot:#ffc978}
+  & .bpc1{--dot:#fa8796}
+  & .bpc2{--dot:#80d7c2}
+  & .bpc3{--dot:#b4a6fc}
+  & .bpc4{--dot:#84bafa}
+  & .bpMatrix{display:grid;grid-template-columns:repeat(var(--wide),minmax(0,1fr));max-width:calc(var(--wide) * 22px);margin-inline:-1px}
+  & .bpMatrix i{display:block;aspect-ratio:1;background:var(--dot);border-radius:50%;width:72%;margin:14%}
+  & .bpLegend{display:flex;gap:0 18px;align-items:baseline;flex-wrap:wrap;margin:8px 0 -6px}
+  & .bpLegend button{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.4;color:#e2e3ef;min-height:30px;overflow-wrap:anywhere}
+  & .bpLegend b{color:white;font-size:13px}
+  & .bpLegend button i{flex:none;width:9px;height:9px;background:var(--dot);border-radius:50%;margin-right:1px}
+  & .bpLegend button:hover{color:var(--dot);text-decoration:underline;text-underline-offset:4px}
+  @media(prefers-reduced-motion:no-preference){
+    & .bpMatrix{animation:bpReveal .27s ease-out}
+    & .bpMatrix i{transition:opacity .14s}
+  }
+  @media(hover:hover){
+    & #bpDots:has(.bpc0:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc0),
+    & #bpDots:has(.bpc1:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc1),
+    & #bpDots:has(.bpc2:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc2),
+    & #bpDots:has(.bpc3:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc3),
+    & #bpDots:has(.bpc4:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc4){opacity:.24}
+  }
+  & #bpVisits{width:min(490px,94vw);margin:auto;padding:24px;border:0;border-radius:17px;color:var(--bpInk);max-height:85dvh}
+  & #bpVisits::backdrop{background:#0e1527a8}
+  & #bpVisits p{font-size:14px;color:var(--bpMuted);margin:5px 0!important}
+  & #bpVisits .bpFind{max-width:none;margin:14px 0}
+  & #bpVisits .bpRecordList{max-height:48dvh;padding:0;overscroll-behavior:contain}
+  & #bpVisits .bpRecordList a{padding:12px 0}
+  & #bpVisits .bpRecordList a:hover{color:var(--bpRose)}
+  & #bpVisits input{font-size:16px}
+  & #bpVisits [data-close]{padding:8px 12px;border-radius:8px;background:#eff0f5;font-weight:700;font-size:13px;flex:none}
+  & .bpPlay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+  & :is(#bpQuiz,#bpSpot){border-radius:16px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;padding:23px 26px;overflow-wrap:anywhere;align-items:stretch}
+  & #bpSpot{background:#fae5db;color:#57203a}
+  & #bpSpot:only-child{grid-column:1/-1}
+  & .bpStory .bpKicker{color:#903947}
+  & .bpStory h2{font:400 clamp(29px,2.9vw,42px)/1.07 var(--bpSerif)!important;letter-spacing:-.025em!important;margin:10px 0 6px!important;text-wrap:balance}
+  & .bpStory em{font:inherit!important;letter-spacing:inherit!important}
+  & .bpStory p{color:#633e4c!important;font-size:14px;font-weight:500}
   & .bpNext{display:flex;align-items:center;gap:10px}
-  & .bpNext button[data-slide]{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff65;color:#fffcf7}
-  & .bpNext button[data-slide]:hover{background:#ffffff20}
-  & .bpNext span{font-size:12px;color:#e7dfeb;font-weight:620}
-  & .bpNext :is(a,.bpJump){display:flex;align-items:center;gap:3px;font-size:13px;color:var(--bpWarm);font-weight:710;padding:6px 0 6px 8px}
-  & .bpNext :is(a,.bpJump):hover{color:white}
+  & .bpNext button[data-slide]{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #67243c59;color:inherit;flex:none}
+  & .bpNext button[data-slide]:hover{background:#ffffff87}
+  & .bpNext span{font-size:12px;color:#733b4c;font-weight:650}
+  & .bpNext :is(a,.bpJump){display:flex;align-items:center;gap:3px;font-size:13px;color:inherit;font-weight:730;padding:6px 0 6px 8px;margin-left:auto}
+  & .bpNext .bpJump:hover{text-decoration:underline}
   & .bpNext :is(a,.bpJump) svg{height:15px}
-  & .bpMarquee{position:relative;justify-self:center;width:min(100%,386px);container-type:inline-size;filter:drop-shadow(0 6px 15px #100b2055)}
-  & .bpMarquee svg{width:100%;display:block;height:auto}
-  & .bpMarquee>div{position:absolute;inset:27% 14%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#301f31}
-  & .bpMarquee strong{font-weight:910;line-height:.94;font-size:54px;font-size:15cqi;letter-spacing:-.04em!important}
-  & .bpMarquee span{font-size:12px;font-size:max(7.5px,3.6cqi);letter-spacing:.22em!important;text-transform:uppercase;font-weight:820}
+  & #bpQuiz{color:#272044;background:#eae6fb;gap:11px}
+  & .bpQuizHead{display:flex;align-items:center;justify-content:space-between;color:#5e478a}
+  & .bpQuizHead span{font-size:12px;font-weight:680}
+  & #bpQuiz p{font-size:clamp(16px,1.4vw,19px);line-height:1.4!important;letter-spacing:-.015em!important;text-wrap:pretty}
+  & #bpQuiz em{font-style:italic;font-weight:550}
+  & .bpOptions{display:flex;flex-wrap:wrap;gap:6px}
+  & :is(.bpOptions button,[data-next-quiz]){min-height:36px;border:1px solid #b9b1d3;background:#ffffffa8;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;text-align:center}
+  & :is(.bpOptions button:hover,[data-next-quiz]){background:#403268;color:white;border-color:#403268}
+  & [data-next-quiz]{display:flex;align-items:center;gap:3px;white-space:nowrap}
+  & [data-next-quiz]:hover{background:#251c44}
+  & .bpSolved{font-size:19px}
+  & .bpSolved a{font-weight:780}
+  & .bpProof{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  & .bpProof a{display:block;font-size:13px;font-weight:650;padding-block:3px;color:#493075}
+  & .bpProof svg{width:14px;height:14px}
+  & .bpMarkets button :is(i,b,small){flex:none}
+  & .bpMarkets button span{overflow-wrap:anywhere}
+  & .bpWeekCol:not(:disabled):hover .bpStack{opacity:.75}
+  & .bpWeekCol:disabled{cursor:auto;opacity:1}
+  & .bpDayCard{padding:15px 17px;border-radius:12px;background:#f0f4f2;color:#123f3f;margin-top:25px}
+  & .bpDayCard :is(.bpKicker,button){color:#23635f}
+  & .bpDayCard button{font-size:12px;font-weight:750;min-height:30px}
+  & .bpDayCard button:hover{text-decoration:underline}
+  & .bpDayCard strong{display:block;font:400 23px/1.2 var(--bpSerif)!important;margin:4px 0 11px}
+  & .bpDayCard a{display:grid;align-items:center;gap:7px;grid-template-columns:70px 1fr 16px;font-size:14px;padding:7px 0;border-top:1px solid #123f3f26;overflow-wrap:anywhere}
+  & .bpDayCard small{font-size:12px;text-transform:capitalize}
+  & .bpDayCard svg{width:14px;height:14px}
+  @media(max-width:1120px){
+    & .bpMatrix{grid-template-columns:repeat(var(--mid),1fr);max-width:calc(var(--mid) * 21px)}
+    & .bpLegend{column-gap:13px}
+    & .bpPlay{gap:16px;margin-top:16px}
+    & :is(#bpSpot,#bpQuiz){padding:20px}
+  }
+  @media(max-width:890px){
+    & .bpStage{padding:22px;gap:20px;grid-template-columns:minmax(245px,1fr) minmax(0,1.4fr)}
+    & .bpMode button{padding:5px;font-size:12px}
+    & .bpFigure strong{font-size:67px!important}
+    & .bpFigure{font-size:22px;gap:9px}
+    & .bpPlay{gap:12px}
+    & .bpOptions button{font-size:12px;padding:6px 8px}
+  }
+  @media(max-width:700px){
+    & .bpStage{display:block;padding:17px}
+    & .bpTotal{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px}
+    & .bpRange{font-size:10px!important;letter-spacing:.06em!important;text-align:right;max-width:102px;line-height:1.6!important}
+    & .bpFigure{order:-1;font-size:19px;gap:9px;margin:0}
+    & .bpFigure strong{font-size:clamp(43px,13.5vw,60px)!important}
+    & .bpMode{width:100%;padding:3px}
+    & .bpMode button{font-size:13px;min-height:33px;padding:6px}
+    & .bpMicro{margin:15px 0 8px;font-size:9px!important}
+    & .bpLegend{gap:0 13px;margin-top:6px;justify-content:flex-start}
+    & .bpLegend button{font-size:11.5px;gap:4px;min-height:28px}
+    & .bpLegend b{font-size:12px}
+    & .bpLegend button i{width:7px;height:7px}
+    & .bpNext{gap:7px}
+    & .bpNext :is(a,.bpJump){font-size:12px}
+    & .bpViz .bpMicro{gap:6px}
+    & .bpMatrix{grid-template-columns:repeat(var(--small),1fr);max-width:calc(var(--small) * 16px)}
+    & .bpPlay{grid-template-columns:minmax(0,1fr);margin-top:14px;gap:13px}
+    & :is(#bpQuiz,#bpSpot){padding:18px;border-radius:13px}
+    & .bpStory h2{font-size:clamp(26px,7vw,32px)!important;margin:7px 0 5px!important}
+    & .bpStory p{font-size:13px}
+    & .bpOptions button{font-size:13px;padding:7px 10px}
+    & .bpKicker,& .bpQuizHead h2{font-size:10px!important}
+    & .bpDayCard{margin-top:18px;padding:11px 12px}
+  }
+  @media(max-width:365px){
+    & .bpMarkets button{gap:6px;font-size:13px}
+    & .bpStage{padding:14px}
+    & .bpRange{max-width:98px}
+    & .bpFigure strong{font-size:40px!important}
+    & .bpFigure{font-size:17px}
+    & .bpTotal{gap:9px}
+  }
   & .bpLedger{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 8px;background-color:#101529;border-top:1px solid #ffffff24}
   & .bpLedger button{display:grid;gap:2px;justify-items:center;align-content:start;text-align:center;padding:2px 8px}
   & .bpLedger button+button{border-left:1px solid #ffffff2d}
@@ -6380,8 +6649,8 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpWeek,& .bpYears{display:flex;justify-content:space-between;gap:clamp(5px,1vw,14px);align-items:stretch;height:114px;margin:40px 0 35px;border-bottom:1px solid var(--bpLine);background:repeating-linear-gradient(to top,transparent 0 calc(33.333% - 1px),#e8e8eb calc(33.333% - 1px) 33.333%)}
   & .bpWeekCol,& .bpYears>:is(button,div){position:relative;flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;font-size:12px;background:none;border:none}
   & .bpWeekCol strong,& .bpYears b{flex-shrink:0;padding-bottom:3px;line-height:1.3}
-  & .bpWeekCol>div,& .bpYears>:is(button,div) span{display:flex;flex-direction:column;flex:none;width:85%;max-width:42px;border-radius:4px 4px 0 0;overflow:hidden}
-  & .bpWeekCol>span,& .bpYears small{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font-weight:660;font-size:12px;color:var(--bpMuted)}
+  & .bpWeekCol>.bpStack,& .bpYears>:is(button,div) span{display:flex;flex-direction:column;flex:none;width:85%;max-width:42px;border-radius:4px 4px 0 0;overflow:hidden}
+  & .bpWeekCol>.bpDayName,& .bpYears small{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font-weight:660;font-size:12px;color:var(--bpMuted)}
   & .bpFill0{background:#ca5875}
   & .bpFill1{background:#343e63}
   & .bpFill2{background:#d8a251}
@@ -6422,8 +6691,10 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpTone4{background:#85658d}
   & .bpTone5{background:#91939c}
   & .bpSplit{display:flex;gap:1px;border-radius:6px;height:18px;overflow:hidden;margin:20px 0}
-  & .bpMarkets>div{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.25}
-  & .bpMarkets b{margin-left:auto}
+  & .bpMarkets button{width:100%;display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.25}
+  & .bpMarkets b{width:43px;text-align:right}
+  & .bpMarkets small{margin-left:auto;color:var(--bpMuted);font-size:12px}
+  & .bpMarkets button:hover span{text-decoration:underline}
   @media (prefers-reduced-motion:no-preference){
     & .bpOmit span:after,& .bpExpand svg,& .bpRecordGrid svg{transition:transform .15s,left .15s}
     & .bpScale i{animation:bpRise .33s ease-out;transform-origin:left}
@@ -6442,7 +6713,6 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   @media (max-width:890px){
     & .bpMast{padding:16px 0}
     & .bpSpread{grid-template-columns:minmax(0,1fr)}
-    & .bpStage{gap:8px;padding:20px 24px;grid-template-columns:minmax(0,1.33fr) minmax(190px,1fr)}
     & .bpFind{max-width:210px}
     & .bpKinds{gap:23px}
     & .bpRecordGrid{gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(184px,100%),1fr))}
@@ -6460,14 +6730,6 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & .bpOmit{position:absolute;top:16px;right:0;font-size:13px;padding:0;gap:6px}
     & .bpClear{grid-column:1/-1;text-align:right;font-size:13px}
     & .bpBill{border-radius:14px}
-    & .bpStage{display:block;padding:18px;background:linear-gradient(115deg,#13192f,#2d2846)}
-    & .bpStage:before{background:repeating-conic-gradient(from -4deg at 85% 17%,#ffd79612 0deg 8deg,transparent 8deg 17deg);mask-image:radial-gradient(ellipse at 83% 2%,black,transparent 65%)}
-    & .bpMarquee{position:absolute;right:9px;top:5px;width:min(34%,142px)}
-    & .bpStory .bpKicker{min-height:33px;padding-right:36%;font-size:10px;letter-spacing:.09em!important}
-    & .bpStory .bpKicker:before{display:none}
-    & .bpStory h2{margin:17px 0 8px!important;font-size:clamp(27px,7.2vw,34px)!important}
-    & .bpStory p{font-size:14px}
-    & #bpSpot{gap:11px}
     & .bpLedger{padding:14px 5px}
     & .bpLedger button{padding:0 1px}
     & .bpLedger strong{font-size:clamp(17px,4.8vw,22px)}
@@ -6506,7 +6768,7 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & .bpNext button[data-slide]{width:36px;height:36px}
     & .bpNext :is(a,.bpJump){padding-left:2px}
     & .bpWeek{gap:5px}
-    & .bpWeekCol strong,& .bpWeekCol>span{font-size:11px}
+    & .bpWeekCol strong,& .bpWeekCol>.bpDayName{font-size:11px}
     & .bpHistory .bpHeading{gap:8px}
     & .bpYears{height:119px}
     & .bpYears.bpMany b{font-size:10px}

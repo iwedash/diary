@@ -1,5 +1,5 @@
 {
-  "version": "v14.72.16",
+  "version": "v14.72.17",
   "files": [
     {
       "originalPath": "artwork-data.js",
@@ -61,8 +61,8 @@
       "originalPath": "index.html",
       "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
       "path": "index.html",
-      "sha256": "4ba9ca6fb91dfb2046dc3eab2550a45c4bc261aeeb5af9ac3fdef9a394a75337",
-      "bytes": 701440
+      "sha256": "99d3738645b35dabebfb0f987a560bec33b77346d92d53b1c42a7bdbdd5b62c5",
+      "bytes": 716568
     },
     {
       "originalPath": "data-loader.js",
