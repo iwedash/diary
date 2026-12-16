@@ -1,5 +1,5 @@
 {
-  "version": "v14.72.15",
+  "version": "v14.72.16",
   "files": [
     {
       "originalPath": "artwork-data.js",
@@ -61,15 +61,15 @@
       "originalPath": "index.html",
       "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
       "path": "index.html",
-      "sha256": "e076249a91b69b7d10f9a53c6b302e513ab3597c96de36734623693c22d6c16c",
+      "sha256": "4ba9ca6fb91dfb2046dc3eab2550a45c4bc261aeeb5af9ac3fdef9a394a75337",
       "bytes": 701440
     },
     {
       "originalPath": "data-loader.js",
       "originalHash": "49c200c5b9d46d082670bc52beddd54393f9fd65055a5326d7431d4cd1ac73d3",
       "path": "data-loader.js",
-      "sha256": "ca2871608ff13a940d39b7eeeb806f58c502962af67a499dd2c66b20099cbf00",
-      "bytes": 16667
+      "sha256": "e077aa7fb6a5e8a832aa44a4403666f37584760e60a51847034aa714a86baa11",
+      "bytes": 17172
     }
   ],
   "visits": [
@@ -92,6 +92,26 @@
       "path": "visits/1053.json",
       "bytes": 20828,
       "sha256": "49e6cb87cb46996b6a0044d0f19f755847d184adba6a6233155eaf3bad90e085"
+    },
+    {
+      "path": "visits/342.json",
+      "bytes": 454,
+      "sha256": "5acafcca976ba49be1142c84a89e34008562a7796ce30ed2ef38b10a719498d3"
+    },
+    {
+      "path": "visits/594.json",
+      "bytes": 493,
+      "sha256": "afd8627c821b099c0e06f1c6876a99975198ac53df9ad9d4efc2bdb033333101"
+    },
+    {
+      "path": "visits/795.json",
+      "bytes": 1520,
+      "sha256": "5b8d0a7268503b25d527d53d58302a98531533caa149771432f20ccdc278248f"
+    },
+    {
+      "path": "visits/784.json",
+      "bytes": 3809,
+      "sha256": "90b24ac09962fc1e8eff0de1445e0cc65e26102f4481837891d61e2cd81e1708"
     }
   ]
 }
