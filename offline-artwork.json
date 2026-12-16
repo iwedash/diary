@@ -1,0 +1,68 @@
+{
+  "version": "v14.72.13",
+  "files": [
+    {
+      "originalPath": "artwork-data.js",
+      "originalHash": "163d8c9966d3663cec77ee787486077e8aae062de8b127de203fd4e3eb141d64",
+      "path": "artwork-data.js",
+      "sha256": "1841b139ff41472b45770a6311d853f824ce24f4453b14d822d8237aef92a97a",
+      "bytes": 66608
+    },
+    {
+      "originalPath": "artwork/503.webp",
+      "originalHash": "67bf5ece269be77e784ddf321a18ac8d765e738e922ca465946ecb966d28abd5",
+      "path": "artwork/503-wide.webp",
+      "sha256": "a3dd7df82ce852bccfabde210fc33676590201364ee1ccacbb1fa5f075e67413",
+      "bytes": 134706
+    },
+    {
+      "originalPath": "artwork/538.webp",
+      "originalHash": "9c4bfeb8988ca62974254320a6049bb99f68386620c4ced980a7cdcc507f5ce4",
+      "path": "artwork/538-wide.webp",
+      "sha256": "2d4676f0c4184a7d2e4549f2ffad1e1249b71cd50f04809b62dc5571ff9c1f5e",
+      "bytes": 53664
+    },
+    {
+      "originalPath": "artwork/539.webp",
+      "originalHash": "276bd16605efa201b80b2a2fa2cb66e10dea9d285a55e452d02cb30ea0f1e923",
+      "path": "artwork/539-wide.webp",
+      "sha256": "b540fff4d6c39725675a5074969a4788f5969b279c386e0f89ed0023c63b0b57",
+      "bytes": 102604
+    },
+    {
+      "originalPath": "artwork/upcoming/dolly.webp",
+      "originalHash": "cb6e695d11eb802e0a9e20bc0363622d2c1a34d3740f13c36d9d153addf8ef63",
+      "path": "artwork/541-wide.webp",
+      "sha256": "a15887acad03c39cf78c27422e4a0b0db9d7f06c4ce936ed3818d47be7a44af5",
+      "bytes": 93206
+    },
+    {
+      "originalPath": "index.html",
+      "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
+      "path": "index.html",
+      "sha256": "13910312650d83fdef81cce19462b419cf4041504731d07f147660a660f2115c",
+      "bytes": 701440
+    },
+    {
+      "originalPath": "sw.js",
+      "originalHash": "e34756185be524413a9aff869f2167927ce2f017b87ba90424a9f27384e8f88f",
+      "path": "sw.js",
+      "sha256": "8de19615dfa61fe406371dbae4389a22b6d6f4e4f0f2215658338cef5ce6a333",
+      "bytes": 3159
+    },
+    {
+      "originalPath": "artwork/540.webp",
+      "originalHash": "8ea5d1eaabd45066911bf25bafb8f84e07dcd81fc03770f7807ad65d21d58827",
+      "path": "artwork/540-wide.webp",
+      "sha256": "db85574f86197da4800db444a5e6eadd671a7e4422bf704f40b0ca826883550f",
+      "bytes": 164918
+    },
+    {
+      "originalPath": "artwork/543.jpg",
+      "originalHash": "4dcc1996079d233e1cd48c91ec3f36051bd31e0f894b78302f78928fd67f2e49",
+      "path": "artwork/543-wide.webp",
+      "sha256": "960731586e00487d718ee56ffb378eb35c63f5691df8b1efecb5aa8454ad36ad",
+      "bytes": 56654
+    }
+  ]
+}

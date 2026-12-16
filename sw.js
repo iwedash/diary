@@ -8,7 +8,16 @@ async function saveApp(){
  saving=(async()=>{
   const response=await fetch(new URL('manifest.json',base),{cache:'no-store'});if(!response.ok)throw Error('Manifest unavailable');const manifest=await response.json();
   if(manifest.build!=='json-b471')throw Error('App files are still updating. Try again shortly.');
-  const entries=[{path:'manifest.json'},...(manifest.files||[])],cache=await caches.open(CACHE);
+  // Allow artwork releases to update offline files without rewriting the attendance manifest.
+  const entries=[{path:'manifest.json'},...(manifest.files||[])];
+  const patches=await fetch(new URL('offline-artwork.json',base),{cache:'no-store'});
+  if(!patches.ok)throw Error('Artwork index unavailable');
+  const art=await patches.json();
+  for(const change of art.files){
+    const i=entries.findIndex(f=>f.path===change.originalPath&&f.sha256===change.originalHash);
+    if(i>=0)entries[i]=change;
+  }
+  const cache=await caches.open(CACHE);
   for(let i=0;i<entries.length;i+=4)await Promise.all(entries.slice(i,i+4).map(async file=>{const u=new URL(file.path,base),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(u,{cache:'reload',signal:controller.signal});if(!r.ok)throw Error('Could not save '+file.path);if(file.sha256&&file.path!=='attendance-overrides.json'){const digest=await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer()),hash=[...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');if(hash!==file.sha256)throw Error('File is still updating: '+file.path);}await cache.put(key(u),r);}finally{clearTimeout(timer);}}));
   await cache.put(new URL('offline-ready',base),new Response(new Date().toISOString()));
   for(const name of await caches.keys())if(name.startsWith('cuebook-json-')&&name!==CACHE)await caches.delete(name);
