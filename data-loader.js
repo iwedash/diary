@@ -277,7 +277,56 @@ function applyCreativeCorrections(db, edits){
   db.creativeCredits=rows;
   db.meta.creativeCreditCount=rows.length;
 }
+// Apply only the numbered report matching the visit. Keep the printed roster
+// in the source files and retain each chair's ID for links and exports.
+function applyBandReports(db, reports, part){
+  if(!reports)return;
+  if(!part){
+    for(const [id,name] of Object.entries(reports.people)){
+      if(db.people[id] && db.people[id].name!==name)throw Error('Musician ID conflict '+id);
+      db.people[id] ||= {id:Number(id),name,sortName:name,kinds:['musician','orchestra']};
+    }
+    db.meta.peopleCount=Object.keys(db.people).length;
+  }
+  const rows=part?.orchestraCredits;
+  const byId=rows && new Map(rows.map(row=>[row.id,row]));
+  for(const r of reports.visits){
+    const p=db.performances[r.id];
+    if(!p || p.showId!==r.showId || p.venueId!==r.venueId || p.date!==r.date || p.time!==r.time)
+      throw Error('Band report does not match visit '+r.id);
+    const source='Performance report #'+r.number+' · '+r.date+' · '+r.curtain;
+    if(!part){
+      if(r.players.some(c=>!db.people[c.personId]))throw Error('Unknown musician on visit '+r.id);
+      p.conductor=db.people[r.players.find(c=>c.chair==='Conductor').personId].name;
+      p.conductorVerified=true;
+      const md=p.performanceMetadata ||= {};
+      delete md.orchestraGuardrail;
+      md.orchestraStatus='Verified from the performance report';
+      md.bandSource=source;
+      md.bandReportNumber=r.number;
+      md.bandChanges=r.players.filter(c=>c.change).length;
+    }else if(byId){
+      for(const c of r.players){
+        const row=byId.get(c.rowId);
+        if(!row || row.performanceId!==r.id)throw Error('Mismatched band credit '+c.rowId);
+        const name=c.asReported || db.people[c.personId].name;
+        delete row.sourceRef; // An archived program reference must not overwrite the dated report.
+        Object.assign(row,{chair:c.chair,personIds:[c.personId],raw:name,asReported:name,
+          listedOnly:false,countsAsSeen:true,performanceVerified:true,
+          source,provenanceNote:source,evidenceStatus:'performance-report'});
+        if(c.change)row.bandChange=c.change;
+        if(c.change==='sub' && !row.note)row.note='sub';
+      }
+    }else if(part.programArchive){
+      const sections=part.programArchive.find(a=>a.performanceId===r.id)?.sections;
+      if(!sections)continue;
+      if(r.archivedNote)sections.sourceGuardrail=r.archivedNote;
+      sections.orchestra=source+'\n'+r.players.map(c=>c.chair+' — '+(c.asReported || db.people[c.personId].name)).join('\n');
+    }
+  }
+}
 async function loadCuebookData(options={}){
+  if(global.cueUnlocked)await global.cueUnlocked;
   const cache=options.cache||'default';
   const onProgress=options.onProgress;
   const manifestPath=options.manifest||DEFAULT_MANIFEST;
@@ -303,6 +352,7 @@ async function loadCuebookData(options={}){
     applyRoleCorrections(attendance,manifest.roleCorrections);
     applyCastCorrections(attendance,manifest.castCorrections);
     applyCreativeCorrections(attendance,manifest.creativeCorrections);
+    applyBandReports(attendance,manifest.bandReports);
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
@@ -321,6 +371,7 @@ async function loadCuebookData(options={}){
   applyRoleCorrections(db,manifest.roleCorrections);
   applyCastCorrections(db,manifest.castCorrections);
   applyCreativeCorrections(db,manifest.creativeCorrections);
+  applyBandReports(db,manifest.bandReports);
   restoreCompanions(db);
   if(global.CueAttendance)global.CueAttendance.apply(db);
   if(!db.entities)db.entities={};
@@ -331,6 +382,7 @@ async function loadCuebookData(options={}){
       const data=await cueFetchJson(base+file.path,cache,file.timeoutMs||90000);
       if(typeof onProgress==='function')onProgress({phase:'optional',file:file.path,loaded:null,total:optional.length});
       appendVisitRows([{file,data}],visits);
+      if(data.orchestraCredits || data.programArchive)applyBandReports(db,manifest.bandReports,data);
       if(data.productionAlternates && manifest.castCorrections){
         for(const alt of manifest.castCorrections.alternates){
           if(data.productionAlternates.some(r=>r.id===alt.id))throw Error('Duplicate alternate ID '+alt.id);

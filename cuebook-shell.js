@@ -1,3 +1,156 @@
+// A local privacy screen for the static site. The published data remains public.
+(() => {
+  'use strict';
+  const marker = 'cuebook:diary:open:v1';
+  const expected = 'd0b09a309a2797fa5896307dcae58a0f96ae32608cc41972c4dd1cacd2486bab';
+  const root = document.documentElement;
+  const curtain = document.createElement('style');
+  curtain.textContent = 'html:not([data-cue-open]){overflow:hidden!important;background:#13172d!important}html:not([data-cue-open]) body>:not(#cueGate){visibility:hidden!important}html:not([data-cue-open]) body{background:#13172d!important}';
+  document.head.append(curtain);
+  let granted = false, unlockFirstView;
+  window.cueUnlocked = new Promise(resolve => { unlockFirstView = resolve; });
+  function remembered() {
+    try { return sessionStorage.getItem(marker) === 'yes'; }
+    catch { return granted; }
+  }
+  function grant() {
+    granted = true;
+    root.setAttribute('data-cue-open','');
+    unlockFirstView();
+  }
+
+  const host = document.createElement('div');
+  host.id = 'cueGate';
+  const shadow = host.attachShadow({mode:'open'});
+  shadow.innerHTML = `
+    <style>
+      :host {display:contents}
+      * {box-sizing:border-box}
+      dialog {width:100%;max-width:none;height:100%;height:100dvh;max-height:none;inset:0;margin:0;
+        color:#fffaf1;background:#13172d;border:0;padding:0;overflow:auto;overscroll-behavior:contain;
+        font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:center;
+        -webkit-user-select:none;user-select:none;color-scheme:dark}
+      dialog::backdrop {background:#13172d}
+      .frame {min-height:100%;display:grid;place-items:center;
+        padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+      .panel {width:min(100%,302px)}
+      .brand {display:flex;align-items:center;justify-content:center;gap:9px;
+        font-size:25px;letter-spacing:-1px;font-weight:700}
+      .brand img {width:38px;height:38px;object-fit:contain}
+      h1 {font:normal 34px/1.13 Georgia,serif;letter-spacing:-.9px;margin:clamp(20px,4.8vh,44px) 0 22px;
+        color:#ffedce;outline:none}
+      .dots {display:flex;justify-content:center;gap:18px}
+      i {display:block;width:14px;height:14px;border-radius:100%;border:1.5px solid #b5b8cb}
+      .filled {background:#ffcd83;border-color:#ffcd83}
+      .message {font-size:14px;color:#ffb8af;margin:10px 0 12px;height:20px}
+      .keys {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      button {color:inherit;font:500 26px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+        background:#262c47;min-width:0;height:clamp(52px,8.2vh,68px);border-radius:18px;
+        border:1px solid #40465e;display:grid;place-items:center;cursor:pointer;
+        touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+      .edit {background:none;border-color:transparent;font-size:15px;color:#f4dfc1}
+      button:focus-visible {outline:3px solid #ffcd83;outline-offset:2px}
+      @media(hover:hover) {button:hover {background:#343b5a}}
+      button:active {background:#ffe6c1;color:#171932;transform:scale(.96)}
+      @media(max-height:550px) {
+        .frame {padding-block:12px}
+        .brand {font-size:20px}
+        .brand img {width:30px;height:30px}
+        h1 {margin:12px 0;font-size:26px}
+        .message {margin:3px 0}
+        .keys {gap:6px}
+        button {height:48px;border-radius:12px}
+      }
+      @media(max-height:430px) and (min-width:520px) {
+        .panel {width:min(100%,600px);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+      }
+    </style>
+    <dialog aria-labelledby="pinTitle" aria-describedby="progress">
+      <div class="frame"><div class="panel">
+        <div>
+          <div class="brand"><img src="cuebook-logo.png" alt="">Cuebook</div>
+          <h1 id="pinTitle" tabindex="-1" autofocus>Enter your PIN</h1>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="progress" role="status" aria-label="0 of 5 digits entered" class="message"></div>
+        </div>
+        <div class="keys" role="group" aria-label="PIN keypad">
+          ${[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button">'+n+'</button>').join('')}
+          <button class="edit" type="button" data-key="clear">Clear</button>
+          <button type="button">0</button>
+          <button class="edit" type="button" aria-label="Delete last digit" data-key="back">
+            <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9l-7-8Z M12 8l6 6m0-6-6 6"/></svg>
+          </button>
+        </div>
+      </div></div>
+    </dialog>`;
+  document.body.append(host);
+  const dialog = shadow.querySelector('dialog'), status = shadow.querySelector('#progress');
+  const dots = [...shadow.querySelectorAll('i')];
+  let digits = '', checking = false;
+  function display(error = '') {
+    dots.forEach((dot,i) => dot.classList.toggle('filled',i<digits.length));
+    status.textContent = error;
+    status.setAttribute('aria-label',error || digits.length+' of 5 digits entered');
+  }
+  function lock() {
+    try { sessionStorage.removeItem(marker); } catch {}
+    granted = false;
+    root.removeAttribute('data-cue-open');
+    digits = '';
+    display();
+    if (!dialog.open) dialog.showModal();
+  }
+  async function press(key) {
+    if (!dialog.open || checking) return;
+    if (key==='back') digits=digits.slice(0,-1);
+    else if (key==='clear') digits='';
+    else if (/^[0-9]$/.test(key)) digits+=key;
+    else return;
+    display();
+    if (digits.length<5) return;
+    checking=true;
+    const input = new TextEncoder().encode('cuebook/diary/'+digits);
+    digits='';
+    try {
+      const digest = await crypto.subtle.digest('SHA-256',input);
+      const hex = Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+      if (hex!==expected) { display('Incorrect PIN. Try again.'); return; }
+      try { sessionStorage.setItem(marker,'yes'); } catch {}
+      grant();
+      dialog.close();
+      display();
+    } catch { display('Open Cuebook over HTTPS to unlock.'); }
+    finally { checking=false; }
+  }
+  dialog.addEventListener('cancel',e=>e.preventDefault());
+  dialog.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if (b) press(b.dataset.key || b.textContent);
+  });
+  window.addEventListener('keydown',e=>{
+    if (!dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+    const key=({Backspace:'back',Delete:'clear',Escape:'clear'})[e.key] || e.key;
+    if (!/^(?:back|clear|[0-9])$/.test(key)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (!e.repeat) press(key);
+  },true);
+  if (remembered()) grant(); else lock();
+  window.addEventListener('pageshow',e=>{
+    if (e.persisted && !remembered()) lock();
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    const menu=document.querySelector('#cueMenu');
+    const tools=menu?.querySelector('nav section:last-child > div');
+    if (!tools) return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='Lock Cuebook';
+    button.addEventListener('click',()=>{menu.close();lock();});
+    tools.append(button);
+  });
+})();
+
 (() => {
   'use strict';
   const mount = document.currentScript;

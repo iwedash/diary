@@ -1097,7 +1097,7 @@ body #app .personAppearanceTable [hidden]{display:none!important}
  .personSecondaryGrid{grid-template-columns:1fr}
 }
 </style>
-<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=53e499ac"></script><script src="data-loader.js?v=1f664165"></script>
+<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=53e499ac"></script><script src="data-loader.js?v=1ce24b66"></script>
 <script>
 if(!window.loadCuebookData){
 (function(global){
@@ -1379,7 +1379,56 @@ function applyCreativeCorrections(db, edits){
   db.creativeCredits=rows;
   db.meta.creativeCreditCount=rows.length;
 }
+// Apply only the numbered report matching the visit. Keep the printed roster
+// in the source files and retain each chair's ID for links and exports.
+function applyBandReports(db, reports, part){
+  if(!reports)return;
+  if(!part){
+    for(const [id,name] of Object.entries(reports.people)){
+      if(db.people[id] && db.people[id].name!==name)throw Error('Musician ID conflict '+id);
+      db.people[id] ||= {id:Number(id),name,sortName:name,kinds:['musician','orchestra']};
+    }
+    db.meta.peopleCount=Object.keys(db.people).length;
+  }
+  const rows=part?.orchestraCredits;
+  const byId=rows && new Map(rows.map(row=>[row.id,row]));
+  for(const r of reports.visits){
+    const p=db.performances[r.id];
+    if(!p || p.showId!==r.showId || p.venueId!==r.venueId || p.date!==r.date || p.time!==r.time)
+      throw Error('Band report does not match visit '+r.id);
+    const source='Performance report #'+r.number+' · '+r.date+' · '+r.curtain;
+    if(!part){
+      if(r.players.some(c=>!db.people[c.personId]))throw Error('Unknown musician on visit '+r.id);
+      p.conductor=db.people[r.players.find(c=>c.chair==='Conductor').personId].name;
+      p.conductorVerified=true;
+      const md=p.performanceMetadata ||= {};
+      delete md.orchestraGuardrail;
+      md.orchestraStatus='Verified from the performance report';
+      md.bandSource=source;
+      md.bandReportNumber=r.number;
+      md.bandChanges=r.players.filter(c=>c.change).length;
+    }else if(byId){
+      for(const c of r.players){
+        const row=byId.get(c.rowId);
+        if(!row || row.performanceId!==r.id)throw Error('Mismatched band credit '+c.rowId);
+        const name=c.asReported || db.people[c.personId].name;
+        delete row.sourceRef; // An archived program reference must not overwrite the dated report.
+        Object.assign(row,{chair:c.chair,personIds:[c.personId],raw:name,asReported:name,
+          listedOnly:false,countsAsSeen:true,performanceVerified:true,
+          source,provenanceNote:source,evidenceStatus:'performance-report'});
+        if(c.change)row.bandChange=c.change;
+        if(c.change==='sub' && !row.note)row.note='sub';
+      }
+    }else if(part.programArchive){
+      const sections=part.programArchive.find(a=>a.performanceId===r.id)?.sections;
+      if(!sections)continue;
+      if(r.archivedNote)sections.sourceGuardrail=r.archivedNote;
+      sections.orchestra=source+'\n'+r.players.map(c=>c.chair+' — '+(c.asReported || db.people[c.personId].name)).join('\n');
+    }
+  }
+}
 async function loadCuebookData(options={}){
+  if(global.cueUnlocked)await global.cueUnlocked;
   const cache=options.cache||'default';
   const onProgress=options.onProgress;
   const manifestPath=options.manifest||DEFAULT_MANIFEST;
@@ -1405,6 +1454,7 @@ async function loadCuebookData(options={}){
     applyRoleCorrections(attendance,manifest.roleCorrections);
     applyCastCorrections(attendance,manifest.castCorrections);
     applyCreativeCorrections(attendance,manifest.creativeCorrections);
+    applyBandReports(attendance,manifest.bandReports);
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
@@ -1423,6 +1473,7 @@ async function loadCuebookData(options={}){
   applyRoleCorrections(db,manifest.roleCorrections);
   applyCastCorrections(db,manifest.castCorrections);
   applyCreativeCorrections(db,manifest.creativeCorrections);
+  applyBandReports(db,manifest.bandReports);
   restoreCompanions(db);
   if(global.CueAttendance)global.CueAttendance.apply(db);
   if(!db.entities)db.entities={};
@@ -1433,6 +1484,7 @@ async function loadCuebookData(options={}){
       const data=await cueFetchJson(base+file.path,cache,file.timeoutMs||90000);
       if(typeof onProgress==='function')onProgress({phase:'optional',file:file.path,loaded:null,total:optional.length});
       appendVisitRows([{file,data}],visits);
+      if(data.orchestraCredits || data.programArchive)applyBandReports(db,manifest.bandReports,data);
       if(data.productionAlternates && manifest.castCorrections){
         for(const alt of manifest.castCorrections.alternates){
           if(data.productionAlternates.some(r=>r.id===alt.id))throw Error('Duplicate alternate ID '+alt.id);
@@ -1701,7 +1753,7 @@ html body #app .statsRankTable tbody tr td.rank[data-column="#"] {
 <style>body #app .homeWidth .showArtwork>img[src="artwork/526.webp"]{background:#000!important}</style>
 </head>
 <body>
-<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=1846f675"></script>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=305f43f2"></script>
 <div id="app" role="main" class="loading"><img class="loadingLogo" src="cuebook-logo.png" alt=""><b>Cuebook</b><p>Loading split Cuebook data…</p></div>
 <script id="cue-preboot">
 (function(){
@@ -1736,7 +1788,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.21';
+const VERSION='v14.72.22';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -3372,10 +3424,15 @@ function cueCreditGroupOrder(group){return {'Orchestra':0,'Creative Team':1,'Add
 function cueCreditLabelOrder(label){let n=norm(label),order=['book','based on','music','lyrics','playwright','composer','lyricist','director','choreographer','choreography','fight director','music director','musical director','music supervision','music supervisor','scenic design','set design','costume design','lighting design','sound design','projection design','video design','hair wig','makeup','orchestration','orchestrations','arrangement','arrangements','dramaturg','casting','associate director','assistant director','associate choreographer','assistant choreographer','resident director','dance captain','fight captain','costume consultant','production stage manager','stage manager','assistant stage manager','substitute assistant stage manager','company manager','general manager','production manager','director of production','technical director','marketing director','casting director','producer','co-producer','carpenter','electrician','board operator','follow spot'];let i=order.findIndex(x=>n===x||n.includes(x));return i<0?999:i;}
 function cueDisplayLabel(label){let t=String(label||'Credit').replace(/\s+/g,' ').trim();let n=norm(t);if(n==='co producers'||n==='co-producers')return'Co-Producer';if(n==='carpenters')return'Carpenter';if(n==='electricians')return'Electrician';if(n==='painters')return'Painter';if(n==='follow spot operators')return'Follow Spot Operator';return t;}
 function orchestraCreditSortValue(label,index=0){let n=norm(label).replace(/[^a-z0-9]+/g,' ').trim();if(n.includes('associate conductor'))return 1;if(n.includes('assistant conductor'))return 2;if(n==='conductor'||n.startsWith('conductor ')||n.includes('music director conductor'))return 0;return 100+index;}
-function cueAggregateCredits(list){let groups=new Map();(list||[]).forEach((c,idx)=>{let label=cueDisplayLabel(cueCreditLabel(c)),key=norm(label),ids=rowEntityIds(c.row),raw=String(nameList(c.row)||c.row?.raw||'').trim(),isSub=norm(c.row?.note||'')==='sub';if(!groups.has(key))groups.set(key,{label,ids:new Map(),raws:new Set(),firstIndex:idx,hasSub:false});let g=groups.get(key);ids.forEach(x=>g.ids.set(String(x.eid),x));if(!ids.length&&raw)g.raws.add(raw);if(isSub)g.hasSub=true;});return [...groups.values()].map(g=>({label:g.label,ids:[...g.ids.values()],raws:[...g.raws],firstIndex:g.firstIndex,hasSub:g.hasSub}));}
-function creditListRow(c){let ids=c.ids||[],buttons=[],drawers=[];ids.forEach(x=>{let did=nextEntityDrawerId('credit-drawer');buttons.push(entityInlineToggle(x.eid,x.label,'',did));drawers.push(entityDrawerRow(x.eid,did));});let people=buttons.length?`<div class="entityStack">${buttons.join('')}</div>`:`<span>${esc((c.raws||[]).join(', '))}</span>`;let row=`<div class="creditListRow${c.hasSub?' orchestraSubRow':''}"><div class="creditRoleCell">${esc(c.label).replaceAll('/','/<wbr>')}${c.hasSub?'<span class="orchestraSubBadge">sub</span>':''}</div><div class="creditEntityCell">${people}</div></div>`;return row+drawers.join('');}
+function cueAggregateCredits(list){let groups=new Map();(list||[]).forEach((c,idx)=>{let label=cueDisplayLabel(cueCreditLabel(c)),key=norm(label),ids=rowEntityIds(c.row),raw=String(nameList(c.row)||c.row?.raw||'').trim(),isSub=c.row?.bandChange ? c.row.bandChange==='sub' : norm(c.row?.note||'')==='sub';if(c.row?.performanceVerified && c.row.asReported && ids.length===1)ids=[{...ids[0],label:c.row.asReported}];if(!groups.has(key))groups.set(key,{label,ids:new Map(),raws:new Set(),firstIndex:idx,hasSub:false});let g=groups.get(key);ids.forEach(x=>g.ids.set(String(x.eid),x));if(!ids.length&&raw)g.raws.add(raw);if(isSub)g.hasSub=true;if(c.row?.bandChange==='cover')g.internalCover=true;});return [...groups.values()].map(g=>({label:g.label,ids:[...g.ids.values()],raws:[...g.raws],firstIndex:g.firstIndex,hasSub:g.hasSub,internalCover:g.internalCover}));}
+function creditListRow(c){let ids=c.ids||[],buttons=[],drawers=[];ids.forEach(x=>{let did=nextEntityDrawerId('credit-drawer');buttons.push(entityInlineToggle(x.eid,x.label,'',did));drawers.push(entityDrawerRow(x.eid,did));});let people=buttons.length?`<div class="entityStack">${buttons.join('')}</div>`:`<span>${esc((c.raws||[]).join(', '))}</span>`;let row=`<div class="creditListRow${(c.hasSub||c.internalCover)?' orchestraSubRow':''}"><div class="creditRoleCell">${esc(c.label).replaceAll('/','/<wbr>')}${c.hasSub?'<span class="orchestraSubBadge">sub</span>':c.internalCover?'<span class="orchestraSubBadge">cover</span>':''}</div><div class="creditEntityCell">${people}</div></div>`;return row+drawers.join('');}
+function bandNote(p){
+  const md=p?.performanceMetadata;
+  if(!md?.bandReportNumber)return '';
+  return 'Band verified · Report #'+md.bandReportNumber+' · '+md.bandChanges+' chair changes';
+}
 function creditListSection(cat,list){if(!list.length)return'';let rows=cueAggregateCredits(list).sort((a,b)=>{if(cat==='Orchestra'){let d=orchestraCreditSortValue(a.label,a.firstIndex)-orchestraCreditSortValue(b.label,b.firstIndex);if(d)return d;return a.firstIndex-b.firstIndex;}return cueCreditLabelOrder(a.label)-cueCreditLabelOrder(b.label)||String(a.label||'').localeCompare(String(b.label||''));});return `<div class="castListBlock creditListBlock cueCreditGroup cue${cat.replace(/\s+/g,'')}"><div class="castListHead"><div><h3>${esc(cat)}</h3></div><span class="castListCount">${esc(num(rows.length))}</span></div><div class="creditList">${rows.map(creditListRow).join('')}</div></div>`;}
-function creditsSection(id){let pid=idNum(id),p=performanceById(pid),rows=(perfCredits.get(pid)||[]).slice(),body='';if(!rows.length){let secs=['titleCreative','orchestra','staff'].map(k=>[cueArchiveSectionTitle(k),programArchiveSectionText(p,k)]).filter(x=>x[1]);if(!secs.length)return'';body=secs.map(x=>cueArchiveSectionCard(x[0],x[1])).join('');}else{let by=new Map();rows.forEach(c=>{let group=cueCreditGroup(c);if(!by.has(group))by.set(group,[]);by.get(group).push(c);});let groups=[...by.keys()].sort((a,b)=>cueCreditGroupOrder(a)-cueCreditGroupOrder(b));body=groups.map(group=>`<section id="${departmentAnchor(pid,group)}" class="departmentSection">${creditListSection(group,by.get(group)||[])}</section>`).join('');}return `<details class="card castListCard cueCredits mobileReferenceDetails${rows.length?'':' archiveCreditsFallback'}" id="credits" open><summary><span>Company & Credits</span></summary><div class="mobileReferenceBody">${body}</div></details>`;}
+function creditsSection(id){let pid=idNum(id),p=performanceById(pid),rows=(perfCredits.get(pid)||[]).slice(),body='';if(!rows.length){let secs=['titleCreative','orchestra','staff'].map(k=>[cueArchiveSectionTitle(k),programArchiveSectionText(p,k)]).filter(x=>x[1]);if(!secs.length)return'';body=secs.map(x=>cueArchiveSectionCard(x[0],x[1])).join('');}else{let by=new Map();rows.forEach(c=>{let group=cueCreditGroup(c);if(!by.has(group))by.set(group,[]);by.get(group).push(c);});let groups=[...by.keys()].sort((a,b)=>cueCreditGroupOrder(a)-cueCreditGroupOrder(b));body=groups.map(group=>`<section id="${departmentAnchor(pid,group)}" class="departmentSection">${group==='Orchestra'&&bandNote(p)?'<p class="companyRosterNote">'+esc(bandNote(p))+'</p>':''}${creditListSection(group,by.get(group)||[])}</section>`).join('');}return `<details class="card castListCard cueCredits mobileReferenceDetails${rows.length?'':' archiveCreditsFallback'}" id="credits" open><summary><span>Company & Credits</span></summary><div class="mobileReferenceBody">${body}</div></details>`;}
 function songsSection(id){let pid=idNum(id),p=performanceById(pid),rows=songs.filter(x=>idNum(x.performanceId)===pid).sort((a,b)=>(a.displayOrder||9999)-(b.displayOrder||9999)||String(a.title||'').localeCompare(String(b.title||''))),body='';if(!rows.length){let arch=programArchiveSectionText(p,'songs');if(!arch)return'';body=cueArchiveSectionCard('Printed Musical Numbers',arch);}else{let last='';body=rows.map(s=>{let act=s.act||s.location||'';let head=act&&act!==last?(last=act,`<div class="songAct">${esc(act)}</div>`):'';let performers=Array.isArray(s.performers)?s.performers.join(', '):(s.performers||'');return `${head}<div class="songRow"><div class="songTitle">${esc(s.title||'')}</div><div class="tiny">${esc(performers)}</div></div>`}).join('');}return `<details class="card mobileReferenceDetails${rows.length?'':' archiveSongsFallback'}" id="songs" open><summary><span>Songs</span></summary><div class="mobileReferenceBody">${body}</div></details>`;}
 
 function compareCastExportOrder(a,b){
@@ -4248,7 +4305,7 @@ function companyForShow(showId,visits){
     <a href="${href('visit')}" ${grid?'':'aria-current="page"'}>This visit</a>
     <a href="${href('grid')}" ${grid?'aria-current="page"':''}>Full cast grid</a></nav>`:'';
   const changes=showCompanyChanges(showId,visits);
-  const rosterNote='<p class="companyRosterNote">Staff and orchestra credits come from this visit’s program.</p>';
+  const rosterNote=bandNote(selected)?'':'<p class="companyRosterNote">Staff and orchestra credits come from this visit’s program.</p>';
   let gridCard='';
   if(!mobile||grid){
     const actions=`<details class="gridExports"><summary>Export cast grid</summary><p>Includes all visits to this show, across productions.</p><div class="programActions"><button class="btn secondary" onclick="downloadCastGridCSV(${showId})">CSV</button><button class="btn secondary" onclick="downloadCastGridXLSX(${showId})">Excel</button><button class="btn secondary" onclick="downloadCastGridJPG(${showId})">JPG</button></div></details>`;
@@ -4262,7 +4319,7 @@ function companyForShow(showId,visits){
       <label for="companySnapshot">Performance</label>${picker}${switcher}${cast}</section>${rosterNote}${credits}${changes}`;
   }
   return `${gridCard}${changes}<section class="card companySnapshot"><h2>Company by performance</h2>
-    <label for="companySnapshot">Program, staff and orchestra</label>${picker}${visitLink}<p>Credits are tied to this visit. Printed rosters do not confirm who was in the pit that day.</p></section>${credits}`;
+    <label for="companySnapshot">Program, staff and orchestra</label>${picker}${visitLink}${bandNote(selected)?'':'<p>Credits are tied to this visit. Printed rosters do not confirm who was in the pit that day.</p>'}</section>${credits}`;
 }
 
 function showView(id) {
@@ -5746,7 +5803,8 @@ function cueBootProgress(info){
     else if(file)cueBootStatus(`Loading ${file}…`);
   }catch(_){}
 }
-(function cueBoot(){
+(async function cueBoot(){
+  await window.cueUnlocked;
   cueBootStatus('Starting Cuebook loader…');
   const cueLoader=window.loadCuebookData||(window.CuebookDataLoader&&window.CuebookDataLoader.load);
   if(typeof cueLoader!=='function'){
