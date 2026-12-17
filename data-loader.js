@@ -159,6 +159,19 @@ function appendVisitRows(parts,visits){
     }
   }
 }
+// Apply shared categories after all visit files load. Individual productions of
+// the same show can be different types (e.g. a concert and a national tour).
+function applyVisitTypes(db, rules){
+  if(!rules || !db.performances)return;
+  const {aliases={},overrides=[]}=rules;
+  for(const p of Object.values(db.performances)){
+    if(Object.hasOwn(aliases,p.type))p.type=aliases[p.type];
+  }
+  for(const {performanceId,showId,type} of overrides){
+    const p=db.performances[performanceId];
+    if(p && p.showId===showId)p.type=type;
+  }
+}
 // Apply canonical role names before building indexes. Keep the original program text.
 function applyRoleCorrections(db, corrections){
   if(!corrections || !db.roles)return;
@@ -286,6 +299,7 @@ async function loadCuebookData(options={}){
     const parts=await loadFiles(files,base,cache,onProgress,'attendance',0,files.length);
     appendVisitRows(parts,visits);
     const attendance=Object.assign({},...parts.map(part=>part.data));
+    applyVisitTypes(attendance,manifest.visitTypes);
     applyRoleCorrections(attendance,manifest.roleCorrections);
     applyCastCorrections(attendance,manifest.castCorrections);
     applyCreativeCorrections(attendance,manifest.creativeCorrections);
@@ -303,6 +317,7 @@ async function loadCuebookData(options={}){
   if(!Array.isArray(sources))throw new Error('Cuebook source dictionary has an invalid format');
   const db={};
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
+  applyVisitTypes(db,manifest.visitTypes);
   applyRoleCorrections(db,manifest.roleCorrections);
   applyCastCorrections(db,manifest.castCorrections);
   applyCreativeCorrections(db,manifest.creativeCorrections);

@@ -1097,7 +1097,7 @@ body #app .personAppearanceTable [hidden]{display:none!important}
  .personSecondaryGrid{grid-template-columns:1fr}
 }
 </style>
-<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=1841b139"></script><script src="data-loader.js?v=e077aa7f"></script>
+<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=1841b139"></script><script src="data-loader.js?v=1f664165"></script>
 <script>
 if(!window.loadCuebookData){
 (function(global){
@@ -1165,6 +1165,15 @@ function mergeOptionalPart(db,data,file){
   // Optional sidecar files must never replace canonical core dictionaries.
   ['people','roles','performances','shows','venues','organizations','appearances','meta','entities','entityCreditLinks','creativeCredits','companionLinks'].forEach(k=>{delete safe[k];});
   Object.assign(db,safe);
+  // Keep the existing summary counters in sync with the program rows actually loaded.
+  if(db.meta){
+    for(const [key,items] of Object.entries(safe)){
+      if(!Array.isArray(items))continue;
+      for(const field of [key+'Count',key.replace(/s$/,'')+'Count']){
+        if(Object.prototype.hasOwnProperty.call(db.meta,field))db.meta[field]=items.length;
+      }
+    }
+  }
   return db;
 }
 async function loadFiles(files,base,cache,onProgress,phase,totalOffset,totalCount){
@@ -1176,6 +1185,200 @@ async function loadFiles(files,base,cache,onProgress,phase,totalOffset,totalCoun
     return {file,data};
   }));
 }
+// Merge visit files in manifest order before resolving source references.
+// On consolidation, remove the folded visit files from the manifest.
+function appendVisitRows(parts,visits){
+  for(const visit of visits){
+    for(const {file,data} of parts){
+      const path=cuePath(file.path);
+      // Match program corrections by visit and row, retaining the base archive on disk.
+      for(const [key,changes] of Object.entries(visit.updates || {})){
+        if(!Array.isArray(data[key]))continue;
+        for(const change of changes){
+          const row=data[key].find(r=>r.id===change.id && r.performanceId===visit.id);
+          if(!row)throw Error('Missing '+key+' row '+change.id+' for visit '+visit.id);
+          // Suppress redundant program rows only after matching both visit and row ID.
+          if(change.omit===true){
+            if(!['coverPools','expandedCredits','orchestraCredits'].includes(key))throw Error('Invalid program collection '+key);
+            data[key].splice(data[key].indexOf(row),1);
+            continue;
+          }
+          delete row.sourceRef;
+          for(const field of ['personId','personIds','organizationIds','source','sections','performers','listedOnly','countsAsSeen','evidenceStatus','credit','asPrinted','label','summary','roleId','roleRaw','roleNormalized','billingRole','coverType','coverLabel','onFor','roleNote','raw']){
+            if(Object.prototype.hasOwnProperty.call(change,field))row[field]=change[field];
+          }
+        }
+      }
+      if(path==='core.json'){
+        // A program edit can replace a prior import note only if its text is unchanged.
+        if(visit.seatLocation && data.performances[visit.id]){
+          data.performances[visit.id].seatLocation=visit.seatLocation;
+        }
+        if(visit.ticketDetails){
+          const p=data.performances[visit.id], details=visit.ticketDetails;
+          if(!p)throw Error('Missing ticket visit '+visit.id);
+          for(const key of ['ticketType','ticketSource','ticketCode','startTime','curtainTime']){
+            if(details[key]!=null)p[key]=details[key];
+          }
+          p.performanceMetadata={...p.performanceMetadata,...details.metadata};
+        }
+        if(visit.programNote){
+          const p=data.performances[visit.id];
+          if(p && p.notes===visit.programNote.previous)p.notes=visit.programNote.text;
+        }
+        for(const key of ['people','organizations']){
+          for(const {id,previous,name} of visit.spelling?.[key]||[]){
+            const item=data[key][id];
+            if(!item || item.name!==previous)throw Error('Unexpected name for '+key+' '+id);
+            item.aliases=[...new Set([...(item.aliases||[]),previous])];
+            item.name=item.sortName=name;
+          }
+        }
+      }
+      const addition=visit.parts[path];
+      if(!addition)continue;
+      for(const [name,rows] of Object.entries(addition)){
+        const existing=data[name];
+        if(Array.isArray(existing)){
+          if(name==='values'){
+            if(existing.length!==visit.sourceIndex)throw Error('Unexpected source index for visit '+visit.id);
+          }else{
+            const ids=new Set(existing.map(row=>row.id));
+            if(rows.some(row=>ids.has(row.id)))throw Error('Duplicate '+name+' ID in visit '+visit.id);
+          }
+          existing.push(...rows);
+        }else{
+          for(const [id,row] of Object.entries(rows)){
+            if(Object.prototype.hasOwnProperty.call(existing,id))throw Error('Duplicate '+name+' ID '+id);
+            existing[id]=row;
+          }
+        }
+      }
+      if(path==='core.json'){
+        for(const [key,n] of Object.entries(visit.countChanges))data.meta[key]+=n;
+        if(visit.updatedAt>data.meta.updatedAt)data.meta.updatedAt=visit.updatedAt;
+      }
+    }
+  }
+}
+// Apply shared categories after all visit files load. Individual productions of
+// the same show can be different types (e.g. a concert and a national tour).
+function applyVisitTypes(db, rules){
+  if(!rules || !db.performances)return;
+  const {aliases={},overrides=[]}=rules;
+  for(const p of Object.values(db.performances)){
+    if(Object.hasOwn(aliases,p.type))p.type=aliases[p.type];
+  }
+  for(const {performanceId,showId,type} of overrides){
+    const p=db.performances[performanceId];
+    if(p && p.showId===showId)p.type=type;
+  }
+}
+// Apply canonical role names before building indexes. Keep the original program text.
+function applyRoleCorrections(db, corrections){
+  if(!corrections || !db.roles)return;
+  const redirects=db.meta.roleRedirects ||= {};
+  for(const {showId,id,name,merge=[],ensembleBilling,classification} of corrections){
+    const role=db.roles[id];
+    if(!role||role.showId!==showId)throw Error('Invalid role correction: '+id);
+    const aliases=new Set(role.aliases||[]);
+    if(role.name!==name)aliases.add(role.name);
+    role.name=name;
+    for(const previous of merge){
+      const old=db.roles[previous];
+      if(!old && redirects[previous]===id)continue;
+      if(!old||old.showId!==showId||previous===id)throw Error('Invalid role merge: '+previous);
+      aliases.add(old.name);
+      for(const alias of old.aliases||[])aliases.add(alias);
+      redirects[previous]=id;
+      delete db.roles[previous];
+      db.meta.roleMergeCount++;
+    }
+    role.aliases=[...aliases];
+    for(const a of db.appearances||[]){
+      if(a.roleId===id||merge.includes(a.roleId)){
+        a.roleId=id;
+        a.roleNormalized=name;
+        if(classification)a.appearanceType=classification;
+        // A shared role history can have different printed billing by visit or performer.
+        if(ensembleBilling){
+          const {includePeople,excludeVisits=[]}=ensembleBilling;
+          a.alsoEnsemble=(!includePeople || includePeople.includes(a.personId)) && !excludeVisits.includes(a.performanceId);
+          a.billingRole=name.replace(/\s*\/\s*Ensemble$/i,'')+(a.alsoEnsemble?' / Ensemble':'');
+          a.roleNormalized=a.billingRole;
+        }
+      }
+    }
+  }
+  db.meta.rolesCount=db.meta.roleCount=Object.keys(db.roles).length;
+}
+// Apply reviewed edits by stable ID before any page builds its cast indexes.
+// Unedited source text remains in raw and in the archived input files.
+function applyCastCorrections(db, edits){
+  if(!edits)return;
+  const redirects=edits.mergePeople || {};
+  for(const [key,name] of Object.entries(edits.addPeople || {})){
+    const id=Number(key);
+    if(db.people[id] && db.people[id].name!==name)throw Error('Conflicting person '+id);
+    db.people[id] ||= {id,name,sortName:name,kinds:['performer']};
+  }
+  for(const [oldId,id] of Object.entries(redirects)){
+    const previous=db.people[oldId],person=db.people[id];
+    if(!person)throw Error('Missing merged performer '+id);
+    if(previous){
+      person.aliases=[...new Set([...(person.aliases||[]),previous.name,...(previous.aliases||[])])];
+      delete db.people[oldId];
+    }
+    (db.personRedirects ||= {})[oldId]=id;
+    if(db.entityMigrationMap?.people)db.entityMigrationMap.people[oldId]='person:'+id;
+  }
+  for(const id of edits.removePeople){
+    if(db.people[id]){
+      delete db.people[id];
+
+    }
+  }
+  db.meta.peopleCount=Object.keys(db.people).length;
+  if(!db.appearances)return;
+  const removed=new Set(edits.removeAppearances);
+  db.appearances=db.appearances.filter(a=>!removed.has(a.id));
+  for(const row of db.appearances){
+    if(redirects[row.personId])row.personId=redirects[row.personId];
+    const change=edits.updates[row.id];
+    if(!change)continue;
+    if(change.roleId && db.roles[change.roleId]?.showId!==db.performances[row.performanceId].showId)
+      throw Error('Role does not belong to this performance: '+row.id);
+    Object.assign(row,change);
+    if(change.personId && !db.people[row.personId])throw Error("Missing corrected performer "+row.personId);
+  }
+  db.meta.appearanceCount=db.appearances.length;
+}
+// Keep archived transcriptions intact while correcting the indexed team credits.
+function applyCreativeCorrections(db, edits){
+  if(!edits)return;
+  for(const [key,name] of Object.entries(edits.people)){
+    const id=Number(key);
+    if(db.people[id] && db.people[id].name!==name)throw Error('Conflicting creative ID '+id);
+    db.people[id] ||= {id,name,sortName:name,kinds:['creative']};
+  }
+  db.meta.peopleCount=Object.keys(db.people).length;
+  if(!db.creativeCredits)return;
+  const removed=new Set(edits.deleted);
+  const rows=db.creativeCredits.filter(r=>!removed.has(r.id)).map(r=>{
+    const replacement=edits.revisions[r.id];
+    if(!replacement)return r;
+    if(r.performanceId!==replacement.performanceId)throw Error('Creative credit mismatch '+r.id);
+    return {...replacement,originalCredit:r.credit,originalText:r.raw};
+  });
+  const ids=new Set(rows.map(r=>r.id));
+  for(const r of edits.adds){
+    if(ids.has(r.id))throw Error('Duplicate creative credit '+r.id);
+    ids.add(r.id);
+    rows.push(r);
+  }
+  db.creativeCredits=rows;
+  db.meta.creativeCreditCount=rows.length;
+}
 async function loadCuebookData(options={}){
   const cache=options.cache||'default';
   const onProgress=options.onProgress;
@@ -1184,13 +1387,24 @@ async function loadCuebookData(options={}){
   const manifest=await cueFetchJson(manifestPath,cache,30000);
   if(manifest.schemaVersion!==13)throw new Error(`Unsupported Cuebook schema ${manifest.schemaVersion}`);
   const base=manifestPath.slice(0,manifestPath.lastIndexOf('/')+1);
-  const jsonFiles=(manifest.files||[]).filter(isJsonFile);
+  const programVisits=['visits/890.json','visits/900.json','visits/1039.json','visits/1053.json','visits/342.json','visits/594.json','visits/795.json','visits/784.json'];
+  const filesInBuild=manifest.files||[];
+  for(const path of programVisits){
+    if(!filesInBuild.some(file=>file.path===path))filesInBuild.push({path,kind:'visit'});
+  }
+  const jsonFiles=filesInBuild.filter(f=>f.kind!=='visit'&&isJsonFile(f));
+  const visits=await Promise.all(filesInBuild.filter(f=>f.kind==='visit').map(f=>cueFetchJson(base+f.path,cache)));
   // Spending reports need the attendance fields and corrections, without any cast or archive dictionaries from sidecar files.
   if(options.attendanceOnly){
     const files=jsonFiles.filter(f=>['core.json','attendance-overrides.json'].includes(cuePath(f.path)));
     if(!files.some(f=>cuePath(f.path)==='core.json'))throw new Error('Cuebook manifest is missing core.json');
     const parts=await loadFiles(files,base,cache,onProgress,'attendance',0,files.length);
+    appendVisitRows(parts,visits);
     const attendance=Object.assign({},...parts.map(part=>part.data));
+    applyVisitTypes(attendance,manifest.visitTypes);
+    applyRoleCorrections(attendance,manifest.roleCorrections);
+    applyCastCorrections(attendance,manifest.castCorrections);
+    applyCreativeCorrections(attendance,manifest.creativeCorrections);
     return global.CueAttendance ? global.CueAttendance.apply(attendance) : attendance;
   }
   const sourceMeta=jsonFiles.find(f=>f.kind==='sources'||cuePath(f.path)==='sources.json');
@@ -1198,12 +1412,17 @@ async function loadCuebookData(options={}){
   const essential=jsonFiles.filter(f=>ESSENTIAL_PATHS.has(cuePath(f.path))||f===sourceMeta);
   const optional=jsonFiles.filter(f=>!essential.includes(f));
   const loaded=await loadFiles(essential,base,cache,onProgress,'essential',0,essential.length);
+  appendVisitRows(loaded,visits);
   const sourcePart=loaded.find(x=>isSourceFile(x.file,x.data));
   if(!sourcePart)throw new Error('Cuebook manifest is missing the source dictionary');
   const sources=Array.isArray(sourcePart.data)?sourcePart.data:(sourcePart.data.values||sourcePart.data.sources||[]);
   if(!Array.isArray(sources))throw new Error('Cuebook source dictionary has an invalid format');
   const db={};
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
+  applyVisitTypes(db,manifest.visitTypes);
+  applyRoleCorrections(db,manifest.roleCorrections);
+  applyCastCorrections(db,manifest.castCorrections);
+  applyCreativeCorrections(db,manifest.creativeCorrections);
   restoreCompanions(db);
   if(global.CueAttendance)global.CueAttendance.apply(db);
   if(!db.entities)db.entities={};
@@ -1213,6 +1432,13 @@ async function loadCuebookData(options={}){
     db.__optionalLoadPromise=Promise.allSettled(optional.map(async file=>{
       const data=await cueFetchJson(base+file.path,cache,file.timeoutMs||90000);
       if(typeof onProgress==='function')onProgress({phase:'optional',file:file.path,loaded:null,total:optional.length});
+      appendVisitRows([{file,data}],visits);
+      if(data.productionAlternates && manifest.castCorrections){
+        for(const alt of manifest.castCorrections.alternates){
+          if(data.productionAlternates.some(r=>r.id===alt.id))throw Error('Duplicate alternate ID '+alt.id);
+          data.productionAlternates.push(alt);
+        }
+      }
       return {file,data:reviveSources(data,sources)};
     })).then(results=>{
       const failed=[];
@@ -1510,7 +1736,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.19';
+const VERSION='v14.72.20';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -5021,9 +5247,10 @@ function billBuckets(m,mode){
     return when==='matinee'||/mid-day/i.test(p.time)?'Matinee':when==='evening'||/late/i.test(p.time)?'Evening':'Other / unknown';
   });
   const names=m.levels.map(([name])=>name);
-  if(names.length<=5)return split(names,p=>p.type||'Other');
-  const top=names.slice(0,4);
-  const more=m.levels.slice(4),label=more.length+' more types';
+  const visible=6;
+  if(names.length<=visible+1)return split(names,p=>p.type||'Other');
+  const top=names.slice(0,visible);
+  const more=m.levels.slice(visible),label=more.length+' more types';
   const groups=split([...top,label],p=>top.includes(p.type||'Other')?(p.type||'Other'):label);
   groups.at(-1).push(more);
   return groups;
@@ -5060,7 +5287,7 @@ function billOpenList(dialog,m,[label,visits,types],mode){
     <button data-type="-1" aria-pressed="true">All <b>${num(list.length)}</b></button>
     ${types.map(([type,count],i)=>`<button data-type="${i}" aria-pressed="false">${esc(type)} <b>${num(count)}</b></button>`).join('')}
   </div>`:'';
-  dialog.innerHTML=`<div class="bpHeading"><h2 id="bpVisitTitle">${esc(label)}</h2><button data-close autofocus>Close</button></div>
+  dialog.innerHTML=`<div class="bpHeading"><h2 id="bpVisitTitle">${esc(label).replaceAll("/", "/<wbr>")}</h2><button data-close autofocus>Close</button></div>
     <p>${billPhrase(list.length,'visit')} · ${pct}% of this selection</p>
     ${note?'<small>'+note+'</small>':''}${filters}
     <label class="bpFind">${billIcon('lens')}<input type="search" placeholder="Find a show or venue" aria-label="Find a show or venue"></label>
@@ -5319,8 +5546,8 @@ function statsView(){
  const totals=[[g.titles.size,'Shows','titles'],[g.productions.size,'Productions','productions'],[g.houses.size,'Venues','houses'],[g.cast.size,'Performers','cast'],[m.coverCount,'Cover appearances','subs']];
  const ledger=totals.map(([n,label,k])=>{const desc=n===1?label.slice(0,-1):label;return `<button data-group="${k}" aria-label="${num(n)} ${desc} · See rankings"><strong>${num(n)}</strong><span>${desc}</span></button>`}).join('');
  const tracking=`<section class="bpPanel bpBreakdown"><h2>Visits by theatre type</h2>
-    <div class="bpSplit" aria-hidden="true">${m.levels.map(([,n],i)=>'<i class="bpTone'+Math.min(5,i)+'" style="flex:'+n+'"></i>').join('')}</div>
-    <div class="bpMarkets">${m.levels.map(([type,n],i)=>'<button data-market="'+i+'" aria-haspopup="dialog"><i class="bpTone'+Math.min(5,i)+'"></i><span>'+esc(type)+'</span><small>'+(n*100/m.records.length).toFixed(1).replace(/\.0$/,'')+'%</small><b>'+num(n)+'</b></button>').join('')}</div>
+    <div class="bpSplit" aria-hidden="true">${m.levels.map(([,n],i)=>'<i class="bpTone'+Math.min(6,i)+'" style="flex:'+n+'"></i>').join('')}</div>
+    <div class="bpMarkets">${m.levels.map(([type,n],i)=>'<button data-market="'+i+'" aria-haspopup="dialog"><i class="bpTone'+Math.min(6,i)+'"></i><span>'+esc(type).replaceAll('/', '/<wbr>')+'</span><small>'+(n*100/m.records.length).toFixed(1).replace(/\.0$/,'')+'%</small><b>'+num(n)+'</b></button>').join('')}</div>
     <details class="bpMethod"><summary>How I count</summary><p>I count each attended performance once, each performer once per visit, and each cover once per performance. Listed-only names and special appearances don’t count as covers. Cast sizes count named performers. Orchestra rankings count listed musicians and conductors, excluding music staff with no playing or conducting credit. A printed roster may differ from the musicians who played that day. Productions use the same groupings as show histories. Tied ranks share a number.</p></details></section>`;
  shell(frame(`
     <section class="bpBill" aria-label="Attendance overview">
@@ -6389,6 +6616,8 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpc2{--dot:#80d7c2}
   & .bpc3{--dot:#b4a6fc}
   & .bpc4{--dot:#84bafa}
+  & .bpc5{--dot:#d0ea77}
+  & .bpc6{--dot:#d7d8e2}
   & .bpMatrix{display:grid;grid-template-columns:repeat(var(--wide),minmax(0,1fr));max-width:calc(var(--wide) * 22px);margin-inline:-1px}
   & .bpMatrix i{display:block;aspect-ratio:1;background:var(--dot);border-radius:50%;width:72%;margin:14%}
   & .bpLegend{display:flex;gap:0 18px;align-items:baseline;flex-wrap:wrap;margin:8px 0 -6px}
@@ -6405,7 +6634,9 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
     & #bpDots:has(.bpc1:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc1),
     & #bpDots:has(.bpc2:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc2),
     & #bpDots:has(.bpc3:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc3),
-    & #bpDots:has(.bpc4:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc4){opacity:.24}
+    & #bpDots:has(.bpc4:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc4),
+    & #bpDots:has(.bpc5:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc5),
+    & #bpDots:has(.bpc6:is(button:hover,button:focus-visible)) .bpMatrix i:not(.bpc6){opacity:.24}
   }
   & #bpVisits{width:min(490px,94vw);margin:auto;padding:24px;border:0;border-radius:17px;color:var(--bpInk);max-height:85dvh}
   & #bpVisits::backdrop{background:#0e1527a8}
@@ -6442,7 +6673,7 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpNext .bpJump:hover{text-decoration:underline}
   & .bpNext :is(a,.bpJump) svg{height:15px}
   & .bpMarkets button :is(i,b,small){flex:none}
-  & .bpMarkets button span{overflow-wrap:anywhere}
+  & .bpMarkets button span,& #bpVisitTitle{overflow-wrap:anywhere}
   & .bpWeekCol:not(:disabled):hover .bpStack{opacity:.75}
   & .bpWeekCol:disabled{cursor:auto;opacity:1}
   & .bpDayCard{padding:15px 17px;border-radius:12px;background:#f0f4f2;color:#123f3f;margin-top:25px}
@@ -6623,7 +6854,8 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
   & .bpTone2{background:#56837c}
   & .bpTone3{background:#d4a25b}
   & .bpTone4{background:#85658d}
-  & .bpTone5{background:#91939c}
+  & .bpTone5{background:#758839}
+  & .bpTone6{background:#91939c}
   & .bpSplit{display:flex;gap:1px;border-radius:6px;height:18px;overflow:hidden;margin:20px 0}
   & .bpMarkets button{width:100%;display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.25}
   & .bpMarkets b{width:43px;text-align:right}
