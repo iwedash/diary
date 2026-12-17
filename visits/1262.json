@@ -1,0 +1,207 @@
+{
+  "id": 1262,
+  "updatedAt": "2026-12-17T05:34:03.106Z",
+  "parts": {
+    "core.json": {
+      "shows": {
+        "544": {
+          "id": 544,
+          "title": "A Holiday Pops! with Special Guest Jessica Vosk",
+          "sourceRef": 1633
+        }
+      },
+      "performances": {
+        "1262": {
+          "id": 1262,
+          "showId": 544,
+          "venueId": 50,
+          "date": "2024-12-06",
+          "time": "Evening",
+          "type": "Concert",
+          "startTime": "8:00 PM",
+          "curtainTime": "8:00 PM",
+          "sourceRef": 1633,
+          "notes": "I saw Jessica Vosk with the National Symphony Orchestra and the Heritage Signature Chorale in the Kennedy Center Concert Hall.",
+          "performanceMetadata": {
+            "productionLabel": "National Symphony Orchestra · Kennedy Center Concert Hall",
+            "productionKey": "nso-holiday-pops-vosk-2024",
+            "timeZone": "America/New_York",
+            "auditorium": "Concert Hall",
+            "specialEventSubtype": "Concert",
+            "programSourceRef": 1633,
+            "orchestra": "National Symphony Orchestra",
+            "chorus": "Heritage Signature Chorale",
+            "castEvidenceStatus": "December 6 listing and concert coverage",
+            "runningTimeMinutes": 120,
+            "intermissionCount": 1
+          }
+        }
+      },
+      "roles": {
+        "6816": {
+          "id": 6816,
+          "showId": 544,
+          "name": "Headline Performer",
+          "sourceRef": 1633
+        },
+        "6817": {
+          "id": 6817,
+          "showId": 544,
+          "name": "Conductor",
+          "sourceRef": 1633
+        }
+      },
+      "people": {
+        "25204": {
+          "id": 25204,
+          "name": "Steven Reineke",
+          "sortName": "Steven Reineke",
+          "kinds": [
+            "creative",
+            "musician",
+            "orchestra",
+            "performer"
+          ],
+          "sourceRef": 1633
+        }
+      },
+      "organizations": {
+        "1961": {
+          "id": 1961,
+          "name": "National Symphony Orchestra",
+          "sortName": "National Symphony Orchestra",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1633
+        },
+        "1962": {
+          "id": 1962,
+          "name": "Heritage Signature Chorale",
+          "sortName": "Heritage Signature Chorale",
+          "kinds": [
+            "organization"
+          ],
+          "sourceRef": 1633
+        }
+      }
+    },
+    "cast.json": {
+      "appearances": [
+        {
+          "id": 21198,
+          "performanceId": 1262,
+          "personId": 3387,
+          "roleId": 6816,
+          "roleRaw": "Headline Performer",
+          "roleNormalized": "Headline Performer",
+          "appearanceType": "principal",
+          "displayOrder": 1,
+          "alsoEnsemble": false,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Jessica Vosk (Headline Performer)",
+          "evidenceStatus": "confirmed",
+          "sourceRef": 1633
+        },
+        {
+          "id": 21199,
+          "performanceId": 1262,
+          "personId": 25204,
+          "roleId": 6817,
+          "roleRaw": "Conductor",
+          "roleNormalized": "Conductor",
+          "appearanceType": "other",
+          "displayOrder": 2,
+          "alsoEnsemble": false,
+          "coverType": null,
+          "coverLabel": null,
+          "raw": "Steven Reineke (Conductor)",
+          "evidenceStatus": "confirmed",
+          "sourceRef": 1633
+        }
+      ]
+    },
+    "credits.json": {
+      "creativeCredits": [
+        {
+          "id": 20018,
+          "performanceId": 1262,
+          "credit": "Conductor",
+          "raw": "Steven Reineke",
+          "personIds": [
+            25204
+          ],
+          "organizationIds": [],
+          "sourceRef": 1633,
+          "evidenceStatus": "concert listing"
+        },
+        {
+          "id": 20019,
+          "performanceId": 1262,
+          "credit": "Orchestra",
+          "raw": "National Symphony Orchestra",
+          "personIds": [],
+          "organizationIds": [
+            1961
+          ],
+          "sourceRef": 1633,
+          "evidenceStatus": "concert listing"
+        },
+        {
+          "id": 20020,
+          "performanceId": 1262,
+          "credit": "Chorus",
+          "raw": "Heritage Signature Chorale",
+          "personIds": [],
+          "organizationIds": [
+            1962
+          ],
+          "sourceRef": 1633,
+          "evidenceStatus": "concert listing"
+        },
+        {
+          "id": 20021,
+          "performanceId": 1262,
+          "credit": "Lighting Design",
+          "raw": "William K. D'Eugenio",
+          "personIds": [
+            7027
+          ],
+          "organizationIds": [],
+          "sourceRef": 1633,
+          "evidenceStatus": "published review"
+        }
+      ]
+    },
+    "sources.json": {
+      "values": [
+        {
+          "title": "A Holiday Pops! with Special Guest Jessica Vosk • Kennedy Center Concert Hall • December 6, 2024",
+          "performanceId": 1262,
+          "dateCaptured": "2026-12-17",
+          "attendance": "I attended the December 6 concert at the Kennedy Center.",
+          "schedule": "https://lettervblog.wordpress.com/2024/12/",
+          "concertListing": "https://www.todaytix.com/washington-dc/shows/41769-a-holiday-pops-with-special-guest-jessica-vosk",
+          "review": "https://www.broadwayworld.com/washington-dc/article/Review-A-HOLIDAY-POPS-WITH-JESSICA-VOSK-AND-THE-NATIONAL-SYMPHONY-ORCHESTRA-at-Kennedy-Center-20241210",
+          "artworkSource": "https://www.todaytix.com/washington-dc/shows/41769-a-holiday-pops-with-special-guest-jessica-vosk",
+          "poster": "https://images.ctfassets.net/6pezt69ih962/1gRJ4CKGn6X3PALtpH2SIc/30cc57f4da9b4b6bf39c0d3ccd3e2754/vosk-poster.png"
+        }
+      ]
+    }
+  },
+  "countChanges": {
+    "splitFileCount": 2,
+    "sourceCount": 1,
+    "sourcesCount": 1,
+    "showCount": 1,
+    "performanceCount": 1,
+    "roleCount": 2,
+    "rolesCount": 2,
+    "peopleCount": 1,
+    "organizationCount": 2,
+    "appearanceCount": 2,
+    "creativeCreditCount": 4
+  },
+  "sourceIndex": 1633
+}

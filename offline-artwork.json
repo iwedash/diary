@@ -1,12 +1,12 @@
 {
-  "version": "v14.72.20",
+  "version": "v14.72.21",
   "files": [
     {
       "originalPath": "artwork-data.js",
       "originalHash": "163d8c9966d3663cec77ee787486077e8aae062de8b127de203fd4e3eb141d64",
       "path": "artwork-data.js",
-      "sha256": "1841b139ff41472b45770a6311d853f824ce24f4453b14d822d8237aef92a97a",
-      "bytes": 66608
+      "sha256": "53e499ac035b339a290930ae268bbcc1a0041b363f0cc3bf96147ba81368c0be",
+      "bytes": 66984
     },
     {
       "originalPath": "artwork/503.webp",
@@ -61,7 +61,7 @@
       "originalPath": "index.html",
       "originalHash": "b24ded2f8285b22aca1fe2b8fddb05432455f52b7b1d1f1de77c86dcc5734fb6",
       "path": "index.html",
-      "sha256": "5d4b8a9afc5527024e90babad035d5e9d33e4e3eb0edfa81365c724d2510ff90",
+      "sha256": "99049d54b1245a0a4783b3061ae9f0332824e6f71646c4dbb7f8b0a361f49a4e",
       "bytes": 723979
     },
     {
