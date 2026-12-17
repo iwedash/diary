@@ -37,7 +37,7 @@
       .brand {display:flex;align-items:center;justify-content:center;gap:9px;
         font-size:25px;letter-spacing:-1px;font-weight:700}
       .brand img {width:38px;height:38px;object-fit:contain}
-      h1 {font:normal 34px/1.13 Georgia,serif;letter-spacing:-.9px;margin:clamp(20px,4.8vh,44px) 0 22px;
+      h1 {font:600 32px/1.2 var(--cb-sans,"Cuebook Sans",Arial,sans-serif);letter-spacing:-.9px;margin:clamp(20px,4.8vh,44px) 0 22px;
         color:#ffedce;outline:none}
       .dots {display:flex;justify-content:center;gap:18px}
       i {display:block;width:14px;height:14px;border-radius:100%;border:1.5px solid #b5b8cb}

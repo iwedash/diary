@@ -9,7 +9,8 @@ async function saveApp(){
   const response=await fetch(new URL('manifest.json',base),{cache:'no-store'});if(!response.ok)throw Error('Manifest unavailable');const manifest=await response.json();
   if(manifest.build!=='json-b471')throw Error('App files are still updating. Try again shortly.');
   // Allow artwork releases to update offline files without rewriting the attendance manifest.
-  const entries=[{path:'manifest.json'},...(manifest.files||[])];
+  // The browser updates this worker separately. It never serves itself from the app cache.
+  const entries=[{path:'manifest.json'},...(manifest.files||[]).filter(file=>file.path!=='sw.js')];
   const patches=await fetch(new URL('offline-artwork.json',base),{cache:'no-store'});
   if(!patches.ok)throw Error('Artwork index unavailable');
   const art=await patches.json();
@@ -19,6 +20,12 @@ async function saveApp(){
   }
   for(const file of art.visits||[]){
     if(!entries.some(entry=>entry.path===file.path))entries.push(file);
+  }
+  // PIN typography update. Retire this override when the shell hash in the manifest changes.
+  const shell=entries.find(file=>file.path==='cuebook-shell.js');
+  if(shell?.sha256==='305f43f2def0f79864278c21d8f339128086c3908364021e62cfd2dbcf725eef'){
+    shell.sha256='0702645b45bb8de3febd9b09f2bd3934e3386033d7477c37583ec5707170681a';
+    shell.bytes=17237;
   }
   const cache=await caches.open(CACHE);
   for(let i=0;i<entries.length;i+=4)await Promise.all(entries.slice(i,i+4).map(async file=>{const u=new URL(file.path,base),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(u,{cache:'reload',signal:controller.signal});if(!r.ok)throw Error('Could not save '+file.path);if(file.sha256&&file.path!=='attendance-overrides.json'){const digest=await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer()),hash=[...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');if(hash!==file.sha256)throw Error('File is still updating: '+file.path);}await cache.put(key(u),r);}finally{clearTimeout(timer);}}));
