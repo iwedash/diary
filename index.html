@@ -1788,7 +1788,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.23';
+const VERSION='v14.72.24';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -3938,7 +3938,7 @@ function bindLedger(ps) {
   $('#resetVisit').onclick=()=>{if(year)year.value='all';search.value='';filter();search.focus();};
   filter();
 }
-function billTimeline(id,visits) {
+function showVisitTimeline(id,visits) {
   const first=visits[0],latest=visits.at(-1);
   const start=Number(yearOf(first)),end=Number(yearOf(latest));
   const counts=new Map();
@@ -4096,7 +4096,7 @@ function showOverview(id,visits,people,roles) {
   if(!visits.length)return '<p class="empty">No visits recorded.</p>';
   if(visits.length===1)return oneNight(id,visits[0]);
   return `<div class="billOverview">
-    <div>${billTimeline(id,visits)}
+    <div>${showVisitTimeline(id,visits)}
     <section class="billRecent"><div class="billHead"><h2>${visits.length>5?'Recent visits':'My visits'}</h2>
       <a href="#compare?show=${id}&a=${visits[0].id}&b=${visits.at(-1).id}">Compare visits ${homeIcon('arrow')}</a>
     </div>${showVisitList(visits.slice(-5))}</section></div>
