@@ -160,7 +160,7 @@
   const home = main ? '' : 'index.html' + version;
   const sections = [
     ['Diary', [['Home','#home'], ['Diary','#diary'], ['Shows','#shows'], ['People','#people'], ['Roles','#roles'], ['Companions','#companions']]],
-    ['Explore', [['Stats','#stats'], ['Money','money.html'], ['Recaps','#recap'], ['Broadway','#broadway'], ['Venues','#venues'], ['Musicians','#musicians'], ['Entities','#entities']]],
+    ['Explore', [['Stats','#stats'], ['Awards','#awards'], ['Money','money.html'], ['Recaps','#recap'], ['Broadway','#broadway'], ['Venues','#venues'], ['Musicians','#musicians'], ['Entities','#entities']]],
     ['Tools', [['Cast Book','castbook.html'], ['Compare visits','#compare'], ['Random performance','#random'], ['Souvenir Program','souvenir.html'], ['Logo Manager','logo-manager.html'], ['Corrections','#corrections'], ['Data Health','qa.html'], ['Offline','#offline']]]
   ];
   function destination(route) { return route.startsWith('#') ? home + route : route + version; }

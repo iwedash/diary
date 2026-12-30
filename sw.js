@@ -21,12 +21,6 @@ async function saveApp(){
   for(const file of art.visits||[]){
     if(!entries.some(entry=>entry.path===file.path))entries.push(file);
   }
-  // PIN typography update. Retire this override when the shell hash in the manifest changes.
-  const shell=entries.find(file=>file.path==='cuebook-shell.js');
-  if(shell?.sha256==='305f43f2def0f79864278c21d8f339128086c3908364021e62cfd2dbcf725eef'){
-    shell.sha256='0702645b45bb8de3febd9b09f2bd3934e3386033d7477c37583ec5707170681a';
-    shell.bytes=17237;
-  }
   const cache=await caches.open(CACHE);
   for(let i=0;i<entries.length;i+=4)await Promise.all(entries.slice(i,i+4).map(async file=>{const u=new URL(file.path,base),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(u,{cache:'reload',signal:controller.signal});if(!r.ok)throw Error('Could not save '+file.path);if(file.sha256&&file.path!=='attendance-overrides.json'){const digest=await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer()),hash=[...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');if(hash!==file.sha256)throw Error('File is still updating: '+file.path);}await cache.put(key(u),r);}finally{clearTimeout(timer);}}));
   await cache.put(new URL('offline-ready',base),new Response(new Date().toISOString()));

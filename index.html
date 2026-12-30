@@ -1753,8 +1753,10 @@ html body #app .statsRankTable tbody tr td.rank[data-column="#"] {
 <style>body #app .homeWidth .showArtwork>img[src="artwork/526.webp"]{background:#000!important}</style>
 </head>
 <body>
-<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=305f43f2"></script>
+<link rel="stylesheet" href="cuebook-shell.css?v=json-b471"><script src="cuebook-shell.js?v=e78f63cc"></script>
 <div id="app" role="main" class="loading"><img class="loadingLogo" src="cuebook-logo.png" alt=""><b>Cuebook</b><p>Loading split Cuebook data…</p></div>
+<script src="cuebook-awards-data.js?v=9166064b"></script>
+<script src="cuebook-awards.js?v=0e349f3c"></script>
 <script id="cue-preboot">
 (function(){
 'use strict';
@@ -1788,7 +1790,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.24';
+const VERSION='v14.72.25';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -2250,7 +2252,7 @@ function shell(inner){
   const focusShowSection=document.activeElement?.closest('.showTabs');
   app.className='wrap';
   document.body.dataset.view=state.view;
-  app.classList.toggle('cueSection',!['home','diary','perf','shows','show','stats'].includes(state.view));
+  app.classList.toggle('cueSection',!['home','diary','perf','shows','show','stats','awards'].includes(state.view));
   app.innerHTML=inner;
   enhanceCueUI(app);
   enhance427(app);
@@ -2324,6 +2326,17 @@ function deriveEntityCreditLinks(){
 
 function nameList(row){let ids=nameIds(row);return ids.personIds.map(personName).concat(ids.orgIds.map(orgName)).filter(Boolean).join(', ') || row.raw || ''}
 function linkedNameList(row){return entityDrawerList(row);}
+const awards = window.CuebookAwardCatalog && window.createCuebookAwards?.(window.CuebookAwardCatalog, {
+  esc,fmtDate,shell,showTitle,personName:id=>personName(id),
+  eligible:(a,p)=>countedAppearance(a)&&atlasActive(p),
+  venue:id=>V.get(idNum(id))?.name||'',
+  role:a=>a.roleRaw||roleBaseName(a.roleId)||a.roleNormalized||'Ensemble'
+});
+function awardBadges(a,compact=false){return awards?.badges(a,compact)||'';}
+function awardsView(){
+  if(awards)return awards.page();
+  shell(hero('Awards')+'<p>The award catalog did not load. Refresh to try again.</p>');
+}
 function buildIndexes(){
   searchNames=undefined;
   characterDirectory=undefined;
@@ -2344,6 +2357,7 @@ function buildIndexes(){
   entityLinks.forEach(l=>{if(l.entityId){if(!entityLinksByEntity.has(String(l.entityId)))entityLinksByEntity.set(String(l.entityId),[]);entityLinksByEntity.get(String(l.entityId)).push(l);}if(l.performanceId)addMapList(entityLinksByPerf,l.performanceId,l);});
   perfs.forEach(p=>{addMapList(showPerfs,p.showId,p);addMapList(venuePerfs,p.venueId,p);});
   visitProductionKeys=indexProductionKeys(perfs);
+  awards?.rebuild(apps,performanceById);
   apps.forEach(a=>{addMapList(perfApps,a.performanceId,a);addMapList(personApps,a.personId,a);addMapList(roleApps,a.roleId,a);let p=performanceById(a.performanceId);if(p){let sid=idNum(p.showId);if(!showRoleStats.has(sid))showRoleStats.set(sid,new Map());let rn=gridRoleName(a);let m=showRoleStats.get(sid);if(!m.has(rn))m.set(rn,{role:rn,appearances:0,people:new Set(),principal:0});let o=m.get(rn);o.appearances++;o.people.add(idNum(a.personId));if(a.appearanceType==='principal')o.principal++;}});
   CREDIT_COLLECTIONS.forEach(([cat,getRows,labelFn])=>getRows().forEach(r=>{if(r.performanceId)addMapList(perfCredits,r.performanceId,{cat,row:r,label:labelFn(r)});let ids=[];if(Array.isArray(r.personIds))ids=ids.concat(r.personIds);if(r.personId)ids.push(r.personId);ids.forEach(pid=>addMapList(personCreditRows,pid,{cat,row:r,label:labelFn(r)}));}));
   for(const list of [showPerfs,venuePerfs]){list.forEach(v=>v.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||idNum(a.id)-idNum(b.id)));}
@@ -4731,7 +4745,7 @@ function cuePersonAppearanceTable(groups){
       const status=mobile&&a.coverType?' <span class="personStatusToken">'+esc(cueCoverShort(a.coverType))+'</span>':'';
       const owner=(a.coverType||a.isSubstitution)?(personSeenTrackName(a)||txt(a.trackOwnerName||a.onFor||'').replace(/^on for\s+/i,'')||coverOnForName(a)):'';
       const note=owner?'<span class="personDataMeta" style="display:block;flex-basis:100%;font-weight:400"><i>on for '+esc(owner)+'</i></span>':'';
-      return '<div class="personRoleAssignment">'+link+status+note+'</div>';
+      return '<div class="personRoleAssignment">'+link+status+note+awardBadges(a)+'</div>';
     }).join('');
     let mobileDate=`${fmtDate(g.perf.date,true)} ${cueDateYear(g.perf.date)}${g.perf.time?` · ${g.perf.time}`:''}`,mobileMeta=[venueName(g.perf.venueId),g.perf.type].filter(Boolean).join(' · ');
     return `<div class="personDataRow${tone?' '+tone:''}" ${index>=5?'hidden':''} data-show="${idNum(g.perf.showId)}" data-production="${esc(prod)}" data-roles="${esc(rolesNorm.join('|'))}" data-status="${esc(statuses.join('|'))}" data-year="${esc(cueDateYear(g.perf.date))}">
@@ -4797,7 +4811,7 @@ function personView(id){
   let specialHtml=specialRows.length?`<section class="personTableCard"><div class="personTableHead"><div><h2>Special appearances</h2></div></div><div class="personDataTable">${specialRows.map(x=>`<a class="personDataRow" style="grid-template-columns:90px minmax(180px,1fr) minmax(150px,1fr)" href="#perf-${x.perf.id}"><span class="personDataCell personDataDate">${esc(fmtDate(x.perf.date,true))}</span><span class="personDataCell"><b>${esc(showTitle(x.perf.showId))}</b></span><span class="personDataCell">${esc(x.r.appearanceType||x.r.context||'Special Appearance')}</span></a>`).join('')}</div></section>`:'';
   let secondary=[assignmentGroups.length?personCompanyAssignmentsHtml(assignmentGroups):'',musicianHtml,creditGroups.length?`<section class="card personCreditBlock"><div class="personSectionHead"><div><h2>Creative & production work</h2><p>Offstage credits only. Cover assignments do not appear here.</p></div></div>${creditFamiliesHtml(eid)}</section>`:''].filter(Boolean).join('');
   let empty=!groups.length&&!specialRows.length&&!assignmentGroups.length&&!musicianRows.length&&!creditGroups.length?'<div class="empty">No linked performance or credit history.</div>':'';
-  shell(`<div class="personArchiveWrap">${header}${facts}${cuePersonRoleTable(id,roleStats)}${cuePersonTimeline266(groups)}${cuePersonAppearanceTable(groups)}${cueCoverageProfile266(groups)}${cuePersonCoTable266(id,groups)}${specialHtml}${secondary}${empty}</div>`);
+  shell(`<div class="personArchiveWrap">${header}${facts}${awards?.profile(id)||''}${cuePersonRoleTable(id,roleStats)}${cuePersonTimeline266(groups)}${cuePersonAppearanceTable(groups)}${cueCoverageProfile266(groups)}${cuePersonCoTable266(id,groups)}${specialHtml}${secondary}${empty}</div>`);
   requestAnimationFrame(cueBindPersonFilters266);
 }
 
@@ -5702,7 +5716,7 @@ function statsView(){
  });
 }
 
- function assertRouteRenderers(){const checks=[['broadwayView',()=>broadwayView],['home',()=>home],['diary',()=>diary],['searchView',()=>searchView],['showsView',()=>showsView],['peopleView',()=>peopleView],['rolesView',()=>rolesView],['entitiesView',()=>entitiesView],['entityView',()=>entityView],['venuesView',()=>venuesView],['musiciansView',()=>musiciansView],['statsView',()=>statsView],['qaView',()=>qaView],['performanceView',()=>performanceView],['showView',()=>showView],['personView',()=>personView],['venueView',()=>venueView],['roleView',()=>roleView]];const missing=[];for(const [name,getRenderer] of checks){try{if(typeof getRenderer()!=='function')missing.push(name);}catch(_){missing.push(name);}}if(missing.length)throw new ReferenceError('Missing route renderer(s): '+missing.join(', '));return true;}
+ function assertRouteRenderers(){const checks=[['broadwayView',()=>broadwayView],['home',()=>home],['diary',()=>diary],['searchView',()=>searchView],['showsView',()=>showsView],['peopleView',()=>peopleView],['rolesView',()=>rolesView],['awardsView',()=>awardsView],['entitiesView',()=>entitiesView],['entityView',()=>entityView],['venuesView',()=>venuesView],['musiciansView',()=>musiciansView],['statsView',()=>statsView],['qaView',()=>qaView],['performanceView',()=>performanceView],['showView',()=>showView],['personView',()=>personView],['venueView',()=>venueView],['roleView',()=>roleView]];const missing=[];for(const [name,getRenderer] of checks){try{if(typeof getRenderer()!=='function')missing.push(name);}catch(_){missing.push(name);}}if(missing.length)throw new ReferenceError('Missing route renderer(s): '+missing.join(', '));return true;}
 function route(){
 if(lastRenderedHash.startsWith('#diary'))diaryScrollPositions.set(lastRenderedHash,window.scrollY);
 parseHash();
@@ -5714,7 +5728,7 @@ if(state.view==='search'&&state.lookup==='1'){
 }
 lastRenderedHash=location.hash;
 if(state.view==='diary')rememberDiaryHash();
-try{if(state.view==='home')home();else if(state.view==='diary')diary();else if(state.view==='search')searchView();else if(state.view==='shows')showsView();else if(state.view==='people')peopleView();else if(state.view==='roles')rolesView();else if(state.view==='entities')entitiesView();else if(state.view==='entity')entityView(state.eid);else if(state.view==='broadway')broadwayView();else if(state.view==='world'){history.replaceState(null,'','#venues');state.view='venues';venuesView();}else if(state.view==='compare')comparisonView();else if(state.view==='companions')companionsView();else if(state.view==='recap')recapView();else if(state.view==='edit')editView(state.id);else if(state.view==='corrections')publishDraftsView();else if(state.view==='offline')offlineView();else if(state.view==='venues')venuesView();else if(state.view==='musicians')musiciansView();else if(state.view==='stats')statsView();else if(state.view==='qa')qaView();else if(state.view==='perf')performanceView(state.id);else if(state.view==='show')showView(state.id);else if(state.view==='person')personView(state.id);else if(state.view==='venue')venueView(state.id);else if(state.view==='role')roleView(state.id);else home();}catch(e){console.error('Cuebook render failure',{route:location.hash,view:state.view,id:state.id,error:e});app.className='wrap';app.innerHTML=`<div class="error"><b>Render error</b>\n${esc(e.name||'Error')}: ${esc(e.message||'Unknown render failure')}\n${esc(e.stack||'')}</div>`;}}
+try{if(state.view==='home')home();else if(state.view==='diary')diary();else if(state.view==='search')searchView();else if(state.view==='shows')showsView();else if(state.view==='people')peopleView();else if(state.view==='roles')rolesView();else if(state.view==='awards')awardsView();else if(state.view==='entities')entitiesView();else if(state.view==='entity')entityView(state.eid);else if(state.view==='broadway')broadwayView();else if(state.view==='world'){history.replaceState(null,'','#venues');state.view='venues';venuesView();}else if(state.view==='compare')comparisonView();else if(state.view==='companions')companionsView();else if(state.view==='recap')recapView();else if(state.view==='edit')editView(state.id);else if(state.view==='corrections')publishDraftsView();else if(state.view==='offline')offlineView();else if(state.view==='venues')venuesView();else if(state.view==='musicians')musiciansView();else if(state.view==='stats')statsView();else if(state.view==='qa')qaView();else if(state.view==='perf')performanceView(state.id);else if(state.view==='show')showView(state.id);else if(state.view==='person')personView(state.id);else if(state.view==='venue')venueView(state.id);else if(state.view==='role')roleView(state.id);else home();}catch(e){console.error('Cuebook render failure',{route:location.hash,view:state.view,id:state.id,error:e});app.className='wrap';app.innerHTML=`<div class="error"><b>Render error</b>\n${esc(e.name||'Error')}: ${esc(e.message||'Unknown render failure')}\n${esc(e.stack||'')}</div>`;}}
 function setupSearchSuggest(){const form=$('#globalSearch'),input=$('#topQ'),box=$('#searchSuggest');if(!form||!input||!box)return;document.body.appendChild(box);box.classList.add('searchSuggestPortal');function position(){if(box.hidden)return;let r=form.getBoundingClientRect(),mobile=matchMedia('(max-width:760px)').matches,pad=mobile?10:12,vv=window.visualViewport,viewTop=vv?vv.offsetTop:0,viewHeight=vv?vv.height:window.innerHeight,viewBottom=viewTop+viewHeight,w=mobile?Math.max(240,window.innerWidth-pad*2):Math.min(r.width,window.innerWidth-pad*2),left=mobile?pad:Math.max(pad,Math.min(r.left,window.innerWidth-w-pad)),top=Math.max(viewTop+6,r.bottom+6),available=Math.max(118,viewBottom-top-10);box.style.left=left+'px';box.style.width=w+'px';box.style.right='auto';box.style.top=top+'px';box.style.maxHeight=Math.min(mobile?420:480,available)+'px';}function hide(){box.hidden=true;box.innerHTML='';}function render(){let q=input.value.trim(),rows=codeSuggestionRows(q,10);if(!q||!rows.length){hide();return;}box.hidden=false;box.innerHTML=rows.map((r,i)=>`<button class="searchSuggestRow ${i===0?'active':''}" type="button" data-href="${esc(r.href)}"><span class="searchSuggestCode">${esc(r.code)}</span><span><span class="searchSuggestTitle">${esc(r.title)}</span><span class="searchSuggestMeta">${esc(r.meta)}</span></span><span class="searchSuggestKind">${esc(r.kind)}</span></button>`).join('');position();}input.addEventListener('input',render);input.addEventListener('focus',render);input.addEventListener('keydown',e=>{let buttons=[...box.querySelectorAll('.searchSuggestRow')];if(box.hidden||!buttons.length)return;let ix=buttons.findIndex(b=>b.classList.contains('active'));if(e.key==='ArrowDown'){e.preventDefault();buttons[ix]?.classList.remove('active');buttons[(ix+1+buttons.length)%buttons.length].classList.add('active');}else if(e.key==='ArrowUp'){e.preventDefault();buttons[ix]?.classList.remove('active');buttons[(ix-1+buttons.length)%buttons.length].classList.add('active');}else if(e.key==='Enter'&&ix>=0){e.preventDefault();go(buttons[ix].dataset.href);hide();}else if(e.key==='Escape'){hide();}});box.addEventListener('click',e=>{let b=e.target.closest('.searchSuggestRow');if(!b)return;go(b.dataset.href);hide();});document.addEventListener('pointerdown',e=>{if(!form.contains(e.target)&&!box.contains(e.target))hide();});form.addEventListener('submit',e=>{e.preventDefault();let q=input.value.trim(),exact=findPerformanceByCode(q);if(exact){go('#perf-'+exact.id);hide();return;}go('#search?'+new URLSearchParams({q}).toString());hide();});window.addEventListener('resize',position,{passive:true});window.addEventListener('scroll',position,{passive:true,capture:true});if(window.visualViewport){window.visualViewport.addEventListener('resize',position,{passive:true});window.visualViewport.addEventListener('scroll',position,{passive:true});}}
 setupSearchSuggest();
 
@@ -5767,14 +5781,14 @@ castListRow=function(a){
   const name=esc(label)+badge;
   const person=hasEntity?entityInlineToggle(eid,label,'',did,badge):
     (pid?`<a class="linkBtn" href="#person-${pid}">${name}</a>`:`<span class="linkBtn disabledLink">${name}</span>`);
-  let row=`<div class="castListRow${a.coverType?' coverAssignmentRow':''}${rowTone?' '+rowTone:''}"><div class="castRoleCell"><div class="roleLine"><span class="roleText">${nightRole(a)}</span></div></div><div class="castNameCell"><div class="entityStack">${person}${notes?`<div class="castSubstitutionNote ${/^on for\b/i.test(notes)?'onForNote':''}">${esc(notes)}</div>`:''}</div></div></div>`;
+  let row=`<div class="castListRow${a.coverType?' coverAssignmentRow':''}${rowTone?' '+rowTone:''}"><div class="castRoleCell"><div class="roleLine"><span class="roleText">${nightRole(a)}</span></div></div><div class="castNameCell"><div class="entityStack">${person}${awardBadges(a)}${notes?`<div class="castSubstitutionNote ${/^on for\b/i.test(notes)?'onForNote':''}">${esc(notes)}</div>`:''}</div></div></div>`;
   return row+(hasEntity?entityDrawerRow(eid,did,'performancePersonPreview'):'');
 };
 gridEntityHtml=function(a,qualifier='',compact=false){
   let pid=cueAppearancePersonId(a),eid=entityIdForPerson(pid),tag=a.coverType?labelCover(a.coverType):'',did=pid&&E.has(eid)?nextEntityDrawerId('grid-drawer'):'',label=personLabelFromAppearance(a);
   let person=pid&&E.has(eid)?entityInlineToggle(eid,label,tag,did):(pid?`${link('#person-'+pid,label,'linkBtn')}${tag?coverBadgeHtml(a.coverType):''}`:`<span class="linkBtn disabledLink">${esc(label)}</span>`);
   let notes=!compact?visiblePerformanceCastNote(a):'',q=qualifier?`<div class="gridOnForQualifier">${esc(qualifier)}</div>`:'';
-  let html=`<div class="gridPersonCell"><div class="entityStack">${person}${notes?`<div class="castSubstitutionNote ${/^on for\b/i.test(notes)?'onForNote':''}">${esc(notes)}</div>`:''}${q}</div></div>`;
+  let html=`<div class="gridPersonCell"><div class="entityStack">${person}${awardBadges(a,true)}${notes?`<div class="castSubstitutionNote ${/^on for\b/i.test(notes)?'onForNote':''}">${esc(notes)}</div>`:''}${q}</div></div>`;
   return html+(pid&&E.has(eid)?entityDrawerRow(eid,did,'performancePersonPreview'):'');
 };
 
@@ -7016,4 +7030,5 @@ html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){
  html.cueFrame body[data-view=stats] #app.wrap:has(>#billPage){width:calc(100% - 26px)!important;padding-bottom:100px!important}
 }
 </style>
+<link rel="stylesheet" href="cuebook-awards.css?v=ae1c8f87">
 </body></html>
