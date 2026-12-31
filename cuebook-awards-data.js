@@ -192,7 +192,8 @@ window.CuebookAwardCatalog = {
     "https://www.tonyawards.com/winners/year/1992/category/any/show/any/",
     "https://www.tonyawards.com/winners/year/1997/category/any/show/any/",
     "https://www.obieawards.com/events/1990s/year-90/",
-    "https://www.infoplease.com/awards/performing-arts/1997-outer-critics-circle-awards"],
+    "https://www.infoplease.com/awards/performing-arts/1997-outer-critics-circle-awards",
+    "https://playbill.com/person/allison-janney-vault-0000037777"],
   announcements: {
     "C2010":["2010-05-17",28],
     "C2011":["2011-05-16",29],
@@ -600,6 +601,7 @@ window.CuebookAwardCatalog = {
     "23382":{"name":"Raúl Esparza","wins":[{"type":"D","year":2007,"category":"Leading Actor · Musical","title":"Company","source":75},{"type":"D","year":2004,"category":"Featured Actor · Musical","title":"Taboo","source":70},{"type":"C","year":2007,"category":"Lead performance","title":"Company","source":128},{"type":"O","year":2002,"category":"Performance","title":"Tick, Tick...Boom!","source":152,"context":"Off-Broadway"}]},
     "23531":{"name":"Thomas Sadoski","wins":[{"type":"O","year":2011,"category":"Performance","title":"Other Desert Cities","source":182,"context":"Off-Broadway"}]},
     "23535":{"name":"Liza Colón-Zayas","wins":[{"type":"D","year":2020,"category":"Leading Actress · Play","title":"Halfway Bitches Go Straight to Heaven","source":176}]},
-    "25208":{"name":"Michael Aronov","wins":[{"type":"T","year":2017,"category":"Featured Actor · Play","title":"Oslo","source":142,"context":"Broadway"}]}
+    "25208":{"name":"Michael Aronov","wins":[{"type":"T","year":2017,"category":"Featured Actor · Play","title":"Oslo","source":142,"context":"Broadway"}]},
+    "25262":{"name":"Allison Janney","wins":[{"type":"C","year":1997,"category":"Featured performance","title":"Present Laughter","source":188},{"type":"C","year":1998,"category":"Featured performance","title":"A View from the Bridge","source":188},{"type":"D","year":1998,"category":"Featured Actress · Play","title":"A View from the Bridge","source":188},{"type":"D","year":2009,"category":"Leading Actress · Musical","title":"9 to 5","source":188}]}
   }
 };
