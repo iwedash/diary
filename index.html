@@ -1097,7 +1097,7 @@ body #app .personAppearanceTable [hidden]{display:none!important}
  .personSecondaryGrid{grid-template-columns:1fr}
 }
 </style>
-<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=059759c9"></script><script src="data-loader.js?v=1ce24b66"></script>
+<script src="cast-role-label.js?v=44c3b98e"></script><script src="cuebook-attendance.js?v=json-b471"></script><script src="artwork-data.js?v=31f24eff"></script><script src="data-loader.js?v=1b3ef126"></script>
 <script>
 if(!window.loadCuebookData){
 (function(global){
@@ -1469,6 +1469,16 @@ async function loadCuebookData(options={}){
   if(!Array.isArray(sources))throw new Error('Cuebook source dictionary has an invalid format');
   const db={};
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
+  // Visit data can arrive before the matching artwork script on an older tab.
+  // Use only bundled, show-numbered files when no curated ID or title matches.
+  const artwork=global.CUE_ARTWORK ||= {};
+  for(const file of filesInBuild){
+    const match=/^artwork\/(\d+)(?:-wide)?\.(?:webp|jpe?g|png)$/i.exec(file.path);
+    if(!match || file.kind!=='asset')continue;
+    const id=match[1], show=db.shows?.[id];
+    if(show && !artwork[id] && !global.CueArtwork?.get(id,show.title))
+      artwork[id]={path:base+file.path};
+  }
   applyVisitTypes(db,manifest.visitTypes);
   applyRoleCorrections(db,manifest.roleCorrections);
   applyCastCorrections(db,manifest.castCorrections);
@@ -1790,7 +1800,7 @@ setTimeout(function(){
 (function(){
 'use strict';
 const BUILD='json-b471';
-const VERSION='v14.72.26';
+const VERSION='v14.72.27';
 const $=s=>document.querySelector(s);
 const app=$('#app');
 try{window.__cueBootStatus&&window.__cueBootStatus('Main Cuebook script executing…');}catch(_){}
@@ -2536,7 +2546,7 @@ function featureTicket(p, latest) {
     </div>
     <div class="ticketStage" aria-hidden="true">
       <div class="paperTicket">
-        ${artworkHtml(p.showId,title)}
+        ${artworkHtml(p.showId,title,true)}
         <span class="ticketStub">${stubDate}<i></i><code>${esc(perfCode(p))}</code></span>
       </div>
     </div>
@@ -3581,7 +3591,7 @@ function nightBanner(p) {
   const ticket=[['Seat',facts.seat],['Ticket',facts.price],['With',facts.company.replace(/^With /,'')]].filter(([,v])=>v&&v!=='—');
   const size=title.length>43?'wide':title.length>14?'medium':'';
   return `<header class="playbillBanner nightBanner" id="visit-ticket"><div class="billWidth nightMarquee">
-    <a href="#show-${p.showId}" class="nightArt" aria-label="${esc(title)} show page">${artworkHtml(p.showId,title)}</a>
+    <a href="#show-${p.showId}" class="nightArt" aria-label="${esc(title)} show page">${artworkHtml(p.showId,title,true)}</a>
     <div class="nightTitle"><div class="nightDate">${esc(when)}</div>
       <h1 class="${size}"><a href="#show-${p.showId}">${esc(title)}${homeIcon('arrow')}</a></h1>
       <a class="nightVenue" href="#venue-${p.venueId}">${esc(venueName(p.venueId))}</a>
@@ -3869,7 +3879,7 @@ function playbillHead(id,visits,groups,active,tab,counts) {
   const metric=(n,s)=>`<span><b>${num(n)}</b> ${s}${n===1?'':'s'}</span>`;
   const facts=[metric(visits.length,'visit'),metric(active?1:groups.length,'production'),
     metric(counts.venues.size,'venue'),metric(counts.people.size,'performer')];
-  const art=artworkHtml(id,title);
+  const art=artworkHtml(id,title,true);
   const size=title.length>38?'wide':title.length>19?'medium':'';
   const last=visits.at(-1);
   const stamp=last?`<a href="#perf-${last.id}" class="playbillLast">${visits.length>1?'Latest visit':'View visit'} ${homeIcon('arrow')}</a>`:'';
@@ -4912,7 +4922,7 @@ function companionSelect(name='companion',selected=state.companion||'all'){retur
 function companionGroups(records){const m=new Map();for(const p of records)for(const name of companionNames(p)){if(norm(name)==='alone')continue;if(!m.has(name))m.set(name,{name,rows:[]});m.get(name).rows.push(p);}return [...m.values()].sort((a,b)=>b.rows.length-a.rows.length||a.name.localeCompare(b.name));}
 function rankedRows(items,limit=8,art=false){const selected=items.slice(0,limit),max=Math.max(1,...selected.map(x=>x[1]));return `<div class="rankedList">${selected.map(([label,count,href,id],i)=>`<${href?'a':'div'} class="rankedRow ${art?'rankedArtwork':''}" ${href?`href="${esc(href)}"`:''}><span class="rankedNumber">${i+1}</span>${art?artworkHtml(id,label):''}<span class="rankedName"><b>${esc(label)}</b><i style="width:${Math.max(0,count/max*100)}%"></i></span><strong>${num(count)}</strong></${href?'a':'div'}>`).join('')||'<div class="empty">No visits recorded.</div>'}</div>`;}
 function cueInitials(title,max=3){const words=String(title||'').replace(/^[&\s]+/,'').replace(/^(?:the|an|a)\s+/i,'').match(/[\p{L}\p{N}]+/gu)||[];return words.slice(0,max).map(w=>[...w][0]).join('').toUpperCase()||'CB';}
-function artworkHtml(id,title){const label=String(title||showTitle(id)||'Show'),img=window.CueArtwork?.get(id,label)||window.CUE_ARTWORK?.[String(id)],short=[...label].length<=18?label:cueInitials(label),tone=Math.abs(Number(id)||0)%4;return `<span class="showArtwork artTone${tone} ${img?'hasArtwork':'textArtwork'}" title="${esc(label)}"><span class="artworkFallback" aria-hidden="true">${esc(short)}</span>${img?`<img src="${esc(img.path)}" style="background:${esc(img.backgroundColor||'#f3eaf8')}" alt="" loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('textArtwork');this.parentElement.classList.remove('hasArtwork')">`:''}</span>`;}
+function artworkHtml(id,title,featured=false){const label=String(title||showTitle(id)||'Show'),img=window.CueArtwork?.get(id,label)||window.CUE_ARTWORK?.[String(id)],short=[...label].length<=18?label:cueInitials(label),tone=Math.abs(Number(id)||0)%4;return `<span class="showArtwork artTone${tone} ${img?'hasArtwork':'textArtwork'}" title="${esc(label)}"><span class="artworkFallback" aria-hidden="true">${esc(short)}</span>${img?`<img src="${esc(img.path)}" style="background:${esc(img.backgroundColor||'#f3eaf8')}" alt="" ${featured?'loading="eager" fetchpriority="high"':'loading="lazy"'} onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src+'?retry=1';return}this.hidden=true;this.parentElement.classList.add('textArtwork');this.parentElement.classList.remove('hasArtwork')">`:''}</span>`;}
 
 function topCounts(items,limit=8){return rankedRows(items,limit);}
 const diarySearchRecords=new Map();

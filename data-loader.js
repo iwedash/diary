@@ -367,6 +367,16 @@ async function loadCuebookData(options={}){
   if(!Array.isArray(sources))throw new Error('Cuebook source dictionary has an invalid format');
   const db={};
   loaded.filter(x=>x!==sourcePart).forEach(({data})=>Object.assign(db,reviveSources(data,sources)));
+  // Visit data can arrive before the matching artwork script on an older tab.
+  // Use only bundled, show-numbered files when no curated ID or title matches.
+  const artwork=global.CUE_ARTWORK ||= {};
+  for(const file of filesInBuild){
+    const match=/^artwork\/(\d+)(?:-wide)?\.(?:webp|jpe?g|png)$/i.exec(file.path);
+    if(!match || file.kind!=='asset')continue;
+    const id=match[1], show=db.shows?.[id];
+    if(show && !artwork[id] && !global.CueArtwork?.get(id,show.title))
+      artwork[id]={path:base+file.path};
+  }
   applyVisitTypes(db,manifest.visitTypes);
   applyRoleCorrections(db,manifest.roleCorrections);
   applyCastCorrections(db,manifest.castCorrections);

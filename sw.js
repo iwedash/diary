@@ -33,7 +33,11 @@ self.addEventListener('message',event=>{if(event.data?.type==='CACHE_APP')event.
 self.addEventListener('fetch',event=>{
  const u=new URL(event.request.url);if(event.request.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||u.pathname.endsWith('/sw.js'))return;
  event.respondWith((async()=>{const cache=await caches.open(CACHE);let target=u.pathname===base.pathname?new URL('index.html',base).href:key(u);const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4000);
-  try{const r=await fetch(event.request,{signal:controller.signal});if(r.ok){await cache.put(target,r.clone());return r;}const stored=await cache.match(target);return stored||r;}
+  // Revalidate the page and its artwork index together, keeping the offline fallback.
+  const refresh=event.request.mode==='navigate'||u.pathname===new URL('artwork-data.js',base).pathname;
+  const options={signal:controller.signal};
+  if(refresh)options.cache='no-cache';
+  try{const r=await fetch(event.request,options);if(r.ok){await cache.put(target,r.clone());return r;}const stored=await cache.match(target);return stored||r;}
   catch(error){const stored=await cache.match(target);if(stored)return stored;throw error;}
   finally{clearTimeout(timer);}
  })());
